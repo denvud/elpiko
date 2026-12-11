@@ -6,3 +6,6 @@ dist/
 build/
 __pycache__/
 *.log
+
+# рабочие файлы проверки дизайна
+.taste-skill/
