@@ -10,3 +10,6 @@ __pycache__/
 # рабочие файлы проверки дизайна
 .taste-skill/
 .hallmark/
+
+# личные настройки Claude Code на конкретной машине
+.claude/settings.local.json
