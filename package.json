@@ -1,0 +1,7 @@
+{
+  "name": "elpiko",
+  "private": true,
+  "dependencies": {
+    "@designcodeio/threeui": "^1.2.0"
+  }
+}
