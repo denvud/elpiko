@@ -36,3 +36,15 @@ const fj=q('#fajl'),fn=q('.fn'),fs=()=>{const x=fj.files[0];fn.hidden=!x;q('span
 const tf=q('#telefon');tf.addEventListener('input',e=>{if(tf.selectionStart<tf.value.length||/^delete/.test(e.inputType||'')||/^\s*\+(?!7)/.test(tf.value))return;let d=tf.value.replace(/\D/g,'');if(!d)return;if(d[0]==='8')d='7'+d.slice(1);else if(d[0]!=='7')d='7'+d;d=d.slice(0,11);tf.value='+7'+(d.length>1?' ('+d.slice(1,4):'')+(d.length>4?') '+d.slice(4,7):'')+(d.length>7?'-'+d.slice(7,9):'')+(d.length>9?'-'+d.slice(9):'')});
 for(const k in ck)q('#'+k).addEventListener(k==='sogl'||k==='fajl'?'change':'input',e=>{if(!q('#'+k+'-e').hidden||k==='fajl')er(k,ck[k](e.target))});
 fm.addEventListener('submit',e=>{e.preventDefault();const bad=Object.keys(ck).filter(k=>!er(k,ck[k](q('#'+k))));if(bad.length){q('#'+bad[0]).focus();return}fm.hidden=true;fm.reset();fs();const o=q('.ok');o.hidden=false;o.focus()});
+// Просмотр фото: листание смахиванием и нажатием на снимок
+if(G.length>1){let x0=null;const F=q('figure',lb);F.addEventListener('pointerdown',e=>{x0=e.clientX});F.addEventListener('pointercancel',()=>{x0=null});F.addEventListener('pointerup',e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>40)sh(gi+(d<0?1:-1));else if(e.target.tagName==='IMG')sh(gi+(e.clientX>innerWidth/2?1:-1))})}
+// Страница проекта, лента: кнопки листают по одному снимку, счётчик показывает текущий
+const S3=q('.p3s');if(S3){const F=qa('figure',S3),[P,Nx]=qa('.p3n .nb'),C=q('.p3n b'),x=i=>F[i].offsetLeft-F[0].offsetLeft,cur=()=>{let k=0;F.forEach((f,i)=>{if(x(i)<=S3.scrollLeft+8)k=i});return k},
+ up=()=>{const end=S3.scrollLeft+S3.clientWidth>=S3.scrollWidth-4;C.textContent=(end?F.length:cur()+1)+' / '+F.length;P.disabled=S3.scrollLeft<4;Nx.disabled=end},
+ go=d=>S3.scrollTo({left:x(Math.max(0,Math.min(F.length-1,cur()+d))),behavior:RM?'auto':'smooth'});
+ P.onclick=()=>go(-1);Nx.onclick=()=>go(1);S3.addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()}
+// Страница проекта, сцена: миниатюры меняют снимок, нажатие на сцену открывает его крупно
+const S4=q('.p4m');if(S4){const T=qa('.p4t .gb'),O=T.map(b=>b.onclick),M=q('img',S4),cap=q('.p4c span'),cn=q('.p4c b'),[P,Nx]=qa('.nb',S4);let k=0;
+ const set=i=>{k=(i+T.length)%T.length;const s=q('img',T[k]);M.srcset=s.srcset;M.src=s.getAttribute('src');M.classList.toggle('ct',s.getAttribute('width')/s.getAttribute('height')<1.25);M.alt=T[k].dataset.cap;cap.textContent=T[k].dataset.cap;cn.textContent=k+1+' / '+T.length;T.forEach((b,j)=>b.setAttribute('aria-current',j===k))};
+ T.forEach((b,i)=>{b.onclick=()=>set(i);b.setAttribute('aria-label','Показать фото: '+b.dataset.cap)});P.onclick=()=>set(k-1);Nx.onclick=()=>set(k+1);q('.gz',S4).onclick=()=>O[k]();lb.addEventListener('close',()=>set(gi));
+ S4.parentNode.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')set(k-1);if(e.key==='ArrowRight')set(k+1)});set(0)}
