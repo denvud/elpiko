@@ -233,7 +233,9 @@ img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:non
 .p4t .gb img{aspect-ratio:4/3;object-fit:cover;width:100%}
 .p4t .gb[aria-current=true]{opacity:1;outline:2px solid var(--ink);outline-offset:2px}
 @media(hover:hover) and (pointer:fine){.p4t .gb:hover{opacity:1}}
-.p4>.pc{position:sticky;top:calc(var(--h) + 16px)}
+.p4>div:first-child{grid-area:1/1}
+.p4>.pc{grid-area:1/2/3/3;position:sticky;top:calc(var(--h) + 16px)}
+.p4d{grid-area:2/1;max-width:34em;padding-top:clamp(8px,1.4vw,24px)}
 /* 5. Журнальная раскладка */
 .p5h{text-align:center;padding:clamp(14px,2vw,36px) 0 clamp(20px,2.4vw,40px)}
 .p5h h1{font-size:clamp(44px,7vw,124px)}
@@ -255,7 +257,8 @@ img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:non
 @media(max-width:999px){
 .p1,.p4{grid-template-columns:minmax(0,1fr)}
 .p1>*,.p1>.pc,.p1>.pjs:first-child,.p1>.pjs:last-child{grid-area:auto;position:static}
-.p4>.pc{position:static}
+.p4>*,.p4>div:first-child,.p4d{grid-area:auto}
+.p4>.pc{grid-area:auto;position:static}
 .p2b,.p2t,.p5t{grid-template-columns:minmax(0,1fr)}
 .p4m{height:min(62vw,70svh)}
 .p5d>div{grid-template-columns:auto minmax(0,1fr)}
