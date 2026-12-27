@@ -17,10 +17,20 @@ const rw=q('.rw');if(rw){const P=q('.ar .pv'),N=q('.ar .nx'),st=()=>rw.children[
 const ur=qa('.ur a'),us=i=>{ur.forEach((x,j)=>x.classList.toggle('on',i===j));for(const s of['.uw figure img','.uw figcaption span'])qa(s).forEach((x,j)=>x.classList.toggle('on',i===j))};ur.forEach((a,i)=>{const f=()=>us(i);matchMedia('(hover:hover) and (pointer:fine)').matches&&a.addEventListener('mouseenter',f);a.addEventListener('focus',f)});
 // Направления на узком экране: фото стоят лентой и листаются пальцем; подпись и отметка в списке идут за снимком
 const uf=q('.uw figure');if(uf&&window.IntersectionObserver){const um=qa('img',uf),nw=matchMedia('(max-width:999px)'),io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&nw.matches&&us(um.indexOf(e.target))),{root:uf,threshold:.6});um.forEach(x=>io.observe(x))}
-// Фильтр объектов, выбор хранится в адресе
+// Фильтр объектов, выбор хранится в адресе. Карточки переезжают на новые места, лишние уходят, новые поднимаются;
+// где браузер так не умеет или движение уменьшено, карточки просто проявляются
 const fl=q('.flt');
 if(fl){const L=qa('.pg .oc'),ap=()=>{const t=fl.tip.value,r=fl.rab.value;let n=0;for(const e of L){const ok=(!t||e.dataset.k===t)&&(!r||e.dataset.w.split(' ').includes(r));e.hidden=!ok;n+=ok}q('.cnt b').textContent=n;q('.none').hidden=!!n;const p=new URLSearchParams;t&&p.set('tip',t);r&&p.set('rab',r);try{history.replaceState(null,'',p+''?'?'+p:location.pathname)}catch{}};
- const p=new URLSearchParams(location.search);for(const n of['tip','rab'])if(p.get(n))fl[n].value=p.get(n);fl.addEventListener('change',ap);q('.rs').onclick=()=>{fl.reset();ap();q('input:checked',fl).focus()};ap();requestAnimationFrame(()=>q('.pg .og').classList.add('rdy'))}
+ const p=new URLSearchParams(location.search);for(const n of['tip','rab'])if(p.get(n))fl[n].value=p.get(n);let vn=0;const VT=document.startViewTransition&&!RM,go=()=>{if(!VT)return ap();L.forEach((e,i)=>e.style.viewTransitionName='oc'+i);const n=++vn,end=()=>{if(n===vn)L.forEach(e=>e.style.viewTransitionName='')};document.startViewTransition(ap).finished.then(end,end)};
+ fl.addEventListener('change',go);q('.rs').onclick=()=>{fl.reset();go();q('input:checked',fl).focus()};ap();VT||requestAnimationFrame(()=>q('.pg .og').classList.add('rdy'))}
+// Переход в проект и обратно: снимок карточки становится первым экраном проекта
+const pjc=u=>{const a=qa('.o3 a').find(a=>a.href.split(/[?#]/)[0]===u.split(/[?#]/)[0]);return a&&q('img',a)},pjn=(m,v)=>{qa('.o3 img,.p2h>img').forEach(i=>i.style.viewTransitionName='');m&&(m.style.viewTransitionName=v)};
+addEventListener('pageswap',e=>{if(!e.viewTransition||!e.activation)return;const m=pjc(e.activation.entry.url),h=q('.p2h>img');pjn(m,'pjh');m&&h&&(h.style.viewTransitionName='none')});
+addEventListener('pagereveal',e=>{const f=self.navigation&&navigation.activation&&navigation.activation.from;if(!e.viewTransition||!f||q('.p2h'))return pjn();pjn(pjc(f.url),'pjh');const z=()=>pjn();e.viewTransition.finished.then(z,z)});
+// Браузер отменил переход (вкладка скрыта, быстрый повторный клик): это не ошибка, в консоль не пишем
+addEventListener('unhandledrejection',e=>{e.reason instanceof DOMException&&/transition/i.test(e.reason.message)&&e.preventDefault()});
+// Примерка вариантов (служебная страница varianty.html): подключается, только если в этом браузере что-то примеряют. Убрать вместе со страницей
+try{localStorage.getItem('elpikoVar')&&document.head.appendChild(Object.assign(document.createElement('script'),{src:'varianty.js'}))}catch(e){}
 // Просмотр фото
 const lb=q('.lb'),G=qa('.gb');let gi=0;const sh=i=>{gi=(i+G.length)%G.length;const m=q('img',lb);m.src=q('img',G[gi]).getAttribute('src');m.alt=G[gi].dataset.cap;q('figcaption',lb).textContent=G[gi].dataset.cap+(G.length>1?', '+(gi+1)+' из '+G.length:'')};
 if(G.length){G.forEach((b,i)=>{b.setAttribute('aria-label','Открыть фото: '+b.dataset.cap);b.onclick=()=>{sh(i);lb.showModal()}});q('.x',lb).onclick=()=>lb.close();const P=q('.pv',lb),N=q('.nx',lb);P.hidden=N.hidden=G.length<2;P.onclick=()=>sh(gi-1);N.onclick=()=>sh(gi+1);lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')sh(gi-1);if(e.key==='ArrowRight')sh(gi+1)});lb.addEventListener('close',()=>G[gi].focus())}

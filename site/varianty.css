@@ -1,0 +1,66 @@
+/* Примерка вариантов сайта «Эльпико»: заголовочный шрифт [data-hf] и пункты меню [data-mv].
+   Подключают страница varianty.html и скрипт varianty.js. Пока примерка не включена, файл не загружается. */
+
+/* --- заголовочный шрифт: на сайте он задан одной переменной --sf --- */
+[data-hf="oranienbaum"]{--sf:Oranienbaum,"Playfair Display",Georgia,serif}
+[data-hf="forum"]{--sf:"Var Forum",Georgia,serif}
+[data-hf="oldstandard"]{--sf:"Var Old Standard",Georgia,serif}
+[data-hf="prata"]{--sf:"Var Prata",Georgia,serif}
+[data-hf="notodisplay"]{--sf:"Var Noto Display",Georgia,serif}
+[data-hf="playfair"]{--sf:"Var Playfair",Georgia,serif}
+[data-hf="cormorant"]{--sf:"Var Cormorant",Georgia,serif}
+
+/* --- пункты меню. Атрибут data-mv стоит на самой шапке (.top) --- */
+
+/* m1: как в логотипе. Антиква, прописные, разрядка */
+[data-mv="m1"] :is(.lt>li>a,.rt>a:not(.cta,.tel)){padding-block:15px;font:400 13px/1.3 var(--sf);text-transform:uppercase;letter-spacing:.14em}
+[data-mv="m1"] :is(.lt>li>a,.rt>a:not(.cta,.tel))::before{left:-12px}
+
+/* m2: янтарные точки между пунктами, текущий раздел подчёркнут */
+[data-mv="m2"] :is(.lt,.rt){--mg:clamp(24px,2.1vw,38px);gap:var(--mg)}
+[data-mv="m2"] :is(.lt>li>a,.rt>a:not(.cta,.tel)){text-decoration-line:underline;text-decoration-thickness:1px;text-decoration-color:transparent;text-underline-offset:8px;transition:text-decoration-color .2s}
+[data-mv="m2"] :is(.lt>li>a,.rt>a:not(.cta,.tel)):is(:hover,.hv),[data-mv="m2"] .has:hover>a{text-decoration-color:rgb(255 255 255/.5)}
+[data-mv="m2"] :is(.lt>li>a,.rt>a:not(.cta,.tel))[aria-current]{text-decoration-color:currentColor}
+[data-mv="m2"] :is(.lt>li>a,.rt>a:not(.cta,.tel))::before{left:calc(var(--mg)/-2 - 2px);width:4px;height:4px;opacity:1;scale:1;transition:none}
+[data-mv="m2"] .lt>li:first-child>a::before{display:none}
+[data-mv="m2"] .rt>a:not(.cta,.tel)::before{left:auto;right:calc(var(--mg)/-2 - 2px)}
+
+/* m3: линия прорисовывается слева направо, у текущего раздела стоит всегда */
+[data-mv="m3"] :is(.lt>li>a,.rt>a:not(.cta,.tel))::before{display:none}
+[data-mv="m3"] :is(.lt>li>a,.rt>a:not(.cta,.tel))::after{content:"";position:absolute;inset:auto 0 7px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:100% 50%;transition:transform .35s var(--eo)}
+[data-mv="m3"] :is(.lt>li>a,.rt>a:not(.cta,.tel)):is(:hover,.hv)::after,[data-mv="m3"] .has:hover>a::after{transform:none;transform-origin:0 50%}
+[data-mv="m3"] :is(.lt>li>a,.rt>a:not(.cta,.tel))[aria-current]::after{transform:none;background:var(--amber)}
+
+/* m4: рамка при наведении, светлая плашка у текущего раздела. Сетка шапки не меняется: рамка уходит в промежуток */
+[data-mv="m4"] :is(.lt>li>a,.rt>a:not(.cta,.tel)){margin-inline:-12px;padding:9px 11px;border:1px solid transparent;border-radius:3px;transition:border-color .15s,background-color .15s,color .15s}
+[data-mv="m4"] :is(.lt>li>a,.rt>a:not(.cta,.tel))::before{display:none}
+[data-mv="m4"] :is(.lt>li>a,.rt>a:not(.cta,.tel)):is(:hover,.hv),[data-mv="m4"] .has:hover>a{border-color:rgb(255 255 255/.55)}
+[data-mv="m4"] :is(.lt>li>a,.rt>a:not(.cta,.tel))[aria-current]{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+
+/* m5: антиква строчными */
+[data-mv="m5"] :is(.lt>li>a,.rt>a:not(.cta,.tel)){padding-block:11px;font:400 18.5px/1.3 var(--sf);letter-spacing:.005em}
+[data-mv="m5"] :is(.lt>li>a,.rt>a:not(.cta,.tel))::before{left:-12px;margin-top:-1px}
+
+@media(max-width:1400px){
+[data-mv="m4"] :is(.lt>li>a,.rt>a:not(.cta,.tel)){margin-inline:-10px;padding-inline:9px}
+[data-mv="m5"] :is(.lt>li>a,.rt>a:not(.cta,.tel)){font-size:17.5px}
+}
+@media(max-width:1255px){
+[data-mv="m1"] :is(.lt>li>a,.rt>a:not(.cta,.tel)){font-size:12px;letter-spacing:.08em;padding-block:16px}
+[data-mv="m2"] :is(.lt,.rt){--mg:clamp(16px,1.8vw,22px)}
+[data-mv="m4"] :is(.lt>li>a,.rt>a:not(.cta,.tel)){margin-inline:-6px;padding-inline:5px}
+[data-mv="m5"] :is(.lt>li>a,.rt>a:not(.cta,.tel)){font-size:16.5px}
+}
+@media(max-width:879px){
+[data-mv="m2"] .rt{--mg:14px}
+}
+@media(prefers-reduced-motion:reduce){
+[data-mv="m3"] :is(.lt>li>a,.rt>a:not(.cta,.tel))::after{transition:none}
+}
+
+/* --- плашка примерки на остальных страницах --- */
+.elv{position:fixed;right:12px;top:calc(var(--h,76px) + 36px);z-index:19;display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;max-width:calc(100vw - 24px);padding:4px 12px;background:var(--paper,#f1f1ef);color:var(--ink,#1f1c19);border:1px solid var(--stone,#c6c5c1);border-radius:3px;font:400 13px/1.35 Onest,system-ui,sans-serif;box-shadow:0 8px 28px rgb(0 0 0/.2)}
+.elv b{font-weight:500}
+.elv a,.elv button{padding:7px 0;border:0;background:none;color:inherit;font:inherit;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer}
+@media(max-width:767px){.elv{top:auto;right:auto;left:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 16px)}.elv a,.elv button{padding-block:10px}}
+@media print{.elv{display:none}}
