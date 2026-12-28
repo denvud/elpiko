@@ -1,4 +1,4 @@
-/* Примерка вариантов сайта «Эльпико»: заголовочный шрифт и пункты меню.
+/* Примерка вариантов сайта «Эльпико»: заголовочный шрифт.
    Выбор хранится в localStorage этого браузера (ключ elpikoVar) и никому больше не виден.
    На странице varianty.html скрипт ещё и оживляет варианты блока «Что мы делаем». */
 (function () {
@@ -6,21 +6,17 @@
   window.__elv = 1;
   var KEY = 'elpikoVar', d = document, R = d.documentElement;
   var HF = { oranienbaum: 'Oranienbaum', forum: 'Forum', oldstandard: 'Old Standard TT', prata: 'Prata', notodisplay: 'Noto Serif Display', playfair: 'Playfair Display', cormorant: 'Cormorant Garamond' };
-  var MV = { m0: 'как сейчас', m1: 'как в логотипе', m2: 'точки', m3: 'линия', m4: 'шильдик', m5: 'строчные антиквой' };
   var calm = window.matchMedia('(prefers-reduced-motion:reduce)');
   function qa(s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); }
 
   function get() {
     var v = {};
     try { v = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { v = {}; }
-    return {
-      hf: HF.hasOwnProperty(v.hf) && v.hf !== 'oranienbaum' ? v.hf : '',
-      mv: MV.hasOwnProperty(v.mv) && v.mv !== 'm0' ? v.mv : ''
-    };
+    return { hf: HF.hasOwnProperty(v.hf) && v.hf !== 'oranienbaum' ? v.hf : '' };
   }
   function put(v) {
     try {
-      if (v.hf || v.mv) localStorage.setItem(KEY, JSON.stringify(v));
+      if (v.hf) localStorage.setItem(KEY, JSON.stringify(v));
       else localStorage.removeItem(KEY);
     } catch (e) {}
   }
@@ -34,10 +30,8 @@
 
   function apply() {
     var v = get();
-    if (v.hf || v.mv) { css('fonts/var/var.css'); css('varianty.css'); }
+    if (v.hf) { css('fonts/var/var.css'); css('varianty.css'); }
     if (v.hf) R.setAttribute('data-hf', v.hf); else R.removeAttribute('data-hf');
-    var top = d.querySelector('header.top');
-    if (top) { if (v.mv) top.setAttribute('data-mv', v.mv); else top.removeAttribute('data-mv'); }
     if (d.body) { ui(v); fit(); }
   }
 
@@ -64,26 +58,23 @@
     var page = d.querySelector('[data-vpage]'), old = d.querySelector('.elv');
     if (page) {
       qa('[data-vt]').forEach(function (s) {
-        var k = s.getAttribute('data-vt');
-        s.textContent = k === 'hf' ? (v.hf ? HF[v.hf] : 'как сейчас') : (v.mv ? MV[v.mv] : 'как сейчас');
+        s.textContent = v.hf ? HF[v.hf] : 'как сейчас';
       });
       qa('[data-vset]').forEach(function (b) {
         var p = b.getAttribute('data-vset').split(':'), on = v[p[0]] === p[1];
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
         b.textContent = on ? 'Примеряется. Убрать' : 'Примерить на всём сайте';
       });
-      qa('[data-vreset]').forEach(function (b) { b.hidden = !(v.hf || v.mv); });
+      qa('[data-vreset]').forEach(function (b) { b.hidden = !v.hf; });
       return;
     }
     if (old) old.remove();
-    if (!(v.hf || v.mv)) return;
+    if (!v.hf) return;
     var box = d.createElement('aside'), t = d.createElement('span'), x = d.createElement('button'), a = d.createElement('a');
     box.className = 'elv';
     box.setAttribute('aria-label', 'Примерка вариантов');
     t.append('Примерка: ');
-    if (v.hf) { t.append('шрифт '); var b1 = d.createElement('b'); b1.textContent = HF[v.hf]; t.append(b1); }
-    if (v.hf && v.mv) t.append(' + ');
-    if (v.mv) { t.append('меню '); var b2 = d.createElement('b'); b2.textContent = '«' + MV[v.mv] + '»'; t.append(b2); }
+    t.append('шрифт '); var b1 = d.createElement('b'); b1.textContent = HF[v.hf]; t.append(b1);
     x.type = 'button';
     x.textContent = 'Сбросить';
     x.addEventListener('click', reset);
@@ -105,8 +96,6 @@
         apply();
         return;
       }
-      /* шапки в показе: настоящая разметка, но переходить по ним не нужно */
-      if (e.target.closest('.v-hd a')) e.preventDefault();
     });
 
     /* «Сцена» и «Список»: строка списка выбирает картинку */
