@@ -19,3 +19,5 @@
 /* знак рубля: у Onest отдельной буквой, у Oranienbaum его нет, поэтому собран из буквы Р этого же шрифта (лицензия OFL, другое имя) */
 @font-face{font-family:Onest;font-weight:400 600;font-display:swap;src:url(onest-rub.woff2) format('woff2');unicode-range:U+20BD}
 @font-face{font-family:Oranienbaum;font-display:swap;src:url(elpiko-rub.woff2) format('woff2');unicode-range:U+20BD}
+/* пока Oranienbaum не загрузился, заголовки набраны Times, ужатым до той же ширины: строки не вылезают за экран и не прыгают */
+@font-face{font-family:"Elpiko zapas";src:local("Times New Roman"),local("TimesNewRomanPSMT"),local("Liberation Serif");size-adjust:79%;ascent-override:113%;descent-override:33%;line-gap-override:0%}

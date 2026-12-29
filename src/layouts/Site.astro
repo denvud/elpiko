@@ -36,6 +36,13 @@ const t = plain(title), d = plain(description);
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+<script is:inline>
+// Высота окна для первых экранов и карт (--vh). Измеряется при открытии и дальше меняется, только когда меняется ширина (поворот экрана)
+// или на компьютере. Иначе во встроенных браузерах (Telegram) блоки растут, когда при прокрутке прячутся панели
+(function(){var d=document.documentElement,pc=matchMedia('(hover:hover) and (pointer:fine)'),w=0,go=false;
+function f(){var i=document.createElement('i');i.style.cssText='position:fixed;top:0;height:100vh;height:100svh;visibility:hidden';d.appendChild(i);var h=i.offsetHeight||innerHeight;d.removeChild(i);if(h<200)return;w=d.clientWidth;window.VH=h;d.style.setProperty('--vh',h/100+'px');[740,700,600].forEach(function(n){d.classList.toggle('h'+n,h<=n)})}
+f();addEventListener('touchmove',function(){go=true},{passive:true});addEventListener('focusin',function(){go=true});addEventListener('resize',function(){if(pc.matches||d.clientWidth!==w||!go)f()})})()
+</script>
 {!site.openToSearch && <meta name="robots" content="noindex,nofollow" />}
 <title>{t}</title>
 <meta name="description" content={d} />

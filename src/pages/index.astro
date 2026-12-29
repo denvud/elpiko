@@ -6,30 +6,16 @@ import ProjectCard from '../components/ProjectCard.astro';
 import Reviews from '../components/Reviews.astro';
 import Sign from '../components/Sign.astro';
 
-// первый экран: проекты под четырьмя снимками, порядок как у снимков
-const slides = [
-  ['ofis', 'Отделка офиса', 'Стена-волна из гнутых ламелей'],
-  ['bazilika', 'Базилика святой Екатерины', 'Скамьи. Невский проспект'],
-  ['ostrov', 'Квартира в ЖК «Остров»', 'Реечный потолок и стена'],
-  ['repino', 'Репинская усадьба', 'Стеновые панели и скрытые двери'],
-];
 ---
 <Site file="index.html" clear share="Столярная мануфактура «Эльпико»"
   title="Эльпико. Столярная мануфактура в Санкт-⁠Петербурге"
   description="Мебель и интерьеры из массива на заказ: проект, изготовление и монтаж. Свой цех 600 м² в Петербурге.">
 
 <section class="hero" aria-label="Столярная мануфактура «Эльпико»">
-  <div class="hs"><Photo name="hero" load="first" class="on" /><Photo name="bazilika-detal" position="82% 50%" /><Photo name="ostrov" /><Photo name="stena" /></div>
+  <div class="hs"><Photo name="hero" load="first" /></div>
   <div class="w hh"><h1>Столярная<br />мануфактура</h1><p class="fl a">Санкт-<br />Петербург</p><p class="fl b">Более 20 лет <br />с деревом</p></div>
   <div class="w hb">
     <div><p class="ld">Мебель и интерьеры из массива на заказ. Проектируем, изготавливаем и монтируем сами: от одной библиотеки до деревянного интерьера под ключ.</p><p class="acts"><a class="btn li" href="#obekty">Смотреть проекты</a><a class="btn ol" href="#zayavka">Обсудить проект</a></p></div>
-    <div class="hn">
-      <div class="hc">{slides.map(([slug, name, what], i) => <a href={`obekt-${slug}.html`} class={i ? undefined : 'on'}><b>{name}</b><span>{' '}{what}</span></a>)}</div>
-      <div class="hd">
-        {slides.map(([, name], i) => <button class={i ? 'd' : 'd on'} aria-label={`Фото ${i + 1}: ${name}`}><i></i></button>)}
-        <button class="pz" aria-label="Остановить смену фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg></button>
-      </div>
-    </div>
     <div class="fc">
       <div><p class="t">Свой цех 600 м² в Петербурге<Sign class="e" /></p><p class="b"><strong>300+</strong><span>проектов выполнено для частных заказчиков и бизнеса</span></p></div>
     </div>
