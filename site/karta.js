@@ -43,12 +43,14 @@ class Map2{
  marks(){const R=30,g=[];for(const p of this.pts){const[X,Y]=this.at(p.x,p.y),o=p.id!==this.sel&&g.find(o=>!o.s&&Math.hypot(o.X-X,o.Y-Y)<R);if(o){o.p.push(p);const n=o.p.length;o.X+=(X-o.X)/n;o.Y+=(Y-o.Y)/n}else g.push({X,Y,p:[p],s:p.id===this.sel})}
   const live=new Set;this.occ=this.o.res?this.o.res(this.w,this.h):[];if(this.kz){const z=this.kz;this.occ.push([z.offsetLeft-6,z.offsetTop-6,z.offsetLeft+z.offsetWidth+6,z.offsetTop+z.offsetHeight+6])}for(const o of g){const one=o.p.length===1,k=o.p.map(p=>p.k).join('|');live.add(k);let b=this.nodes.get(k);if(!b){b=el('button',one?'kp':'kp n');b.type='button';if(one)b.setAttribute('aria-label',o.p[0].t+(o.p[0].a?', '+o.p[0].a.replace(/<[^>]+>/g,''):''));else{b.textContent=o.p.length;b.setAttribute('aria-label','Проектов рядом: '+o.p.length+'. Показать ближе')}
     if(one&&this.o.names!==false){b.append(el('span','kn1',o.p[0].t))}
-    b.onclick=e=>{e.stopPropagation();const pp=b._p;if(pp.length===1)this.pick(pp[0].id,pp[0].k);else{this.moved=true;this.pick(null);this.go(this.fit(pp,.9))}};
+    b.onclick=e=>{e.stopPropagation();const pp=b._p;if(this.strip())return this.o.open(pp,q('.kex',this.box));if(pp.length===1)this.pick(pp[0].id,pp[0].k);else{this.moved=true;this.pick(null);this.go(this.fit(pp,.9))}};
     b._p=o.p;this.nodes.set(k,b);this.mk.append(b)}b._p=o.p;
    const off=o.X<-20||o.Y<-20||o.X>this.w+20||o.Y>this.h+20;b.hidden=off;b.style.transform=`translate(${o.X.toFixed(1)}px,${o.Y.toFixed(1)}px)`;b.classList.toggle('on',one&&o.p[0].id===this.sel);b.classList.toggle('lf',o.X>this.w*.62);const h=one?11:20;off||this.occ.push([o.X-h,o.Y-h,o.X+h,o.Y+h]);
    if(one&&this.o.tags&&!off){const w=o.p[0].t.length*8.4+26;this.occ.push(o.X>this.w*.62?[o.X-w,o.Y-15,o.X,o.Y+15]:[o.X,o.Y-15,o.X+w,o.Y+15])}}
   for(const[k,b]of this.nodes)if(!live.has(k)){b.remove();this.nodes.delete(k)}
   if(this.pc&&!this.pc.hidden){const p=this.pts.find(p=>p.k===this.sk);if(!p)return this.pick(null);const[X,Y]=this.at(p.x,p.y),w=this.pc.offsetWidth,h=this.pc.offsetHeight,T=this.top(),up=Y-h-20>=T||Y+20+h>this.h;this.pc.style.transform=`translate(${cl(X-w/2,10,Math.max(10,this.w-w-10)).toFixed(1)}px,${(up?Y-h-20:Y+20).toFixed(1)}px)`;this.pc.style.visibility=X<-10||Y<-10||X>this.w+10||Y>this.h+10?'hidden':''}}
+ // узкая полоса на телефоне: карточка в ней не поместится, нажатие открывает карту на весь экран
+ strip(){return this.o.open&&this.h<320}
  // сколько пикселей карты сверху закрывает закреплённая шапка
  top(){const t=this.o.live==='in'&&q('.top');return t?Math.max(0,t.getBoundingClientRect().bottom-this.box.getBoundingClientRect().top)+8:8}
  pick(id,k){this.sel=id;const p=id&&this.pts.find(p=>k?p.k===k:p.id===id);this.sk=p&&p.k;if(!this.pc){this.pc=el('div','kpc');this.box.append(this.pc)}
@@ -67,7 +69,7 @@ class Map2{
    if(P.size===2){const o=[...P].find(([k])=>k!==e.pointerId)[1],r=b.getBoundingClientRect(),d0=Math.hypot(a[0]-o[0],a[1]-o[1])||1,d1=Math.hypot(e.clientX-o[0],e.clientY-o[1])||1;this.x-=dx/2/this.z;this.y-=dy/2/this.z;this.zoom(d1/d0,(e.clientX+o[0])/2-r.left,(e.clientY+o[1])/2-r.top,0)}
    else{this.x-=dx/this.z;this.y-=dy/this.z;this.lim();this.draw()}P.set(e.pointerId,[e.clientX,e.clientY])},up=e=>{P.delete(e.pointerId);P.size||b.classList.remove('dr')};
   b.addEventListener('pointermove',mv);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);
-  b.addEventListener('click',e=>{if(d<6&&(e.target===this.cv||e.target===b))this.pick(null)});
+  b.addEventListener('click',e=>{if(d<6&&(e.target===this.cv||e.target===b))this.strip()?this.o.open(null,q('.kex',b)):this.pick(null)});
   b.addEventListener('dblclick',e=>{if(e.target.closest('.kp,.kz,.kpc'))return;const r=b.getBoundingClientRect();this.zoom(2,e.clientX-r.left,e.clientY-r.top)});
   if(inl){const two=e=>{e.touches.length>1&&e.cancelable&&e.preventDefault()};b.addEventListener('touchstart',two,{passive:false});b.addEventListener('touchmove',two,{passive:false})}
   b.addEventListener('wheel',e=>{if(inl&&!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const r=b.getBoundingClientRect();this.zoom(Math.exp(-cl(e.deltaY*(e.deltaMode?18:1),-160,160)*.0032),e.clientX-r.left,e.clientY-r.top,0)},{passive:false});
@@ -76,6 +78,7 @@ class Map2{
 // что показывать
 const P=box=>{const kind=box.dataset.karta;
  if(kind==='kontakty')return Object.entries(K.c).map(([id,[x,y,t,a,h,v]])=>({id,k:id,x,y,t,a,h,v}));
+ if(kind==='obekt'){const{id,t}=box.dataset,o=K.o[id]||[];return o.map(([x,y,a],j)=>({id:id+j,k:id+j,x,y,t:o[1]?a:t,a:o[1]?'':a}))}
  const r=[];for(const e of qa('.pg .oc:not([hidden])')){const a=q('a',e),id=a.getAttribute('href').replace(/^obekt-|\.html$/g,''),t=q('h2,h3',e).textContent,m=q('img',e),i=(m.getAttribute('srcset')||m.src).split(' ')[0];(K.o[id]||[]).forEach(([x,y,ad],j)=>r.push({id,k:id+j,x,y,a:ad,t,h:a.getAttribute('href'),i}))}return r};
 const nosvc='<p class="kos">© участники OpenStreetMap</p>';
 function dlg(box,kind){let D,M,F=null;const ob=kind!=='kontakty',ti=ob?'Проекты на карте':'Офис и производство';
@@ -84,22 +87,23 @@ function dlg(box,kind){let D,M,F=null;const ob=kind!=='kontakty',ti=ob?'Прое
    ob&&(q('.kct b',D).textContent=it.length);q('.kno',D).hidden=!!it.length},
   hv=(id,on)=>{for(const b of M.nodes.values())b.classList.toggle('hv',!!on&&b._p.some(p=>p.id===id))};
  const make=()=>{D=el('dialog','kd');D.setAttribute('aria-label',ti);D.innerHTML=`<div class="kdl"><header><h2>${ti}</h2><button type="button" class="kx" aria-label="Закрыть карту"><i></i><i></i></button></header><form class="kf"></form>${ob?'<p class="kct">Показано: <b></b></p>':''}<ul class="kl"></ul><p class="kno" hidden>Таких проектов на сайте пока нет.</p></div><div class="km" data-karta="${kind}"></div>`;document.body.append(D);
-  const fl=q('.flt'),f=q('.kf',D);if(ob&&fl){for(const s of qa('.ch',fl)){const c=s.cloneNode(true);qa('input',c).forEach(i=>{i.id='k-'+i.id;i.name='k-'+i.name});f.append(c)}f.addEventListener('change',e=>{const n=e.target.name.slice(2);qa('input',fl).find(i=>i.name===n&&i.value===e.target.value).checked=true;fl.dispatchEvent(new Event('change',{bubbles:true}))})}else f.remove();
+  const fl=q('.flt'),f=q('.kf',D);if(ob&&fl){for(const s of qa('.sl0',fl)){const c=s.cloneNode(true),i=q('select',c);i.id='k-'+i.id;i.name='k-'+i.name;f.append(c)}f.addEventListener('change',e=>{fl[e.target.name.slice(2)].value=e.target.value;fl.dispatchEvent(new Event('change',{bubbles:true}))})}else f.remove();
   M=new Map2(q('.km',D),{live:true,pad:ob?[70,60,70,60]:[120,160,110,160],tags:!ob,pick:id=>qa('.kli',D).forEach(b=>b.classList.toggle('on',!!id&&b.dataset.id===id))});q('.km',D).insertAdjacentHTML('beforeend',nosvc);
   q('.kx',D).onclick=()=>D.close();D.addEventListener('close',()=>{F&&F.focus({preventScroll:true})});F=null};
- const sync=()=>{if(!D||!D.open)return;const fl=q('.flt');if(fl)qa('.kf .ch',D).forEach(s=>{const n=s.dataset.f;qa('input',s).forEach(i=>i.checked=i.value===fl[n].value)});list();M.moved=false;M.set(P(box))};
+ const same=()=>{const fl=q('.flt');if(fl)qa('.kf select',D).forEach(i=>i.value=fl[i.name.slice(2)].value)},sync=()=>{if(!D||!D.open)return;same();list();M.moved=false;M.set(P(box))};
  addEventListener('otbor',()=>sync());
- return(pp,from)=>{D||make();F=from||document.activeElement;D.showModal();M.size();M.moved=false;const p=P(box);const fl=q('.flt');if(fl)qa('.kf .ch',D).forEach(s=>qa('input',s).forEach(i=>i.checked=i.value===fl[s.dataset.f].value));list();M.pick(null);M.set(p,0);if(pp&&pp.length)pp.length===1?M.show(pp[0].id):M.go(M.fit(pp,.9),720);q('.km',D).focus({preventScroll:true})}}
-// data-vid: ekran карта на первом экране под прозрачной шапкой, polosa во всю ширину под шапкой, sbok рядом со списком
+ return(pp,from)=>{D||make();F=from||document.activeElement;D.showModal();M.size();M.moved=false;const p=P(box);same();list();M.pick(null);M.set(p,0);if(pp&&pp.length)pp.length===1?M.show(pp[0].id):M.go(M.fit(pp,.9),720);q('.km',D).focus({preventScroll:true})}}
+// виды: obekty рядом со списком (на телефоне узкой полосой над ним), obekt на странице проекта, kontakty
 const VID={
- ekran:{pad:(w,h)=>w>999?[138,70,58,Math.min(520,w*.34)]:[126,44,132,44],res:(w,h)=>{const t=q('.mpt'),r=t&&t.getBoundingClientRect(),b=q('.mph').getBoundingClientRect(),o=[[0,0,w,104]];for(const e of t?t.children:[]){const c=e.getBoundingClientRect();o.push([c.left-b.left,c.top-b.top-6,c.right-b.left,c.bottom-b.top+6])}return o}},
- polosa:{pad:[52,70,46,70]},sbok:{pad:[52,64,48,44]},
+ obekty:{pad:(w,h)=>h<320?[26,w>600?70:58,22,30]:[52,64,48,44]},
+ obekt:{max:.062,pad:[70,120,70,120],tags:true},
  kontakty:{max:.13,pad:(w,h)=>w>520?[110,130,80,130]:[80,64,70,64],tags:true}};
-const boot=()=>qa('.km[data-karta]').forEach(box=>{if(box._m||box.closest('.kd'))return;const kind=box.dataset.karta,ko=kind==='kontakty',V=VID[ko?kind:box.dataset.vid||'polosa'],open=ko?null:dlg(box,kind);
+const boot=()=>qa('.km[data-karta]').forEach(box=>{if(box._m||box.closest('.kd'))return;const kind=box.dataset.karta,ko=kind==='kontakty',V=VID[kind],open=kind==='obekty'?dlg(box,kind):null;
  const m=box._m=new Map2(box,{live:'in',open,...V});box.insertAdjacentHTML('beforeend',nosvc);m.set(P(box),0);
  if(ko){qa('[data-metka]').forEach(b=>{b.hidden=false;b.onclick=()=>{const r=box.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)box.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});m.show(b.dataset.metka,.05)}});return}
+ if(!open)return;
  addEventListener('otbor',()=>m.set(P(box)));
  // наведение на карточку проекта подсвечивает его метку
- if(box.dataset.vid==='sbok')qa('.pg .oc').forEach(e=>{const id=q('a',e).getAttribute('href').replace(/^obekt-|\.html$/g,''),hv=on=>{for(const b of m.nodes.values())b.classList.toggle('hv',on&&b._p.some(p=>p.id===id))};e.onmouseenter=()=>hv(true);e.onmouseleave=()=>hv(false)})});
+ qa('.pg .oc').forEach(e=>{const id=q('a',e).getAttribute('href').replace(/^obekt-|\.html$/g,''),hv=on=>{for(const b of m.nodes.values())b.classList.toggle('hv',on&&b._p.some(p=>p.id===id))};e.onmouseenter=()=>hv(true);e.onmouseleave=()=>hv(false)})});
 Promise.all(['400 16px Oranienbaum','400 12px Onest'].map(f=>document.fonts.load(f,'Проба'))).then(boot,boot);
 })();

@@ -21,8 +21,11 @@ const uf=q('.uw figure');if(uf&&window.IntersectionObserver){const um=qa('img',u
 // где браузер так не умеет или движение уменьшено, карточки просто проявляются
 const fl=q('.flt');
 if(fl){const L=qa('.pg .oc'),ap=()=>{const t=fl.tip.value,r=fl.rab.value;let n=0;for(const e of L){const ok=(!t||e.dataset.k===t)&&(!r||e.dataset.w.split(' ').includes(r));e.hidden=!ok;n+=ok}q('.cnt b').textContent=n;q('.none').hidden=!!n;const p=new URLSearchParams;t&&p.set('tip',t);r&&p.set('rab',r);try{history.replaceState(null,'',p+''?'?'+p:location.pathname)}catch{}dispatchEvent(new Event('otbor'))};
- const p=new URLSearchParams(location.search);for(const n of['tip','rab'])if(p.get(n))fl[n].value=p.get(n);let vn=0;const VT=document.startViewTransition&&!RM,go=()=>{if(!VT||q('dialog[open]'))return ap();L.forEach((e,i)=>e.style.viewTransitionName='oc'+i);const n=++vn,end=()=>{if(n===vn)L.forEach(e=>e.style.viewTransitionName='')};document.startViewTransition(ap).finished.then(end,end)};
- fl.addEventListener('change',go);q('.rs').onclick=()=>{fl.reset();go();q('input:checked',fl).focus()};ap();VT||requestAnimationFrame(()=>q('.pg .og').classList.add('rdy'))}
+ const p=new URLSearchParams(location.search);for(const n of['tip','rab']){fl[n].value=p.get(n)||'';if(fl[n].selectedIndex<0)fl[n].value=''}let vn=0;const VT=document.startViewTransition&&!RM,an=f=>{if(!VT||q('dialog[open]'))return f();L.forEach((e,i)=>e.style.viewTransitionName='oc'+i);const n=++vn,end=()=>{if(n===vn)L.forEach(e=>e.style.viewTransitionName='')};document.startViewTransition(f).finished.then(end,end)},go=()=>an(ap);
+ fl.addEventListener('change',go);q('.rs').onclick=()=>{fl.reset();go();fl.tip.focus()};ap();VT||requestAnimationFrame(()=>q('.pg .og').classList.add('rdy'));
+ // «Скрыть карту»: список занимает всю ширину, выбор запоминается
+ const kt=q('.kt0'),R=document.documentElement,tx=()=>{const n=R.classList.contains('nk');kt.textContent=n?'Показать карту':'Скрыть карту';kt.setAttribute('aria-expanded',!n)};tx();
+ kt.onclick=()=>an(()=>{const n=R.classList.toggle('nk');try{localStorage.setItem('elpikoKarta',n?'0':'1')}catch{}tx()})}
 // Карта: файл с подложкой загружается, когда до карты осталось немного.
 const km=qa('.km');if(km.length){const o=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();document.head.append(Object.assign(document.createElement('script'),{src:'karta.js'}))},{rootMargin:'700px'});km.forEach(m=>o.observe(m))}
 // Переход в проект и обратно: снимок карточки становится первым экраном проекта
