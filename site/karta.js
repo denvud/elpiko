@@ -41,16 +41,20 @@ class Map2{
   for(const[t,x,y,an,a]of K.s)if(z>=a){const[X,Y]=this.at(x,y);put(t,X,Y,`400 11.5px ${ss}`,C.t2,{an,h:12})}}
  // метки: близкие собираются в группу с числом
  marks(){const R=30,g=[];for(const p of this.pts){const[X,Y]=this.at(p.x,p.y),o=p.id!==this.sel&&g.find(o=>!o.s&&Math.hypot(o.X-X,o.Y-Y)<R);if(o){o.p.push(p);const n=o.p.length;o.X+=(X-o.X)/n;o.Y+=(Y-o.Y)/n}else g.push({X,Y,p:[p],s:p.id===this.sel})}
-  const live=new Set;this.occ=this.o.res?this.o.res(this.w,this.h):[];if(this.kz){const z=this.kz;this.occ.push([z.offsetLeft-6,z.offsetTop-6,z.offsetLeft+z.offsetWidth+6,z.offsetTop+z.offsetHeight+6])}for(const o of g){const one=o.p.length===1,k=o.p.map(p=>p.k).join('|');live.add(k);let b=this.nodes.get(k);if(!b){b=el('button',one?'kp':'kp n');b.type='button';if(one)b.setAttribute('aria-label',o.p[0].t+(o.p[0].a?', '+o.p[0].a.replace(/<[^>]+>/g,''):''));else{b.textContent=o.p.length;b.setAttribute('aria-label','Проектов рядом: '+o.p.length+'. Показать ближе')}
+  const live=new Set;this.edge(g);this.occ=this.o.res?this.o.res(this.w,this.h):[];if(this.kz){const z=this.kz;this.occ.push([z.offsetLeft-6,z.offsetTop-6,z.offsetLeft+z.offsetWidth+6,z.offsetTop+z.offsetHeight+6])}for(const o of g){const one=o.p.length===1,k=o.p.map(p=>p.k).join('|');live.add(k);if(o.e)live.add('e'+k),live.delete(k);const kk=o.e?'e'+k:k;let b=this.nodes.get(kk);if(!b){b=el('button',one?'kp':'kp n');b.type='button';if(one)b.setAttribute('aria-label',o.p[0].t+(o.p[0].a?', '+o.p[0].a.replace(/<[^>]+>/g,''):''));else{b.textContent=o.p.length;b.setAttribute('aria-label',(o.e?'Проектов за краем карты: ':'Проектов рядом: ')+o.p.length+'. Показать'+(o.e?'':' ближе'))}
+    if(o.e){b.classList.add('ed');b.classList.toggle('n',!one)}
     if(one&&this.o.names!==false){b.append(el('span','kn1',o.p[0].t))}
-    b.onclick=e=>{e.stopPropagation();const pp=b._p;if(this.strip())return this.o.open(pp,q('.kex',this.box));if(pp.length===1)this.pick(pp[0].id,pp[0].k);else{this.moved=true;this.pick(null);this.go(this.fit(pp,.9))}};
-    b._p=o.p;this.nodes.set(k,b);this.mk.append(b)}b._p=o.p;
-   const off=o.X<-20||o.Y<-20||o.X>this.w+20||o.Y>this.h+20;b.hidden=off;b.style.transform=`translate(${o.X.toFixed(1)}px,${o.Y.toFixed(1)}px)`;b.classList.toggle('on',one&&o.p[0].id===this.sel);b.classList.toggle('lf',o.X>this.w*.62);const h=one?11:20;off||this.occ.push([o.X-h,o.Y-h,o.X+h,o.Y+h]);
+    b.onclick=e=>{e.stopPropagation();const pp=b._p;if(this.strip())return this.o.open(pp,q('.kex',this.box));if(b.classList.contains('ed'))return pp.length===1?this.show(pp[0].id,.012):(this.moved=true,this.go(this.fit(pp,.05)));if(pp.length===1)this.pick(pp[0].id,pp[0].k);else{this.moved=true;this.pick(null);this.go(this.fit(pp,.9))}};
+    b._p=o.p;this.nodes.set(kk,b);this.mk.append(b)}b._p=o.p;
+   const off=o.X<-20||o.Y<-20||o.X>this.w+20||o.Y>this.h+20;b.hidden=off;if(o.e){const[a,dx,dy]=o.e;b.style.setProperty('--a',a+'deg');b.style.setProperty('--dx',dx+'px');b.style.setProperty('--dy',dy+'px')}b.style.transform=`translate(${o.X.toFixed(1)}px,${o.Y.toFixed(1)}px)`;b.classList.toggle('on',one&&o.p[0].id===this.sel);b.classList.toggle('lf',o.X>this.w*.62);const h=one?11:20;off||this.occ.push([o.X-h,o.Y-h,o.X+h,o.Y+h]);
    if(one&&this.o.tags&&!off){const w=o.p[0].t.length*8.4+26;this.occ.push(o.X>this.w*.62?[o.X-w,o.Y-15,o.X,o.Y+15]:[o.X,o.Y-15,o.X+w,o.Y+15])}}
   for(const[k,b]of this.nodes)if(!live.has(k)){b.remove();this.nodes.delete(k)}
   if(this.pc&&!this.pc.hidden){const p=this.pts.find(p=>p.k===this.sk);if(!p)return this.pick(null);const[X,Y]=this.at(p.x,p.y),w=this.pc.offsetWidth,h=this.pc.offsetHeight,T=this.top(),up=Y-h-20>=T||Y+20+h>this.h;this.pc.style.transform=`translate(${cl(X-w/2,10,Math.max(10,this.w-w-10)).toFixed(1)}px,${(up?Y-h-20:Y+20).toFixed(1)}px)`;this.pc.style.visibility=X<-10||Y<-10||X>this.w+10||Y>this.h+10?'hidden':''}}
+ // карта полосой: объект не поместился по высоте, его метка прижимается к краю со стрелкой в его сторону
+ edge(g){if(!this.o.edge||this.moved)return;const W=this.w,H=this.h,kz=this.kz,R=kz&&kz.offsetWidth?W-kz.offsetLeft+22:22,out=[];for(let i=g.length;i--;){const o=g[i],x=cl(o.X,20,W-R),y=cl(o.Y,20,H-(o.X<250?34:20));if(o.X>=6&&o.X<=W-6&&o.Y>=6&&o.Y<=H-6)continue;g.splice(i,1);if(o.s)continue;const v=o.Y<6?[-45,0,1.5]:o.Y>H-6?[135,0,-1.5]:o.X<6?[-135,1.5,0]:[45,-1.5,0],m=out.find(m=>Math.hypot(m.X-x,m.Y-y)<34);m?m.p.push(...o.p):out.push({X:x,Y:y,p:[...o.p],e:v})}
+  for(const m of out){const c=g.find(o=>Math.hypot(o.X-m.X,o.Y-m.Y)<30);if(c)m.X=cl(m.X+(m.X>=c.X?34:-34),20,W-R);g.push(m)}}
  // узкая полоса на телефоне: карточка в ней не поместится, нажатие открывает карту на весь экран
- strip(){return this.o.open&&this.h<320}
+ strip(){return this.o.open&&this.w<700}
  // сколько пикселей карты сверху закрывает закреплённая шапка
  top(){const t=this.o.live==='in'&&q('.top');return t?Math.max(0,t.getBoundingClientRect().bottom-this.box.getBoundingClientRect().top)+8:8}
  pick(id,k){this.sel=id;const p=id&&this.pts.find(p=>k?p.k===k:p.id===id);this.sk=p&&p.k;if(!this.pc){this.pc=el('div','kpc');this.box.append(this.pc)}
@@ -58,7 +62,7 @@ class Map2{
   this.o.pick&&this.o.pick(id);this.draw();if(p){const[X,Y]=this.at(p.x,p.y),m=Math.min(70,this.w*.12),ph=this.pc.offsetHeight,T=this.top(),ok=X>=m&&X<=this.w-m;if(!ok||Y<T||Y>this.h-24||(Y-ph-20<T&&Y+20+ph>this.h-8)){const y=Math.min(T+ph+34,this.h-26);this.moved=true;this.go({z:this.z,x:ok?this.x:p.x,y:p.y-(y-this.h/2)/this.z},420)}}}
  // точка с соседями: приближаем так, чтобы метка вышла из группы
  show(id,zm=.02){const p=this.pts.find(p=>p.id===id);if(!p)return;const n=Math.min(...this.pts.filter(o=>o.k!==p.k).map(o=>Math.hypot(o.x-p.x,o.y-p.y)));this.sel=null;const z=cl(46/Math.max(n,30),Math.max(this.z,zm),.8);this.moved=true;this.go({z,x:p.x,y:p.y-Math.min(this.h*.18,90)/z},720);setTimeout(()=>{this.sel=id;this.pick(id,p.k)},RM?0:560)}
- set(p,v){this.pts=p;this.moved=false;if(this.sel&&!p.some(a=>a.id===this.sel))this.pick(null);if(p.length){this.home=()=>this.fit(this.pts,this.o.max);v===undefined?this.go(this.home()):v!==false&&this.go(this.home(),v)}else this.draw()}
+ set(p,v){this.pts=p;this.moved=false;if(this.sel&&!p.some(a=>a.id===this.sel))this.pick(null);if(p.length){this.home=()=>{let p=[...this.pts];const m=Math.max(this.w/K.W,this.h/K.H);if(this.o.edge)while(p.length>2&&this.fit(p).z<m*1.04){const y=p.map(a=>a.y).sort((a,b)=>a-b)[p.length>>1];p.splice(p.reduce((b,a,i)=>Math.abs(a.y-y)>Math.abs(p[b].y-y)?i:b,0),1)}return this.fit(p,this.o.max)};v===undefined?this.go(this.home()):v!==false&&this.go(this.home(),v)}else this.draw()}
  zoom(k,X=this.w/2,Y=this.h/2,ms=260){this.moved=true;const x=(X-this.w/2)/this.z+this.x,y=(Y-this.h/2)/this.z+this.y,m=Math.max(this.w/K.W,this.h/K.H),z=cl(this.z*k,m,1.7);this.go({z,x:x-(X-this.w/2)/z,y:y-(Y-this.h/2)/z},ms)}
  // inl: карта стоит на странице. Мышью и пальцем вбок двигается она, колесо и палец вверх-вниз листают страницу,
  // масштаб меняют кнопки, двойное нажатие, два пальца или колесо с Ctrl
@@ -93,9 +97,9 @@ function dlg(box,kind){let D,M,F=null;const ob=kind!=='kontakty',ti=ob?'Прое
  const same=()=>{const fl=q('.flt');if(fl)qa('.kf input',D).forEach(i=>i.checked=fl[i.name.slice(2)].value===i.value);qa('.kf .ch',D).forEach(c=>c._fit?c._fit():ryad(c,matchMedia('(max-width:760px)')))},sync=()=>{if(!D||!D.open)return;same();list();M.moved=false;M.set(P(box))};
  addEventListener('otbor',()=>sync());
  return(pp,from)=>{D||make();F=from||document.activeElement;D.showModal();M.size();M.moved=false;const p=P(box);same();list();M.pick(null);M.set(p,0);if(pp&&pp.length)pp.length===1?M.show(pp[0].id):M.go(M.fit(pp,.9),720);q('.km',D).focus({preventScroll:true})}}
-// виды: obekty рядом со списком (на телефоне узкой полосой над ним), obekt на странице проекта, kontakty
+// виды: obekty полосой под отбором (на телефоне нажатие открывает её на весь экран), obekt на странице проекта, kontakty
 const VID={
- obekty:{pad:(w,h)=>h<320?[26,w>600?70:58,22,30]:[52,64,48,44]},
+ obekty:{pad:(w,h)=>w>600?[30,84,34,40]:[26,58,22,30],edge:true},
  obekt:{max:.05,pad:[26,60,26,60],names:false,still:true},
  kontakty:{max:.13,pad:(w,h)=>w>520?[110,130,80,130]:[80,64,70,64],tags:true}};
 const boot=()=>qa('.km[data-karta]').forEach(box=>{if(box._m||box.closest('.kd'))return;const kind=box.dataset.karta,ko=kind==='kontakty',V=VID[kind],open=kind==='obekty'?dlg(box,kind):null;
