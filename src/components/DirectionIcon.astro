@@ -1,0 +1,7 @@
+---
+// Контурный значок направления. Рисунок строится в src/lib/icons.ts
+import { icon, ICON, type DirectionIconName } from '../lib/icons';
+interface Props { name: DirectionIconName }
+const { name } = Astro.props;
+---
+<svg class="di" viewBox={`0 0 ${ICON} ${ICON}`} aria-hidden="true">{icon(name).map((s) => <path d={s.d} class={s.open ? 'o' : undefined} />)}</svg>

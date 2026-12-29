@@ -655,7 +655,6 @@ html:has(.kd[open]){overflow:hidden}
 /* «Что мы делаем»: шапка страницы и четыре варианта подачи */
 .uh{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px clamp(32px,5vw,96px);align-items:end}
 .uh .ld{margin:0}
-.uh .mu{margin-top:6px}
 @media(max-width:999px){.uh{grid-template-columns:minmax(0,1fr)}}
 .usg b,.usg .prc span{font-variant-numeric:tabular-nums}
 .prc{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}
@@ -665,25 +664,14 @@ html:has(.kd[open]){overflow:hidden}
 .lks:has(.btn){align-items:center}
 .lks .al{padding-block:4px}
 /* 1. карточки */
-.u1{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:clamp(28px,3vw,52px)}
-.u1>li{grid-column:span 2;display:flex;flex-direction:column;background:var(--paper);border-radius:3px;overflow:hidden;scroll-margin-top:calc(var(--h) + 16px)}
-.u1>li:nth-child(-n+2){grid-column:span 3}
-.u1 .ph{display:block;overflow:hidden;aspect-ratio:3/2}
-.u1>li:nth-child(-n+2) .ph{aspect-ratio:16/9.4}
-.u1 .ph img{width:100%;height:100%;object-fit:cover;transition:scale .3s var(--eo)}
-.u1 .bx{flex:1;display:flex;flex-direction:column;margin:0 5px 5px;border:1px solid var(--stone);border-top:0;padding:clamp(16px,1.5vw,26px) clamp(14px,1.4vw,24px) clamp(12px,1.2vw,18px)}
-.u1 h2{font-size:clamp(25px,2.1vw,37px);line-height:1.05}
-.u1 h2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
-.u1 .bx>p:not([class]){margin:10px 0 18px;max-width:34em;text-wrap:pretty}
-.u1 .bt{margin-top:auto;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;padding-top:12px;border-top:1px solid var(--stone)}
-@media(hover:hover) and (pointer:fine){.u1 .ph:hover img{scale:1.02}}
-@media(max-width:999px){.u1{grid-template-columns:repeat(2,minmax(0,1fr))}.u1>li:nth-child(n){grid-column:span 1}.u1>li:first-child{grid-column:1/-1}.u1>li:nth-child(2) .ph{aspect-ratio:3/2}}
-@media(max-width:700px){.u1{grid-template-columns:minmax(0,1fr)}.u1>li:nth-child(n){grid-column:auto}.u1>li:nth-child(n) .ph{aspect-ratio:4/3}.u1 .prc{column-gap:10px}.u1 .prc b{font-size:17px}.u1 .prc span{font-size:15px}.u1 .bt{column-gap:12px}}
+@media(hover:hover) and (pointer:fine){}
+@media(max-width:999px){}
+@media(max-width:700px){}
 /* 2. указатель: раскрывающийся перечень и одна фотография, которая меняется вместе с ним */
 /* 3. панели: пять фотографий рядом, выбранная раскрывается */
 /* 4. прейскурант с фотографиями */
 /* переключатель вариантов страницы: временный, убрать после выбора */
-@media(prefers-reduced-motion:reduce){.u1 .ph img{transition:none!important}}
+@media(prefers-reduced-motion:reduce){}
 /* согласие в одну строку: на узких экранах текст короче */
 @media(max-width:560px){.sgl{display:none}}
 @media(max-width:350px){.sg1{display:none}}
@@ -957,3 +945,38 @@ html:has(.kd[open]){overflow:hidden}
 .ck input[type=checkbox]{appearance:none;width:14px;height:14px;border:1px solid #8e8881;border-radius:3px;background:var(--white) center/10px 10px no-repeat;box-shadow:none;cursor:pointer}
 .ck input[type=checkbox]:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23625f5b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.8 5.3 4 7.5 8.3 2.7'/%3E%3C/svg%3E")}
 @media(forced-colors:active){.ck input[type=checkbox]{appearance:auto}}
+/* «Что мы делаем»: значок, название, цена. Карточка целиком ведёт на страницу направления */
+.usg h1{margin:0}
+.u1{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:clamp(28px,3vw,52px)}
+.u1>li{scroll-margin-top:calc(var(--h) + 16px)}
+.u1 a{--cf:var(--paper);height:100%;display:flex;flex-direction:column;border-radius:var(--r);background:var(--cf);padding:clamp(20px,1.9vw,34px) clamp(18px,1.6vw,30px) clamp(18px,1.6vw,28px);transition:background-color .2s}
+.di{display:block;width:clamp(84px,7.4vw,132px);aspect-ratio:1;overflow:visible;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;fill:var(--cf,var(--white));transition:fill .2s}
+.di .o{fill:none}
+.u1 h2{margin:auto 0 0;padding-top:clamp(36px,4.6vw,84px);font-size:clamp(24px,1.95vw,34px);line-height:1.08}
+.u1 .prc{margin-top:12px;display:block}
+.u1 .prc b{display:block;font:500 17px/1.4 var(--sb,inherit)}
+.u1 .prc span{display:block;font-size:15px;line-height:1.45}
+@media(hover:hover) and (pointer:fine){.u1 a:hover{--cf:var(--cream)}}
+@media(max-width:1199px){.u1{grid-template-columns:repeat(6,minmax(0,1fr))}.u1>li{grid-column:span 2}.u1>li:nth-child(n+4){grid-column:span 3}.u1 h2{padding-top:32px}}
+@media(max-width:700px){.u1{grid-template-columns:minmax(0,1fr);gap:8px}.u1>li:nth-child(n){grid-column:auto}
+.u1 a{display:grid;grid-template-columns:60px minmax(0,1fr);gap:0 18px;align-items:center;padding:16px 18px}
+.di{width:60px;stroke-width:2}.u1 h2{padding:0;align-self:end}.u1 .prc{margin-top:3px;align-self:start;display:flex;gap:0 10px}.u1 .di{grid-row:span 2}.u1 .prc b{font-size:16px}}
+/* этапы без снимка: по три в ряд, одна фраза на этап */
+.st3 .uh{align-items:end}
+.stp.st3 ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3vw,52px) 12px;padding:0;margin-top:clamp(32px,3.6vw,64px)}
+.st3 li{border:0;padding:0 clamp(12px,2vw,40px) 0 0}
+.st3 .uh h2+.ld{margin:0;max-width:32em}
+@media(max-width:999px){.stp.st3 ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.stp.st3 ol{grid-template-columns:minmax(0,1fr);gap:22px}}
+/* «Компания»: портал стоит на сетке. Ребро пилястры (10,35% ширины снимка) совпадает
+   с началом правой половины, по той же линии ниже стоят цифры */
+.portal .dkc{left:calc(50% + 6px);right:0;bottom:auto;top:clamp(20px,3vw,56px);width:auto}
+.portal .dkc img{width:calc(100%*100/89.65);max-width:none;margin-left:calc(-100%*10.35/89.65)}
+.portal{height:max(430px,min(clamp(20px,3vw,56px) + 42.4vw - 16px,100svh - var(--h),900px))}
+.portal>.w{height:100%;display:flex;flex-direction:column}
+.portal .dk0{flex:1;max-width:calc(50% - 7vw);min-height:0;justify-content:flex-end;padding-block:20px clamp(32px,3.6vw,64px)}
+.portal .orn{right:-33vw}
+.slo{grid-template-columns:repeat(2,minmax(0,1fr))}
+.slo>.sl2{grid-column:auto}
+@media(max-width:999px){.portal{height:auto}.portal .orn{right:-340px}.portal .dk0{max-width:none;padding-bottom:20px}.portal .dkc{left:auto}.slo{grid-template-columns:minmax(0,1fr)}
+.portal .dkc{top:auto;width:auto;margin:0 0 0 var(--m)}.portal .dkc img{width:103.4%;margin-left:-3.4%}}
