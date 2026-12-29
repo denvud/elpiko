@@ -1,0 +1,37 @@
+---
+import Site from '../layouts/Site.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects } from '../lib/data';
+---
+<Site file="obekty.html" share="Наши проекты" image="obekty"
+  title="Наши проекты. Эльпико"
+  description="Квартиры, загородные дома, рестораны, отель, банк и храм. У каждого объекта своя страница: что сделано, из чего и где это находится.">
+
+<section class="pg pgk">
+  <div class="w mps">
+    <script is:inline>try{localStorage.getItem("elpikoKarta")==="0"&&document.documentElement.classList.add("nk")}catch(e){}</script>
+    <div class="mh0">
+      <nav class="cr" aria-label="Путь"><a href="index.html">Главная</a><span aria-current="page">Проекты</span></nav>
+      <div class="mh1"><h1>Наши проекты</h1><button type="button" class="al kt0" aria-controls="karta" aria-expanded="true">Скрыть карту</button></div>
+    </div>
+    <form class="flt">
+      <fieldset class="ch" data-f="tip">
+        <legend>Тип проекта</legend>
+        <div class="chr"><label><input type="radio" id="tip-vse" name="tip" value="" checked /><span>Все</span></label><label><input type="radio" id="tip-kv" name="tip" value="kv" /><span>Квартиры</span></label><label><input type="radio" id="tip-dom" name="tip" value="dom" /><span>Загородные дома</span></label><label><input type="radio" id="tip-zd" name="tip" value="zd" /><span>Общественные интерьеры</span></label></div>
+      </fieldset>
+      <fieldset class="ch" data-f="rab">
+        <legend>Что сделано</legend>
+        <div class="chr"><label><input type="radio" id="rab-vse" name="rab" value="" checked /><span>Всё</span></label><label><input type="radio" id="rab-mebel" name="rab" value="mebel" /><span>Мебель</span></label><label><input type="radio" id="rab-dveri" name="rab" value="dveri" /><span>Двери</span></label><label><input type="radio" id="rab-lestnicy" name="rab" value="lestnicy" /><span>Лестницы</span></label><label><input type="radio" id="rab-otdelka" name="rab" value="otdelka" /><span>Стены, потолки, проёмы</span></label></div>
+      </fieldset>
+      <p class="cnt" role="status">Показано: <b>{projects.length}</b></p>
+    </form>
+    <div class="kmw" id="karta"><div class="km" data-karta="obekty"></div></div>
+    <div class="mls">
+      <ul class="o3 og">
+        {projects.map((p, i) => <ProjectCard slug={p.slug} h="h2" filter load={i === 0 ? 'first' : i < 3 ? 'async' : 'lazy'} />)}
+      </ul>
+      <p class="none" hidden>Таких проектов на сайте пока нет. <button type="button" class="rs">Показать все</button></p>
+    </div>
+  </div>
+</section>
+</Site>

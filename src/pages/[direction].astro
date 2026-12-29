@@ -1,0 +1,48 @@
+---
+// Страницы направлений: interery, mebel, dveri, lestnicy, otdelka. Содержание лежит в src/data/directions.json
+import Site from '../layouts/Site.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Photo from '../components/Photo.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import common from '../data/common.json';
+import site from '../data/site.json';
+import { directions } from '../lib/data';
+import { nb, plain } from '../lib/text';
+
+export const getStaticPaths = () => directions.map((d) => ({ params: { direction: d.slug }, props: { d } }));
+const { d } = Astro.props;
+const file = `${d.slug}.html`, w = d.what, tiles = w.tiles ?? [];
+const link = (x: any) => `obekt-${x.project}.html`;
+// крупные плитки: при четырёх первая и последняя, при пяти первая
+const big = (i: number) => (tiles.length === 5 ? i === 0 : tiles.length === 4 && (i === 0 || i === 3));
+const home = `${site.url}/`;
+const jsonLd = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'BreadcrumbList', itemListElement: [['Главная', ''], ['Что мы делаем', 'uslugi.html'], [plain(d.crumb), file]].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: home + u })) },
+  { '@type': 'Service', name: plain(d.title), description: d.seo.description, url: home + file, areaServed: 'Санкт-Петербург',
+    provider: { '@type': 'LocalBusiness', name: site.name, telephone: '+7 812 325-49-66', email: site.email, url: home, address: { '@type': 'PostalAddress', addressLocality: 'Санкт-Петербург', streetAddress: plain(`${site.office.address}, ${site.office.place}, ${site.office.room}`), addressCountry: 'RU' } },
+    ...(d.priceFrom && { offers: { '@type': 'Offer', priceCurrency: 'RUB', priceSpecification: { '@type': 'PriceSpecification', minPrice: d.priceFrom, priceCurrency: 'RUB' } } }) },
+  { '@type': 'FAQPage', mainEntity: d.faq.map((x: any) => ({ '@type': 'Question', name: plain(x.q), acceptedAnswer: { '@type': 'Answer', text: plain(x.a) } })) },
+] };
+---
+<Site file={file} section="uslugi.html" clear title={d.seo.title} description={d.seo.description} share={d.title} image={d.slug} jsonLd={jsonLd}>
+<section class="nf"><Photo name={d.hero.photo} alt={plain(d.hero.caption)} position={d.hero.position} load="first" /><Breadcrumbs path={[['uslugi.html', nb('Что мы~делаем')]]} here={nb(d.crumb)} /><div class="w nfb"><h1>{nb(d.title)}</h1><div class="nfr"><div><p class="ld">{nb(d.lead)}</p><p class="lks"><a class="btn li" href="#zayavka" data-msg={d.message}>{d.button ?? 'Обсудить проект'}</a><a class="btn ol" href="#proekty">Смотреть проекты</a></p></div>{d.term
+  ? <div class="nfp"><b>{nb(d.price)}</b><span>Срок {nb(d.term)}</span><p class="nfc"><a href={link(d.hero)}>{nb(d.hero.caption)}</a></p></div>
+  : <p class="nfc"><a href={link(d.hero)}>{nb(d.hero.caption)}</a></p>}</div></div></section>
+
+{d.species && <section class="sec"><div class="w"><div class="hd0"><h2>Породы</h2><p class="ld">{nb('Работаем с~массивом и~шпоном, под~окраску используем МДФ. Другие породы по~запросу.')}</p></div><ul class="pl2">{d.species.map((x: any) => <li><h3>{nb(x.name)}</h3><p>{nb(x.note)}.</p><p class="mu">{nb(x.use)}</p></li>)}</ul></div></section>}
+
+{w.list
+  ? <section class="sec"><div class="w"><h2>{nb(w.title)}</h2><div class="trt lsw"><div class="ls2"><ul>{w.list.map((x: any) => { const [price, term] = (x.price ?? '').split(', '); return <li><div><h3>{nb(x.name)}</h3>{price && <p class="prc"><b>{nb(price)}</b>{term && <span>{nb(term)}</span>}</p>}</div><p>{nb(x.text)}</p></li>; })}</ul></div><figure><Photo name={w.side.photo} sizes="(max-width:999px) 100vw, 60vw" alt={plain(w.side.caption)} position={w.side.position} /><figcaption class="tg"><a href={link(w.side)}>{nb(w.side.caption)}</a></figcaption></figure></div></div></section>
+  : <section class={d.species ? 'sec lin' : 'sec'}><div class="w">{w.lead ? <div class="hd0"><h2>{nb(w.title)}</h2><p class="ld">{nb(w.lead)}</p></div> : <h2>{nb(w.title)}</h2>}<ul class={`wht n${tiles.length}`}>{tiles.map((x: any, i: number) => <li class={big(i) ? 'z' : undefined}><div class="ph"><Photo name={x.photo} sizes={big(i) ? '(max-width:999px) 100vw, 66vw' : '(max-width:700px) 100vw, (max-width:999px) 50vw, 33vw'} position={x.position} /></div><h3>{nb(x.name)}</h3><p>{nb(x.text)}</p></li>)}</ul>{w.extra && <div class="wad"><h3>{nb('Ещё четыре отделки')}</h3><ul class="pl2">{w.extra.map((x: any) => <li><h3>{nb(x.name)}</h3><p>{nb(x.text)}</p></li>)}</ul></div>}{w.note && <p class="wm" set:html={nb(w.note)} />}</div></section>}
+
+<section class="vz0 vt"><figure><Photo name={d.skills.photo} sizes="(max-width:999px) 100vw, 68vw" alt={plain(d.skills.caption)} position={d.skills.position} /><figcaption class="tg"><a href={link(d.skills)}>{nb(d.skills.caption)}</a></figcaption></figure><div><h2>{nb(d.skills.title)}</h2>{d.skills.items.length > 0 && <dl>{d.skills.items.map((x: any) => <div><dt>{nb(x.name)}</dt><dd>{nb(x.text)}</dd></div>)}</dl>}{d.skills.text ? <><p class="ld">{nb(d.skills.text)}</p><a class="btn li" href="#zayavka" data-msg={d.message}>Запросить образцы</a></> : <p class="vl"><a class="al" href="otdelka.html">{nb('Материалы и~отделка')}</a></p>}</div></section>
+
+<section class="sec" id="proekty"><div class="w"><div class="sh"><h2>{nb(d.projects.title)}</h2><a class="al" href={d.projects.filter ? `obekty.html?rab=${d.projects.filter}` : 'obekty.html'}>Все проекты</a></div><ul class="o3 og">{d.projects.list.map((x: any) => <ProjectCard slug={x.slug} photo={x.photo} position={x.position} />)}</ul></div></section>
+
+{d.term && <section class="sec lin cst" id="cena"><div class="w"><h2>{nb('Стоимость и~срок')}</h2><div class="trt"><div class="cf"><div><b>{nb(d.price)}</b><dl><div><dt>Срок изготовления</dt><dd>{nb(d.term)}</dd></div><div><dt>Замер</dt><dd>бесплатно</dd></div><div><dt>Гарантия</dt><dd>{nb('1~год')}</dd></div></dl><a class="btn" href="#zayavka" data-msg={d.message}>Рассчитать стоимость</a></div></div><div class="r2"><ul class="pcs">{d.prices.map((x: any) => <li>{nb(x.name)}<b>{nb(x.price)}{x.note && <span>{nb(x.note)}</span>}</b></li>)}</ul><p class="mu">{nb('Точную смету считаем после замера и~проекта. Цена зависит от~породы, отделки, сложности формы и~фурнитуры.')}</p></div></div>
+<div class="stp" id="etapy"><h2>Как идёт работа</h2><div class="trt hd1"><figure><Photo name={d.steps.photo} sizes="(max-width:999px) 1px, 33vw" position={d.steps.position} /></figure><ol class="r2">{common.steps.map((x) => <li><h3>{nb(x.name)}</h3><p>{nb(x.text)}</p><p class="mu">{nb(x.note)}</p></li>)}</ol></div></div></div></section>}
+
+<section class="sec fqs"><div class="w"><h2>{nb('Вопросы и~ответы')}</h2><div class="trt fq"><div class="fqc"><div><h3>{nb('Не~нашли ответа?')}</h3><p>{nb('Позвоните или напишите, расскажем о~вашем случае.')}</p><p class="tl"><a href={site.phone.link}>{nb(site.phone.text.replaceAll(' ', '~'))}</a></p><p>Будни, 11:00–19:00</p><a class="btn" href="#zayavka">Написать нам</a></div></div><div class="r2">{[...d.faq, ...common.faq].map((x: any) => <details name="fq"><summary><h3>{nb(x.q)}</h3></summary><p set:html={nb(x.a)} /></details>)}</div></div></div></section>
+
+<nav class="dr0" aria-label="Другие направления"><div class="w"><h2>Другие направления</h2><ul>{directions.filter((x) => x !== d).map((x) => <li><a href={`${x.slug}.html`}><b>{nb(x.menu)}</b><span>{nb(x.price)}</span></a></li>)}</ul></div></nav>
+</Site>

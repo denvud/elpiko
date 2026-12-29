@@ -1,0 +1,80 @@
+[
+  {
+    "slug": "anna-vershinina",
+    "sample": true,
+    "name": "Анна Вершинина",
+    "nameTo": "Анне",
+    "role": "Дизайнер интерьеров",
+    "studio": "polden",
+    "profile": "Городские квартиры",
+    "photo": "diz-1",
+    "text": "Проектирует городские квартиры. В~её интерьерах дерево работает как~архитектура: реечные потолки, порталы, встроенная мебель во~всю стену.",
+    "projects": [
+      "ostrov",
+      "petrovskij"
+    ]
+  },
+  {
+    "slug": "mihail-ladogin",
+    "sample": true,
+    "name": "Михаил Ладогин",
+    "nameTo": "Михаилу",
+    "role": "Архитектор, руководитель студии",
+    "studio": "devyat-komnat",
+    "profile": "Квартиры, отели, банки",
+    "photo": "diz-2",
+    "text": "Ведёт частные и~общественные интерьеры в~Москве и~Петербурге. Любит сложные встроенные композиции и~точную работу со~шпоном.",
+    "projects": [
+      "ital",
+      "moskva",
+      "pushkin",
+      "fermskoe",
+      "fusion",
+      "trezini",
+      "ris",
+      "lanvin",
+      "bazilika"
+    ]
+  },
+  {
+    "slug": "elena-zarechnaya",
+    "sample": true,
+    "name": "Елена Заречная",
+    "nameTo": "Елене",
+    "role": "Дизайнер интерьеров, основатель мастерской",
+    "studio": "vysokij-bereg",
+    "profile": "Загородные дома, квартиры",
+    "photo": "diz-3",
+    "text": "Занимается загородными домами и~квартирами для~семей. Собирает интерьер вокруг лестницы, дверей и~библиотеки из~массива.",
+    "projects": [
+      "osobnyak"
+    ],
+    "three": [
+      "osobnyak-bib-1",
+      "osobnyak-bib-3",
+      "osobnyak-bil-1"
+    ]
+  },
+  {
+    "slug": "artem-belozerov",
+    "sample": true,
+    "name": "Артём Белозёров",
+    "nameTo": "Артёму",
+    "role": "Архитектор",
+    "studio": "polden",
+    "profile": "Рестораны, офисы, загородные дома",
+    "photo": "diz-4",
+    "text": "Делает рестораны, офисы и~загородные дома. Приходит в~цех с~чертежами узлов и~согласует образцы отделки до~запуска в~работу.",
+    "projects": [
+      "repino",
+      "lisij-nos",
+      "vsevolozhsk",
+      "schaste",
+      "tri-bashni",
+      "briz",
+      "royal",
+      "rubin",
+      "ofis"
+    ]
+  }
+]

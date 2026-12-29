@@ -1,0 +1,20 @@
+---
+// Служебные страницы: гайдлайн и варианты. Как только сайт открыт для поиска, они не собираются
+import Site from '../layouts/Site.astro';
+import site from '../data/site.json';
+import guide from '../service/gajdlajn.html?raw';
+import guideCss from '../service/gajdlajn.css?raw';
+import variants from '../service/varianty.html?raw';
+import variantsCss from '../service/varianty.css?raw';
+
+export const getStaticPaths = () => (site.openToSearch ? [] : ['gajdlajn', 'varianty']).map((service) => ({ params: { service } }));
+const { service } = Astro.params;
+const page = service === 'gajdlajn'
+  ? { html: guide, css: guideCss, title: 'Гайдлайн сайта «Эльпико»', description: 'Цвета, шрифты, сетка, кнопки, форма, фотографии и движение сайта «Эльпико».' }
+  : { html: variants, css: variantsCss, title: 'Варианты. Сайт «Эльпико»', description: 'Варианты страницы «Что мы делаем», места карты и заголовочного шрифта сайта «Эльпико».' };
+---
+<Site file={`${service}.html`} mainAttrs={service === 'varianty' ? { 'data-vpage': true } : undefined} title={page.title} description={page.description}>
+<Fragment slot="head">{service === 'varianty' && <><link rel="stylesheet" href="fonts/var/var.css" /><link rel="stylesheet" href="varianty.css" /></>}<style is:inline set:html={page.css}></style></Fragment>
+<Fragment set:html={page.html} />
+<Fragment slot="end">{service === 'varianty' && <script is:inline src="varianty.js" defer></script>}</Fragment>
+</Site>

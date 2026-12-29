@@ -1,0 +1,6 @@
+---
+import { designer } from '../lib/data';
+import { size } from '../lib/photo';
+const d = designer(Astro.props.slug), s = size(d.photo);
+---
+<a class="lic" href={`dizajner-${d.slug}.html`} tabindex="-1" aria-hidden="true"><img src={`img/${d.photo}.webp`} width={s.width} height={s.height} alt="" loading="lazy" /></a>

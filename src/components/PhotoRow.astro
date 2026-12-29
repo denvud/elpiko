@@ -1,0 +1,28 @@
+---
+// Ряд снимков на странице проекта. Сетка двенадцать колонок:
+// full на весь экран, wide на всю сетку, one один снимок с подписью сбоку, pair два горизонтальных,
+// three три горизонтальных, three-tall три вертикальных, wide-tall горизонтальный и вертикальный, tall-wide наоборот
+import Photo from './Photo.astro';
+import type { RowType } from '../lib/data';
+import { ratio } from '../lib/photo';
+import { nb } from '../lib/text';
+interface Props { type: RowType; photos: string[]; captions: Record<string, string> }
+const { type, photos, captions } = Astro.props;
+const r = photos.map(ratio), avg = +(r.reduce((a, b) => a + b, 0) / r.length).toFixed(3);
+const need = { full: 1, wide: 1, one: 1, pair: 2, three: 3, 'three-tall': 3, 'wide-tall': 2, 'tall-wide': 2 }[type];
+if (photos.length !== need) throw new Error(`Ряд ${type}: нужно снимков ${need}, а указано ${photos.length} (${photos.join(', ')})`);
+const cell = (i: number): { c: number; a: number; cls?: string } =>
+  type === 'wide' ? { c: 12, a: r[i] }
+  : type === 'one' ? { c: r[i] >= 1.1 ? 8 : 5, a: r[i], cls: 'one' }
+  : type === 'pair' ? { c: 6, a: Math.min(...r) >= 1.35 ? 1.5 : avg }
+  : type === 'three' ? { c: 4, a: 1.5 }
+  : type === 'three-tall' ? { c: 4, a: avg }
+  : (type === 'wide-tall') === (i === 0) ? { c: 8, a: 1.5 }
+  : { c: 4, a: Math.min(1, r[i]), cls: 'u' };
+const vw: Record<number, string> = { 4: '33vw', 5: '42vw', 6: '50vw', 8: '67vw' };
+const sizes = (c: number) => (c === 12 ? '100vw' : `(max-width:700px) 100vw, ${vw[c]}`);
+const cap = photos.map((p) => nb(captions[p]));
+---
+{type === 'full'
+  ? <figure class="jf" style={`--a:${r[0]}`}><button class="gb" data-cap={cap[0]}><Photo name={photos[0]} alt={cap[0]} /></button><figcaption class="w">{cap[0]}</figcaption></figure>
+  : <div class="w sn">{photos.map((p, i) => { const x = cell(i); return <figure class={x.cls} style={`--c:${x.c};--a:${x.a}`}><button class="gb" data-cap={cap[i]}><Photo name={p} alt={cap[i]} sizes={sizes(x.c)} /></button><figcaption>{cap[i]}</figcaption></figure>; })}</div>}

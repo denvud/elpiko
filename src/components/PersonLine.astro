@@ -1,0 +1,7 @@
+---
+import Portrait from './Portrait.astro';
+import type { Designer } from '../lib/data';
+import { countProjects, nb } from '../lib/text';
+const d: Designer = Astro.props.d;
+---
+<li class="dz"><Portrait slug={d.slug} /><div><p class="dn0"><a href={`dizajner-${d.slug}.html`}>{d.name}</a></p><p class="mu">{d.role}</p><p class="mu">{countProjects(d.projects.length)}{nb(' с~«Эльпико»')}</p></div></li>

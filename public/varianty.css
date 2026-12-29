@@ -1,0 +1,18 @@
+/* Примерка вариантов сайта «Эльпико»: заголовочный шрифт [data-hf].
+   Подключают страница varianty.html и скрипт varianty.js. Пока примерка не включена, файл не загружается. */
+
+/* --- заголовочный шрифт: на сайте он задан одной переменной --sf --- */
+[data-hf="oranienbaum"]{--sf:Oranienbaum,"Playfair Display",Georgia,serif}
+[data-hf="forum"]{--sf:"Var Forum",Georgia,serif}
+[data-hf="oldstandard"]{--sf:"Var Old Standard",Georgia,serif}
+[data-hf="prata"]{--sf:"Var Prata",Georgia,serif}
+[data-hf="notodisplay"]{--sf:"Var Noto Display",Georgia,serif}
+[data-hf="playfair"]{--sf:"Var Playfair",Georgia,serif}
+[data-hf="cormorant"]{--sf:"Var Cormorant",Georgia,serif}
+
+/* --- плашка примерки на остальных страницах --- */
+.elv{position:fixed;right:12px;top:calc(var(--h,76px) + 36px);z-index:19;display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;max-width:calc(100vw - 24px);padding:4px 12px;background:var(--paper,#f1f1ef);color:var(--ink,#1f1c19);border:1px solid var(--stone,#c6c5c1);border-radius:3px;font:400 13px/1.35 Onest,system-ui,sans-serif;box-shadow:0 8px 28px rgb(0 0 0/.2)}
+.elv b{font-weight:500}
+.elv a,.elv button{padding:7px 0;border:0;background:none;color:inherit;font:inherit;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer}
+@media(max-width:767px){.elv{top:auto;right:auto;left:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 16px)}.elv a,.elv button{padding-block:10px}}
+@media print{.elv{display:none}}

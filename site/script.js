@@ -54,7 +54,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-msg]');if(
 // Как связаться: обещание под кнопкой меняется вместе с выбором
 const KN={zvonok:'Перезвоним в\xa0рабочее время: по\xa0будням\xa0с\xa011:00\xa0до\xa019:00',wa:'Напишем в\xa0WhatsApp по\xa0будням\xa0с\xa011:00\xa0до\xa019:00',tg:'Напишем в\xa0Telegram по\xa0будням\xa0с\xa011:00\xa0до\xa019:00',max:'Напишем в\xa0Max по\xa0будням\xa0с\xa011:00\xa0до\xa019:00'};
 fm.addEventListener('change',e=>{if(e.target.name==='svyaz')qa('.kn').forEach(x=>x.textContent=KN[e.target.value])});
-// Проверка заявки. В макете данные никуда не отправляются
+// Проверка и отправка заявки. Адрес отправки: formUrl в src/data/site.json. Пока он пуст, заявка только проверяется и никуда не уходит
 const er=(id,t)=>{const i=q('#'+id),s=q('#'+id+'-e');s.textContent=t||'';s.hidden=!t;t?i.setAttribute('aria-invalid','true'):i.removeAttribute('aria-invalid');return !t};
 const ck={telefon:i=>{const d=i.value.replace(/\D/g,''),z=/^\s*\+(?!7)/.test(i.value);return !d||d==='7'?'Оставьте телефон: без него мы не сможем с вами связаться':z?(d.length<10||d.length>15?'Проверьте номер: в нём должно быть от 10 до 15 цифр':''):d.length!==11?'Проверьте номер: в нём должно быть 11 цифр':''},fajl:i=>i.files[0]&&i.files[0].size>20971520?'Файл больше 20 МБ. Выберите файл поменьше':'',sogl:i=>i.checked?'':'Отметьте согласие на обработку данных'};
 const fj=q('#fajl'),fn=q('.fn'),fs=()=>{const x=fj.files[0];fn.hidden=!x;q('span',fn).textContent=x?x.name:''};fj.addEventListener('change',fs);q('button',fn).onclick=()=>{fj.value='';fs();er('fajl','');fj.focus()};
@@ -64,6 +64,8 @@ const tf=q('#telefon'),ce=()=>{const n=tf.value.length;tf.selectionStart===tf.se
 tf.addEventListener('focus',()=>{if(!tf.value)tf.value='+7 ';requestAnimationFrame(ce)});tf.addEventListener('click',ce);tf.addEventListener('blur',()=>{if(/^\s*\+?7?\s*$/.test(tf.value))tf.value=''});
 tf.addEventListener('input',e=>{const pl=/^\+7 ?(\+.*)$/.exec(tf.value);if(pl)tf.value=pl[1];if(tf.selectionStart<tf.value.length||/^delete/.test(e.inputType||'')||/^\s*\+(?!7)/.test(tf.value))return;let d=tf.value.replace(/\D/g,'');if(!d)return;if(d[0]==='8')d='7'+d.slice(1);else if(d[0]!=='7')d='7'+d;if(d.length>11&&/^7[78]/.test(d))d='7'+d.slice(2);d=d.slice(0,11);tf.value='+7 '+(d.length>1?'('+d.slice(1,4):'')+(d.length>4?') '+d.slice(4,7):'')+(d.length>7?'-'+d.slice(7,9):'')+(d.length>9?'-'+d.slice(9):'')});
 for(const k in ck)q('#'+k).addEventListener(k==='sogl'||k==='fajl'?'change':'input',e=>{if(!q('#'+k+'-e').hidden||k==='fajl')er(k,ck[k](e.target))});
-fm.addEventListener('submit',e=>{e.preventDefault();const bad=Object.keys(ck).filter(k=>!er(k,ck[k](q('#'+k))));if(bad.length){q('#'+bad[0]).focus();return}fm.hidden=true;fm.reset();fs();const o=q('.ok');o.hidden=false;o.focus()});
+fm.addEventListener('submit',e=>{e.preventDefault();const bad=Object.keys(ck).filter(k=>!er(k,ck[k](q('#'+k))));if(bad.length){q('#'+bad[0]).focus();return}
+const done=()=>{fm.hidden=true;fm.reset();fs();const o=q('.ok');o.hidden=false;o.focus()},u=fm.dataset.url,b=q('.go .btn'),no=q('.nesend');no.hidden=true;if(!u)return done();
+b.disabled=true;fetch(u,{method:'POST',body:new FormData(fm),headers:{Accept:'application/json'}}).then(r=>{if(!r.ok)throw r.status;done()}).catch(()=>{no.hidden=false}).finally(()=>{b.disabled=false})});
 // Просмотр фото: листание смахиванием и нажатием на снимок
 if(G.length>1){let x0=null;const F=q('figure',lb);F.addEventListener('pointerdown',e=>{x0=e.clientX});F.addEventListener('pointercancel',()=>{x0=null});F.addEventListener('pointerup',e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;const k=Math.abs(d)>40?(d<0?1:-1):e.target.tagName==='IMG'?(e.clientX>innerWidth/2?1:-1):0;k&&sh(gi+k,k)})}

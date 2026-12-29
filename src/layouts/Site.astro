@@ -1,0 +1,77 @@
+---
+// Каркас всех страниц: метки для поиска и соцсетей, шапка, заявка, подвал
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PhotoViewer from '../components/PhotoViewer.astro';
+import RequestForm, { type Props as Ask } from '../components/RequestForm.astro';
+import site from '../data/site.json';
+import { plain } from '../lib/text';
+import { versioned } from '../lib/version';
+
+interface Props {
+  /** имя файла страницы: mebel.html */
+  file: string;
+  title: string;
+  description: string;
+  /** раздел меню, в котором лежит страница: uslugi.html */
+  section?: string;
+  /** шапка прозрачная и лежит на фотографии первого экрана */
+  clear?: boolean;
+  mainClass?: string;
+  mainAttrs?: Record<string, string | boolean>;
+  ask?: Ask;
+  /** подпись ссылки в соцсетях, если она отличается от заголовка вкладки */
+  share?: string;
+  /** картинка для соцсетей: имя файла в og/, без расширения */
+  image?: string;
+  jsonLd?: object;
+}
+const { file, title, description, section, clear, mainClass, mainAttrs, ask, share, image = 'index', jsonLd } = Astro.props;
+const base = new URL(String(Astro.site).replace(/\/?$/, '/'));
+const url = new URL(file === 'index.html' ? '' : file, base).href;
+const t = plain(title), d = plain(description);
+---
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+{!site.openToSearch && <meta name="robots" content="noindex,nofollow" />}
+<title>{t}</title>
+<meta name="description" content={d} />
+{site.openToSearch && <link rel="canonical" href={url} />}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content="ru_RU" />
+<meta property="og:title" content={share ? plain(share) : t} />
+<meta property="og:description" content={d} />
+<meta property="og:url" content={url} />
+<meta property="og:image" content={new URL(`og/${image}.jpg`, base).href} />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={share ? plain(share) : t} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#2e1b11" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon.png" type="image/png" sizes="96x96" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="stylesheet" href={versioned('fonts/fonts.css')} />
+<link rel="stylesheet" href={versioned('style.css')} />
+<style is:inline>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+{jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />}
+<slot name="head" />
+</head>
+<body id="top" class={clear ? 'home' : undefined}>
+<script is:inline>document.documentElement.classList.add("js")</script>
+<Header file={file} section={section} />
+<main id="main" class={mainClass} {...mainAttrs}>
+<slot />
+<RequestForm {...ask} />
+</main>
+<Footer />
+<PhotoViewer />
+<script is:inline src={versioned('script.js')}></script>
+<slot name="end" />
+</body>
+</html>

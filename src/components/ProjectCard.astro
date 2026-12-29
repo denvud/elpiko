@@ -1,0 +1,12 @@
+---
+// Карточка проекта: одна на весь сайт. На страницах направлений снимок можно заменить на тематический
+import Photo from './Photo.astro';
+import { project } from '../lib/data';
+import { nb } from '../lib/text';
+interface Props { slug: string; h?: 'h2' | 'h3'; sizes?: string; load?: 'lazy' | 'first' | 'async'; photo?: string; position?: string; filter?: boolean }
+const { slug, h: H = 'h3', sizes = '(max-width:999px) 50vw, 33vw', load = 'lazy', photo, position, filter } = Astro.props;
+const p = project(slug), c = p.card;
+---
+<li class={filter ? 'oc' : undefined} data-k={filter ? p.type : undefined} data-w={filter ? p.works.join(' ') : undefined}><a href={`obekt-${slug}.html`}><span class="ph">{photo
+  ? <Photo name={photo} sizes={sizes} position={position} load={load} />
+  : <><Photo name={c.photo} sizes={sizes} alt={c.alt} position={c.position} load={load} />{c.hover && <Photo name={c.hover} sizes={sizes} class="sc" />}</>}</span><span class="pt1"><H>{nb(p.title)}</H></span></a></li>

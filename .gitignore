@@ -13,3 +13,6 @@ __pycache__/
 
 # личные настройки Claude Code на конкретной машине
 .claude/settings.local.json
+
+# рабочие файлы Astro
+.astro/

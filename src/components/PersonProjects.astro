@@ -1,0 +1,15 @@
+---
+// Проекты на странице дизайнера или студии. Один проект показываем тремя снимками, несколько карточками
+import Photo from './Photo.astro';
+import ProjectCard from './ProjectCard.astro';
+import Sign from './Sign.astro';
+import { project, projects } from '../lib/data';
+import { nb, countProjects } from '../lib/text';
+interface Props { slugs: string[]; three?: string[] }
+const { slugs, three = [] } = Astro.props;
+const one = slugs.length === 1 ? project(slugs[0]) : undefined;
+const shot = (i: number) => ({ name: three[i], cap: nb(one!.captions[three[i]]), c: i ? 6 : 12, a: i ? 1.5 : 1.9, sizes: i ? '(max-width:700px) 100vw, 50vw' : '100vw' });
+---
+{one
+  ? <section class="sec pj pj1" id="proekty"><div class="w pj1h"><div><p class="mu">{nb('Проект с~«Эльпико»')}</p><h2><a href={`obekt-${one.slug}.html`}>{nb(one.title)}</a></h2></div><div><p class="ld">{nb(one.lead)}</p><a class="al" href={`obekt-${one.slug}.html`}>Страница проекта</a></div></div><div class="pjg">{[[0], [1, 2]].map((row) => <div class="w sn">{row.map(shot).map((x) => <figure style={`--c:${x.c};--a:${x.a}`}><button class="gb" data-cap={x.cap}><Photo name={x.name} alt={x.cap} sizes={x.sizes} /></button><figcaption>{x.cap}</figcaption></figure>)}</div>)}</div></section>
+  : <section class="sec" id="proekty"><div class="w"><div class="sh"><h2>{nb('Проекты с~«Эльпико»')}</h2><a class="al" href="obekty.html">Все проекты</a></div><ul class="o3">{slugs.map((s) => <ProjectCard slug={s} />)}{slugs.length % 3 === 2 && <li class="mr"><a href="obekty.html"><Sign /><b>Все проекты</b><span>{countProjects(projects.length)}{nb(' на~сайте')}</span></a></li>}</ul></div></section>}

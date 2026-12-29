@@ -1,0 +1,9 @@
+---
+// Снимок из public/img: размеры, малая копия для телефона и отложенная загрузка подставляются сами
+import { photo } from '../lib/photo';
+interface Props { name: string; sizes?: string; alt?: string; class?: string; position?: string; load?: 'lazy' | 'first' | 'async' | 'none'; style?: string; hidden?: boolean }
+const { name, sizes = '100vw', alt = '', class: cls, position, load = 'lazy', style, hidden } = Astro.props;
+const p = photo(name);
+const st = [position && `object-position:${position}`, style].filter(Boolean).join(';') || undefined;
+---
+<img class={cls} style={st} src={p.src} srcset={p.srcset} sizes={p.srcset && sizes} width={p.width} height={p.height} alt={alt} loading={load === 'lazy' ? 'lazy' : undefined} decoding={load === 'async' ? 'async' : undefined} fetchpriority={load === 'first' ? 'high' : undefined} hidden={hidden} />

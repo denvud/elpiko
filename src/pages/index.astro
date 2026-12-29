@@ -1,0 +1,102 @@
+---
+import Site from '../layouts/Site.astro';
+import DesignerProjects from '../components/DesignerProjects.astro';
+import Photo from '../components/Photo.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Reviews from '../components/Reviews.astro';
+import Sign from '../components/Sign.astro';
+---
+<Site file="index.html" clear share="Столярная мануфактура «Эльпико»"
+  title="Эльпико. Столярная мануфактура в Санкт-⁠Петербурге"
+  description="Мебель и интерьеры из массива на заказ: проект, изготовление и монтаж. Свой цех 600 м² в Петербурге.">
+
+<section class="hero" aria-label="Столярная мануфактура «Эльпико»">
+  <div class="hs"><Photo name="hero" load="first" class="on" /><Photo name="bazilika-detal" position="82% 50%" /><Photo name="ostrov" /><Photo name="stena" /></div>
+  <div class="w hh"><h1>Столярная<br />мануфактура</h1><p class="fl a">Санкт-<br />Петербург</p><p class="fl b">Более 20 лет <br />с деревом</p></div>
+  <div class="hz">
+    <div class="w hb">
+      <div><p class="ld">Мебель и интерьеры из массива на заказ. Проектируем, изготавливаем и монтируем сами: от одной библиотеки до деревянного интерьера под ключ.</p><p class="acts"><a class="btn li" href="#obekty">Смотреть проекты</a><a class="btn ol" href="#zayavka">Обсудить проект</a></p></div>
+      <div class="fc">
+        <div><p class="t">Свой цех 600 м² в Петербурге<Sign class="e" /></p><p class="b"><strong>300+</strong><span>проектов выполнено для частных заказчиков и бизнеса</span></p></div>
+      </div>
+    </div>
+    <div class="w hn">
+      <div class="hd">
+        <div class="hi on"><button class="d on" aria-label="Фото 1: Отделка офиса"><i></i></button><a href="obekt-ofis.html"><b>Отделка офиса</b><span>Стена-волна из гнутых ламелей</span></a></div>
+        <div class="hi"><button class="d" aria-label="Фото 2: Базилика святой Екатерины"><i></i></button><a href="obekt-bazilika.html"><b>Базилика святой Екатерины</b><span>Скамьи. Невский проспект</span></a></div>
+        <div class="hi"><button class="d" aria-label="Фото 3: Квартира в ЖК «Остров»"><i></i></button><a href="obekt-ostrov.html"><b>Квартира в ЖК «Остров»</b><span>Реечный потолок и стена</span></a></div>
+        <div class="hi"><button class="d" aria-label="Фото 4: Репинская усадьба"><i></i></button><a href="obekt-repino.html"><b>Репинская усадьба</b><span>Стеновые панели и скрытые двери</span></a></div>
+        <button class="pz" aria-label="Остановить смену фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec ob0" id="obekty">
+  <div class="w">
+    <h2 class="hp">Наши проекты</h2>
+    <ul class="o3">
+      {['ital', 'trezini', 'ris', 'ostrov', 'repino', 'moskva'].map((slug) => <ProjectCard slug={slug} sizes="(max-width:700px) 100vw, 33vw" />)}
+    </ul>
+    <p class="more"><a class="btn" href="obekty.html">Все проекты</a></p>
+  </div>
+</section>
+
+<section class="dn" id="bazilika">
+  <div class="dv"><div class="ds"><div class="df"><Photo name="bazilika-c" alt="Зал базилики и ряды скамей" class="im" /></div></div></div>
+  <div class="dt"><h2>Нам доверяют дворцы, храмы и частные дома</h2><p class="ld">Скамьи для базилики святой Екатерины на Невском проспекте, памятника архитектуры классицизма.</p><a class="btn" href="obekt-bazilika.html">Смотреть проект</a></div>
+</section>
+
+<section class="us0" id="chto">
+  <div class="uc">
+    <header><h2>Что мы<br />делаем</h2><Sign class="e" /></header>
+    <ul class="ur">
+      <li><a href="interery.html"><b>Интерьеры под ключ</b><b>от 100 000 ₽</b><i>от 3 месяцев</i></a></li>
+      <li><a href="mebel.html"><b>Мебель</b><b>от 40 000 ₽</b><i>от 2 недель</i></a></li>
+      <li><a href="dveri.html"><b>Двери и порталы</b><b>от 50 000 ₽</b><i>от 2 недель</i></a></li>
+      <li><a href="lestnicy.html"><b>Лестницы</b><b>от 250 000 ₽</b><i>от 2 недель</i></a></li>
+      <li><a href="otdelka.html"><b>Материалы и отделка</b><b>по образцу</b><i></i></a></li>
+    </ul>
+    <div class="uf"><a class="btn" href="uslugi.html">Все направления и цены</a><p class="nt"><span>Замер бесплатный</span><span>Гарантия 1 год</span></p></div>
+  </div>
+  <div class="uw">
+    <div><h2>Всё, что в интерьере делается из дерева</h2><p class="ld">По проекту дизайнера, по вашему эскизу или с нуля. Тогда проект подготовит наш конструктор.</p></div>
+    <figure><Photo name="fusion" sizes="(max-width:999px) 100vw, 58vw" alt="Комплекс из дуба: панели, полки, стеллаж, тумба. Квартира в ЖК «Фьюжн»" class="on" /><Photo name="moskva" sizes="(max-width:999px) 100vw, 58vw" alt="Стол и комод в столовой. Квартира в Москве" /><Photo name="ris-2" sizes="(max-width:999px) 100vw, 58vw" alt="Двери в офис. Банк «РИС»" /><Photo name="repino-2" sizes="(max-width:999px) 100vw, 58vw" alt="Лестница и стеновые панели. Репинская усадьба" /><Photo name="hero" sizes="(max-width:999px) 100vw, 58vw" alt="Отделка стены в офисе, фрагмент" /><figcaption aria-hidden="true"><span class="on">Комплекс из дуба: панели, полки, стеллаж, тумба. Квартира в ЖК «Фьюжн»</span><span>Стол и комод в столовой. Квартира в Москве</span><span>Двери в офис. Банк «РИС»</span><span>Лестница и стеновые панели. Репинская усадьба</span><span>Отделка стены в офисе, фрагмент</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="mw" id="masterskaya">
+  <Photo name="volna" alt="Стена-волна из гнутых деревянных ламелей от пола до потолка" />
+  <div class="w"><h2>Своя мастерская<br />в Петербурге</h2><p class="ld">600 м² на улице Жукова, недалеко от центра. Здесь работают конструкторы, столяры-краснодеревщики, маляр, шлифовщик и монтажники: весь заказ проходит через одни руки.</p></div>
+  <div class="w mb"><a class="btn li" href="#zayavka" data-msg="Хочу записаться на экскурсию в мастерскую">Записаться на экскурсию</a><p class="cp0"><a href="obekt-ofis.html">Отделка офиса</a>. Стена-волна сделана в этой мастерской</p></div>
+</section>
+
+<section class="sec lin" id="dizajneram">
+  <div class="w">
+    <div class="ch0"><h2>Дизайнерам<br />и архитекторам</h2><p class="fl a">По вашим чертежам</p><p class="fl b">Петербург, Москва</p><p class="ld">Берём на себя всю деревянную часть вашего проекта: от рабочих чертежей до монтажа.</p></div>
+    <DesignerProjects />
+    <p class="more"><a class="btn" href="dizajneram.html">Как мы работаем с дизайнерами</a></p>
+  </div>
+</section>
+
+<section class="bz" id="biznes">
+  <div class="w">
+    <h2>Изделия<br />для бизнеса</h2>
+    <p class="ld">Делаем мебель, двери и отделку для ресторанов, магазинов, отелей и офисов. По вашему проекту или с нуля.</p>
+    <div class="bg0">
+      <ul>
+        <li><h3>Рестораны и кафе</h3><p>Рестораны «Счастье», «Бриз», паб «Три башни»</p></li>
+        <li><h3>Магазины и острова</h3><p>Кондитерская «Счастье» в ТРЦ «Галерея», бутик Lanvin в ДЛТ</p></li>
+      </ul>
+      <figure><Photo name="schaste-ostrov" sizes="(max-width:999px) 100vw, 56vw" alt="Остров кондитерской «Счастье»: прилавок, витрины, шкафы" /><figcaption>Остров кондитерской «Счастье», ТРЦ «Галерея», Лиговский пр., 30а</figcaption></figure>
+      <ul>
+        <li><h3>Отели</h3><p>«Дворец Трезини» на Университетской набережной</p></li>
+        <li><h3>Банки и офисы</h3><p>Банк «РИС», отделка офиса со стеной-волной</p></li>
+      </ul>
+    </div>
+    <p class="acts"><a class="btn li" href="#zayavka" data-kto="komp" data-msg="Проект для бизнеса. ">Обсудить проект</a><a class="btn ol" href="biznesu.html">Подробнее для бизнеса</a></p>
+  </div>
+</section>
+
+<Reviews />
+</Site>

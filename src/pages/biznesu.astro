@@ -1,0 +1,89 @@
+---
+import Site from '../layouts/Site.astro';
+import Photo from '../components/Photo.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Reviews from '../components/Reviews.astro';
+---
+<Site file="biznesu.html" section="uslugi.html" share="Изделия для бизнеса" image="biznesu" ask={{ who: 'komp' }}
+  title="Изделия из дерева для бизнеса: рестораны, магазины, отели, офисы. Эльпико"
+  description="Мебель, двери и отделка из дерева для ресторанов, магазинов, отелей, банков и офисов в Санкт-Петербурге. Свой цех, проект, изготовление и монтаж.">
+
+<section class="bz bzh">
+  <div class="w">
+    <nav class="cr" aria-label="Путь"><a href="index.html">Главная</a><span aria-current="page">Для бизнеса</span></nav>
+    <h1>Изделия<br />для бизнеса</h1>
+    <p class="ld">Делаем мебель, двери и отделку для ресторанов, магазинов, отелей и офисов. По вашему проекту или с нуля.</p>
+    <div class="bg0">
+      <ul>
+        <li><h3>Рестораны и кафе</h3><p>Рестораны «Счастье», «Бриз», паб «Три башни»</p></li>
+        <li><h3>Магазины и острова</h3><p>Кондитерская «Счастье» в ТРЦ «Галерея», бутик Lanvin в ДЛТ</p></li>
+      </ul>
+      <figure><Photo name="schaste-ostrov" load="first" sizes="(max-width:999px) 100vw, 56vw" alt="Остров кондитерской «Счастье»: прилавок, витрины, шкафы" /><figcaption>Остров кондитерской «Счастье», ТРЦ «Галерея», Лиговский пр., 30а</figcaption></figure>
+      <ul>
+        <li><h3>Отели</h3><p>«Дворец Трезини» на Университетской набережной</p></li>
+        <li><h3>Банки и офисы</h3><p>Банк «РИС», отделка офиса со стеной-волной</p></li>
+      </ul>
+    </div>
+    <p class="acts"><a class="btn li" href="#zayavka" data-kto="komp" data-msg="Проект для бизнеса. ">Обсудить проект</a><a class="btn ol" href="#proekty">Смотреть проекты</a></p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="w adv">
+    <div class="sh">
+      <div><h2>Как мы работаем с бизнесом</h2><p class="ld">Берём на себя деревянную часть объекта целиком: от замера и проекта до монтажа и сдачи по акту.</p></div>
+      <a class="al" href="uslugi.html">Цены и сроки по направлениям</a>
+    </div>
+    <ul>
+      <li><div><h3>20 лет опыта</h3><p>Работаем больше 20 лет. Сделали более 300 проектов, из них больше 100 крупных объектов.</p></div></li>
+      <li>
+        <div><h3>Любая сложность</h3><p>Гнутые формы в двух и трёх плоскостях, резьба, высокий глянец, изделия авторского дизайна.</p></div>
+      </li>
+      <li>
+        <div><h3>Своё производство</h3><p>Цех 600 м² на улице Жукова, станки из Италии, Австрии и России. Приглашаем на экскурсию.</p></div>
+      </li>
+      <li><div><h3>Полный цикл</h3><p>Конструкторы, столяры-краснодеревщики, маляр, шлифовщик и монтажники в одной команде.</p></div></li>
+      <li><div><h3>Под ключ</h3><p>Бесплатно выезжаем на замер, разрабатываем проект, изготавливаем, доставляем и монтируем.</p></div></li>
+      <li>
+        <div><h3>Договор и гарантия</h3><p>Работаем по договору, сроки и гарантия 1 год за нами. Готовую работу сдаём вам по акту.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="nf nb">
+  <Photo name="osobnyak-bib-2" position="50% 42%" alt="Библиотека: книжные шкафы, кессонный потолок, наборный пол" />
+  <div class="w nfb">
+    <h2>Нестандартные проекты</h2>
+    <div class="nfr">
+      <div><p class="ld">Технологические возможности мастерской позволяют реализовывать проекты любой сложности. Поэтому нам доверяют самые ответственные задачи.</p><p class="lks"><a class="btn li" href="#zayavka" data-msg="Нестандартный проект. ">Обсудить проект</a><a class="btn ol" href="obekt-ofis.html">Стена-волна в офисе</a></p></div>
+      <p class="nfc"><a href="obekt-osobnyak.html">Библиотека в загородном особняке</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="proekty">
+  <div class="w">
+    <div class="sh"><h2>Проекты для бизнеса</h2><a class="al" href="obekty.html?tip=zd">Все общественные интерьеры</a></div>
+    <ul class="o3">{['schaste', 'briz', 'tri-bashni', 'lanvin', 'trezini', 'ris'].map((slug) => <ProjectCard slug={slug} />)}</ul>
+  </div>
+</section>
+
+<section class="nd">
+  <div class="w nd1">
+    <div><h2>Нам доверяют</h2><p class="ld">Среди заказчиков рестораны, отели, музей, банк и торговые компании.</p></div>
+    <ul class="lw">
+      <li><Photo name="lg-schaste" style="--w:70;--dy:-2.6%" alt="Счастье" /></li>
+      <li><Photo name="lg-trezzini" style="--w:122;--dy:-5.9%" alt="Trezzini Palace" /></li>
+      <li><Photo name="lg-mr-doors" style="--w:113;--dy:6.2%" alt="Mr.Doors" /></li>
+      <li><Photo name="lg-royal-thai" style="--w:158;--dy:-4.7%" alt="Royal Thai" /></li>
+      <li><Photo name="lg-msc" style="--w:73;--dy:1.3%" alt="MSC" /></li>
+      <li><Photo name="lg-brs" style="--w:137;--dy:1.7%" alt="Банк Расчётов и Сбережений" /></li>
+      <li><Photo name="lg-kunstkamera" style="--w:57;--dy:0.1%" alt="Кунсткамера" /></li>
+      <li><Photo name="lg-vimos" style="--w:158;--dy:-0.9%" alt="Вимос" /></li>
+    </ul>
+  </div>
+</section>
+
+<Reviews />
+</Site>

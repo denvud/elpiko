@@ -1,0 +1,83 @@
+---
+import Site from '../layouts/Site.astro';
+import Photo from '../components/Photo.astro';
+import Reviews from '../components/Reviews.astro';
+import Sign from '../components/Sign.astro';
+import Wordmark from '../components/Wordmark.astro';
+import site from '../data/site.json';
+---
+<Site file="kompaniya.html" share="О компании" image="kompaniya"
+  title="Компания. Столярная мануфактура «Эльпико»"
+  description="Более 20 лет с деревом, свой цех 600 м² в Петербурге, 300+ проектов. Отзывы заказчиков.">
+
+<section class="dk">
+  <Sign class="orn" />
+  <div class="w">
+    <nav class="cr" aria-label="Путь"><a href="index.html">Главная</a><span aria-current="page">Компания</span></nav>
+    <div class="dk0"><h1>О компании</h1><p class="ld">Мебель и интерьеры из массива на заказ. Проектируем, изготавливаем и монтируем сами: от одной библиотеки до деревянного интерьера под ключ.</p></div>
+  </div>
+  <figure class="dkc"><Photo name="cut-kapitel" load="first" alt="Резная капитель с карнизом" /></figure>
+</section>
+
+<section class="sec">
+  <div class="w trt slo">
+    <div class="sl2">
+      <p class="st">Создаём мебель из массива дуба и других ценных пород древесины. К каждому заказчику подходим индивидуально.</p>
+      <div class="sl3"><p>Вся продукция производится по уникальным проектам, поэтому в интерьере можно воплотить любые идеи. Мы ведём полный цикл: от проектирования и разработки до сборки и установки готовых изделий.</p><p>Многолетний опыт и внимание к деталям помогают создавать стильные, долговечные и функциональные интерьеры для частных заказчиков и бизнеса.</p></div>
+    </div>
+    <div class="cfr">
+      <ul>
+        <li><b>20+</b><span>лет с деревом</span></li>
+        <li><b>600 м²</b><span>свой цех в Петербурге</span></li>
+        <li><b>300+</b><span>проектов выполнено</span></li>
+        <li><b>100+</b><span>крупных объектов</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec pre" id="preimushchestva">
+  <div class="w">
+    <header><h2>Преимущества</h2><p class="ld">Комплексное обслуживание: бесплатный выезд на замер, дизайн-проект, качественное изготовление, доставка и монтаж.</p></header>
+    <div class="prg">
+      <div class="vyv">
+        <p class="vyg">Основана в <b>{site.founded}</b></p>
+        <Sign class="e" />
+        <Wordmark class="n" />
+        <p>Столярная мануфактура<br />Санкт-⁠Петербург</p>
+      </div>
+      <section><h3>20 лет опыта</h3><p>Делали квартиры и загородные дома, рестораны, магазины, отель, банк и храм.</p></section>
+      <section><h3>Любая сложность</h3><p>Гнутые формы в двух и трёх плоскостях, высокий глянец, изделия авторского дизайна.</p></section>
+      <section><h3>Гарантия 1 год</h3><p>На дефекты производственного характера. Работу сдаём по договору и акту.</p></section>
+      <section><h3>Современное оборудование</h3><p>Станки итальянского, австрийского и российского производства.</p></section>
+      <section><h3>Производство рядом с центром</h3><p>Цех на улице Жукова. Приглашаем на экскурсию, покажем работу изнутри.</p></section>
+      <section><h3>Полный цикл</h3><p>Конструкторы-проектировщики, столяры-краснодеревщики, маляр, шлифовщик и монтажники.</p></section>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="w trt mst">
+    <figure><Photo name="ofis" sizes="(max-width:999px) 100vw, 66vw" alt="Стена-волна из гнутых ламелей" /><figcaption><a href="obekt-ofis.html">Отделка офиса</a>. Стена-волна сделана в этой мастерской</figcaption></figure>
+    <div><h2>Своя мастерская</h2><p class="ld">600 м² на улице Жукова, недалеко от центра. Весь заказ проходит через одни руки: от чертежа до монтажа.</p><p class="p2">Приезжайте: покажем цех, материалы и изделия в работе.</p><a class="btn" href="#zayavka" data-msg="Хочу записаться на экскурсию в мастерскую">Записаться на экскурсию</a></div>
+  </div>
+</section>
+
+<section class="nd">
+  <div class="w nd1">
+    <div><h2>Нам доверяют</h2><p class="ld">Среди заказчиков рестораны, отели, музей, банк и торговые компании.</p></div>
+    <ul class="lw">
+      <li><Photo name="lg-schaste" style="--w:70;--dy:-2.6%" alt="Счастье" /></li>
+      <li><Photo name="lg-trezzini" style="--w:122;--dy:-5.9%" alt="Trezzini Palace" /></li>
+      <li><Photo name="lg-mr-doors" style="--w:113;--dy:6.2%" alt="Mr.Doors" /></li>
+      <li><Photo name="lg-royal-thai" style="--w:158;--dy:-4.7%" alt="Royal Thai" /></li>
+      <li><Photo name="lg-msc" style="--w:73;--dy:1.3%" alt="MSC" /></li>
+      <li><Photo name="lg-brs" style="--w:137;--dy:1.7%" alt="Банк Расчётов и Сбережений" /></li>
+      <li><Photo name="lg-kunstkamera" style="--w:57;--dy:0.1%" alt="Кунсткамера" /></li>
+      <li><Photo name="lg-vimos" style="--w:158;--dy:-0.9%" alt="Вимос" /></li>
+    </ul>
+  </div>
+</section>
+
+<Reviews />
+</Site>

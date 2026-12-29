@@ -1,0 +1,81 @@
+---
+import Site from '../layouts/Site.astro';
+import Photo from '../components/Photo.astro';
+---
+<Site file="uslugi.html" share="Что мы делаем: направления и цены" image="uslugi"
+  title="Что мы делаем: направления и цены. Эльпико"
+  description="Интерьеры под ключ, мебель, двери, лестницы из массива на заказ. Цены и сроки.">
+
+<nav class="cr w" aria-label="Путь"><a href="index.html">Главная</a><span aria-current="page">Что мы делаем</span></nav>
+
+<section class="pg usg">
+  <div class="w">
+    <div class="uh">
+      <h1>Что мы делаем</h1>
+      <div><p class="ld">По проекту дизайнера, по вашему эскизу или с нуля. Тогда проект подготовит наш конструктор.</p><p class="mu">Замер бесплатный. Гарантия 1 год</p></div>
+    </div>
+    <ul class="u1">
+      <li id="interery">
+        <a class="ph" href="interery.html" tabindex="-1" aria-hidden="true"><Photo name="osobnyak-bib-1" load="first" sizes="(max-width:700px) 100vw, 50vw" /></a>
+        <div class="bx">
+          <h2><a href="interery.html">Интерьеры под ключ</a></h2>
+          <p>Стены и потолки, проёмы, встроенная мебель, двери и лестница. Один проект, один договор, одна бригада на монтаже.</p>
+          <div class="bt"><p class="prc"><b>от 100 000 ₽</b><span>от 3 месяцев</span></p><a class="al" href="interery.html" aria-label="Подробнее: интерьеры под ключ">Подробнее</a></div>
+        </div>
+      </li>
+      <li id="mebel">
+        <a class="ph" href="mebel.html" tabindex="-1" aria-hidden="true"><Photo name="moskva" load="first" sizes="(max-width:700px) 100vw, 50vw" /></a>
+        <div class="bx">
+          <h2><a href="mebel.html">Мебель</a></h2>
+          <p>Шкафы и гардеробные, столы, стулья, кровати, тумбы и комоды. Из массива и шпона, по размерам помещения.</p>
+          <div class="bt"><p class="prc"><b>от 40 000 ₽</b><span>от 2 недель</span></p><a class="al" href="mebel.html" aria-label="Подробнее: мебель">Подробнее</a></div>
+        </div>
+      </li>
+      <li id="dveri">
+        <a class="ph" href="dveri.html" tabindex="-1" aria-hidden="true"><Photo name="trezini" sizes="(max-width:700px) 100vw, (max-width:999px) 50vw, 33vw" /></a>
+        <div class="bx">
+          <h2><a href="dveri.html">Двери и порталы</a></h2>
+          <p>Межкомнатные и входные двери, арки, порталы. Нестандартные размеры и формы для нас обычная работа.</p>
+          <div class="bt"><p class="prc"><b>от 50 000 ₽</b><span>от 2 недель</span></p><a class="al" href="dveri.html" aria-label="Подробнее: двери и порталы">Подробнее</a></div>
+        </div>
+      </li>
+      <li id="lestnicy">
+        <a class="ph" href="lestnicy.html" tabindex="-1" aria-hidden="true"><Photo name="lest" sizes="(max-width:700px) 100vw, (max-width:999px) 50vw, 33vw" /></a>
+        <div class="bx">
+          <h2><a href="lestnicy.html">Лестницы</a></h2>
+          <p>Лестницы из массива и ступени на бетонное или металлическое основание.</p>
+          <div class="bt"><p class="prc"><b>от 250 000 ₽</b><span>от 2 недель</span></p><a class="al" href="lestnicy.html" aria-label="Подробнее: лестницы">Подробнее</a></div>
+        </div>
+      </li>
+      <li id="otdelka">
+        <a class="ph" href="otdelka.html" tabindex="-1" aria-hidden="true"><Photo name="makro" sizes="(max-width:700px) 100vw, (max-width:999px) 50vw, 33vw" /></a>
+        <div class="bx">
+          <h2><a href="otdelka.html">Материалы и отделка</a></h2>
+          <p>Дуб, орех, ясень, тик и другие породы. Тонирование, патина, высокий глянец, состаривание.</p>
+          <div class="bt"><p class="prc"><b>по образцу</b></p><a class="al" href="otdelka.html" aria-label="Подробнее: материалы и отделка">Подробнее</a></div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec rab" id="rabota">
+  <div class="w stp">
+    <div class="hd0 sh">
+      <div><h2>Как идёт работа</h2><p class="ld">Шесть этапов, от первого звонка до сдачи. На каждом вы знаете, что происходит и что будет дальше.</p></div>
+      <a class="al" href="#zayavka" data-msg="Перезвоните мне">Перезвоните мне</a>
+    </div>
+    <div class="trt hd1">
+      <figure><Photo name="bazilika-detal" sizes="(max-width:999px) 1px, 33vw" alt="Боковина скамьи. Базилика святой Екатерины" /></figure>
+      <ol class="r2">
+        <li><h3>Знакомство</h3><p>Созваниваемся, обсуждаем задачу. Приезжаем на объект и снимаем размеры.</p><p class="mu">Выезд бесплатный</p></li>
+        <li><h3>Концепция</h3><p>Берём готовый проект, эскиз или начинаем с нуля. Выбираем породу и отделку.</p><p class="mu">Можно прийти с готовым проектом</p></li>
+        <li><h3>Проектирование</h3><p>Конструктор готовит рабочие чертежи и узлы, подбирает фурнитуру и считает точную смету.</p><p class="mu">Чертежи делаем сами</p></li>
+        <li><h3>Согласование</h3><p>Вы утверждаете проект и смету, только потом начинаем. Цвет выбираете по готовому образцу.</p><p class="mu">Выкрас в трёх полутонах</p></li>
+        <li><h3>Производство и монтаж</h3><p>Закупаем древесину под ваш заказ, делаем изделия в своём цеху, привозим и монтируем.</p><p class="mu">Мастерская на ул. Жукова, 18</p></li>
+        <li><h3>Сдача и гарантия</h3><p>Сдаём готовую работу по акту. Изделия можно посмотреть в цеху ещё до отправки на объект.</p><p class="mu">Гарантия 1 год</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+</Site>

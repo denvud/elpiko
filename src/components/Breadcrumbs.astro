@@ -1,0 +1,5 @@
+---
+interface Props { path: [string, string][]; here: string; wide?: boolean }
+const { path, here, wide = true } = Astro.props;
+---
+<nav class={wide ? 'cr w' : 'cr'} aria-label="Путь"><a href="index.html">Главная</a>{path.map(([href, name]) => <a href={href}>{name}</a>)}<span aria-current="page">{here}</span></nav>
