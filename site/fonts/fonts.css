@@ -16,3 +16,6 @@
 }
 @font-face{font-family:Oranienbaum;font-display:swap;src:url(oranienbaum-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:Oranienbaum;font-display:swap;src:url(oranienbaum-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+/* знак рубля: у Onest отдельной буквой, у Oranienbaum его нет, поэтому собран из буквы Р этого же шрифта (лицензия OFL, другое имя) */
+@font-face{font-family:Onest;font-weight:400 600;font-display:swap;src:url(onest-rub.woff2) format('woff2');unicode-range:U+20BD}
+@font-face{font-family:Oranienbaum;font-display:swap;src:url(elpiko-rub.woff2) format('woff2');unicode-range:U+20BD}

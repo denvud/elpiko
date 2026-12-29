@@ -102,6 +102,8 @@ const boot=()=>qa('.km[data-karta]').forEach(box=>{if(box._m||box.closest('.kd')
  const m=box._m=new Map2(box,{live:V.still?false:'in',open,...V});V.still&&(m.mk.inert=true);box.insertAdjacentHTML('beforeend',nosvc);m.set(P(box),0);
  if(ko){qa('[data-metka]').forEach(b=>{b.hidden=false;b.onclick=()=>{const r=box.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)box.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});m.show(b.dataset.metka,.05)}});return}
  if(!open)return;
+ // пришли со страницы проекта: открываем карту на весь экран, метка этого проекта выбрана
+ const z=m.pts.find(p=>p.id===box.dataset.o);z&&open([z],q('.kex',box));
  addEventListener('otbor',()=>m.set(P(box)));
  // наведение на карточку проекта подсвечивает его метку
  qa('.pg .oc').forEach(e=>{const id=q('a',e).getAttribute('href').replace(/^obekt-|\.html$/g,''),hv=on=>{for(const b of m.nodes.values())b.classList.toggle('hv',on&&b._p.some(p=>p.id===id))};e.onmouseenter=()=>hv(true);e.onmouseleave=()=>hv(false)})});
