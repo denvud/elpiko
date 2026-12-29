@@ -19,12 +19,11 @@ const ur=qa('.ur a'),us=i=>{ur.forEach((x,j)=>x.classList.toggle('on',i===j));fo
 const uf=q('.uw figure');if(uf&&window.IntersectionObserver){const um=qa('img',uf),nw=matchMedia('(max-width:999px)'),io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&nw.matches&&us(um.indexOf(e.target))),{root:uf,threshold:.6});um.forEach(x=>io.observe(x))}
 // Фильтр объектов, выбор хранится в адресе. Карточки переезжают на новые места, лишние уходят, новые поднимаются;
 // где браузер так не умеет или движение уменьшено, карточки просто проявляются
-const fl=q('.flt'),kv=new URLSearchParams(location.search).get('karta');
-if(fl){const L=qa('.pg .oc'),ap=()=>{const t=fl.tip.value,r=fl.rab.value;let n=0;for(const e of L){const ok=(!t||e.dataset.k===t)&&(!r||e.dataset.w.split(' ').includes(r));e.hidden=!ok;n+=ok}q('.cnt b').textContent=n;q('.none').hidden=!!n;const p=new URLSearchParams;t&&p.set('tip',t);r&&p.set('rab',r);kv&&p.set('karta',kv);try{history.replaceState(null,'',p+''?'?'+p:location.pathname)}catch{}dispatchEvent(new Event('otbor'))};
+const fl=q('.flt');
+if(fl){const L=qa('.pg .oc'),ap=()=>{const t=fl.tip.value,r=fl.rab.value;let n=0;for(const e of L){const ok=(!t||e.dataset.k===t)&&(!r||e.dataset.w.split(' ').includes(r));e.hidden=!ok;n+=ok}q('.cnt b').textContent=n;q('.none').hidden=!!n;const p=new URLSearchParams;t&&p.set('tip',t);r&&p.set('rab',r);try{history.replaceState(null,'',p+''?'?'+p:location.pathname)}catch{}dispatchEvent(new Event('otbor'))};
  const p=new URLSearchParams(location.search);for(const n of['tip','rab'])if(p.get(n))fl[n].value=p.get(n);let vn=0;const VT=document.startViewTransition&&!RM,go=()=>{if(!VT||q('dialog[open]'))return ap();L.forEach((e,i)=>e.style.viewTransitionName='oc'+i);const n=++vn,end=()=>{if(n===vn)L.forEach(e=>e.style.viewTransitionName='')};document.startViewTransition(ap).finished.then(end,end)};
  fl.addEventListener('change',go);q('.rs').onclick=()=>{fl.reset();go();q('input:checked',fl).focus()};ap();VT||requestAnimationFrame(()=>q('.pg .og').classList.add('rdy'))}
-// Карта: файл с подложкой загружается, когда до карты осталось немного. ?karta=polosa показывает её полосой над проектами
-const kt=q('.kt');if(kt&&kv==='polosa'){const d=document.createElement('div');d.className='kt ks';d.append(...kt.childNodes);kt.replaceWith();q('.og').before(d)}
+// Карта: файл с подложкой загружается, когда до карты осталось немного.
 const km=qa('.km');if(km.length){const o=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();document.head.append(Object.assign(document.createElement('script'),{src:'karta.js'}))},{rootMargin:'700px'});km.forEach(m=>o.observe(m))}
 // Переход в проект и обратно: снимок карточки становится первым экраном проекта
 const pjc=u=>{const a=qa('.o3 a').find(a=>a.href.split(/[?#]/)[0]===u.split(/[?#]/)[0]);return a&&q('img',a)},pjn=(m,v)=>{qa('.o3 img,.p2h>img').forEach(i=>i.style.viewTransitionName='');m&&(m.style.viewTransitionName=v)};
