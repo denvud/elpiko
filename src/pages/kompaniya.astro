@@ -2,6 +2,7 @@
 import Site from '../layouts/Site.astro';
 import Photo from '../components/Photo.astro';
 import Reviews from '../components/Reviews.astro';
+import Curl from '../components/Curl.astro';
 import Sign from '../components/Sign.astro';
 import Wordmark from '../components/Wordmark.astro';
 import site from '../data/site.json';
@@ -41,9 +42,8 @@ import site from '../data/site.json';
     <header><h2>Преимущества</h2><p class="ld">Комплексное обслуживание: бесплатный выезд на замер, дизайн-проект, качественное изготовление, доставка и монтаж.</p></header>
     <div class="prg">
       <div class="vyv">
-        <p class="vyg">Основана в <b>{site.founded}</b></p>
-        <Sign class="e" />
-        <Wordmark class="n" />
+        <p class="vyg"><Curl />{site.founded}<Curl class="z" /></p>
+        <div class="vyl"><Sign class="e" /><Wordmark class="n" /></div>
         <p>Столярная мануфактура<br />Санкт-⁠Петербург</p>
       </div>
       <section><h3>20 лет опыта</h3><p>Делали квартиры и загородные дома, рестораны, магазины, отель, банк и храм.</p></section>

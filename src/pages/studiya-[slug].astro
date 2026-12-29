@@ -2,9 +2,9 @@
 // Страница студии. Данные в src/data/studios.json: сейчас это образцы, перед запуском заменить настоящими
 import Site from '../layouts/Site.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import PersonLine from '../components/PersonLine.astro';
 import PersonProjects from '../components/PersonProjects.astro';
 import { designers, studios } from '../lib/data';
+import { size } from '../lib/photo';
 import { countProjects, nb } from '../lib/text';
 
 export const getStaticPaths = () => studios.map((s) => ({ params: { slug: s.slug }, props: { s } }));
@@ -14,7 +14,6 @@ const people = designers.filter((d) => d.studio === s.slug), slugs = people.flat
 <Site file={`studiya-${s.slug}.html`} section="dizajneram.html" title={`${s.name}, ${s.city}: проекты с Эльпико`} description={`${s.name}, ${s.city}. Дизайнеры студии и проекты, для которых столярную часть изготовила мануфактура «Эльпико».`} image="dizajneram"
   ask={{ title: 'Консультация с~дизайнером', lead: `Понравились работы? Оставьте телефон: передадим запрос в~${s.toStudio} и~договоримся о~встрече. Столярную часть проекта посчитаем сразу.`, topic: `Консультация с дизайнером: ${s.name}` }}>
 <Breadcrumbs path={[['dizajneram.html', 'Дизайнерам']]} here={s.name} />
-<section class="pf"><div class="w pf0"><div class="pfh np0"><h1>{s.name}</h1><p class="pfm"><span>{s.city}</span><i>·</i><span>{nb(s.profile)}</span></p><p class="ld">{nb(s.text)}</p><p class="acts"><a class="btn" href="#zayavka">{nb('Консультация с~дизайнером')}</a><a class="al" href="#proekty">{nb(n === 1 ? 'Проект с~«Эльпико»' : `Проекты с~«Эльпико», ${n}`)}</a></p></div><div class="pc"><div><dl class="pl"><div><dt>Город</dt><dd>{s.city}</dd></div><div><dt>Профиль</dt><dd>{nb(s.profile)}</dd></div><div><dt>{people.length > 1 ? 'Дизайнеры' : 'Дизайнер'}</dt><dd>{people.map((d, i) => <>{i > 0 && ', '}<a href={`dizajner-${d.slug}.html`}>{d.name}</a></>)}</dd></div><div><dt>{nb('С~«Эльпико»')}</dt><dd>{countProjects(n)}</dd></div></dl>{s.sample && <p class="smp">{nb('Образец страницы. Имя, студия и~описание условные')}</p>}</div></div></div></section>
-<section class="sec lin pfb"><div class="w pfs"><h2>{people.length > 1 ? 'Дизайнеры студии' : 'Дизайнер студии'}</h2><ul class="pfl">{people.map((d) => <PersonLine d={d} />)}</ul></div></section>
+<section class="pf"><div class="w pf0 st0"><div class="pfh np0"><h1>{s.name}</h1><p class="pfm"><span>{s.city}</span><i>·</i><span>{nb(s.profile)}</span></p><p class="ld">{nb(s.text)}</p><p class="acts"><a class="btn" href="#zayavka">{nb('Консультация с~дизайнером')}</a><a class="al" href="#proekty">{nb(n === 1 ? 'Проект с~«Эльпико»' : `Проекты с~«Эльпико», ${n}`)}</a></p></div><div class="pc"><div><h2>{`${people.length > 1 ? 'Дизайнеры' : 'Дизайнер'} ${s.inStudio}`}</h2>{people.map((d) => { const ph = size(d.photo); return <div class="pse"><a class="pfi" href={`dizajner-${d.slug}.html`} tabindex="-1" aria-hidden="true"><img src={`img/${d.photo}.webp`} width={ph.width} height={ph.height} alt="" /></a><div><b><a href={`dizajner-${d.slug}.html`}>{d.name}</a></b><p>{nb(d.role)}</p><p>{countProjects(d.projects.length)}{nb(' с~«Эльпико»')}</p></div></div>; })}{s.sample && <p class="smp">{nb('Образец страницы. Имя, студия и~описание условные')}</p>}</div></div></div></section>
 <PersonProjects slugs={slugs} three={people[0].three} />
 </Site>

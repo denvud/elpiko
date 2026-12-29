@@ -47,7 +47,7 @@ const el = (t: string, style: object, children?: unknown, props: object = {}) =>
 /** Самое длинное слово должно поместиться в строку, весь заголовок не выше пяти строк. */
 const titleSize = (s: string) => {
   const word = Math.max(...s.split(' ').map((w) => w.length));
-  return Math.min(s.length < 22 ? 88 : s.length < 34 ? 74 : 62, Math.floor(TEXT / (word * 0.5)));
+  return Math.min(s.length < 22 ? 82 : s.length < 34 ? 66 : 54, Math.floor(TEXT / (word * 0.54)));
 };
 
 async function crop(name: string, position = '50% 50%') {
@@ -59,7 +59,7 @@ async function crop(name: string, position = '50% 50%') {
 }
 
 export async function draw(c: Card) {
-  const title = nice(c.title);
+  const title = nice(c.title).toUpperCase(); // заголовки на сайте прописными, на картинке так же
   const text = await satori(
     el('div', { display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: TEXT, height: H - 2 * 54, margin: '54px 0 0 56px', color: CREAM }, [
       el('div', { display: 'flex', alignItems: 'center' }, [
@@ -67,7 +67,7 @@ export async function draw(c: Card) {
         el('img', { width: 192, height: 24.5, marginLeft: 20, marginTop: 3 }, undefined, { src: wordSrc, width: 192, height: 24.5 }),
       ]),
       el('div', { display: 'flex', flexDirection: 'column' }, [
-        el('div', { fontFamily: 'Oranienbaum', fontSize: titleSize(title), lineHeight: 1.04 }, title),
+        el('div', { fontFamily: 'Oranienbaum', fontSize: titleSize(title), lineHeight: 1.02 }, title),
         el('div', { fontFamily: 'Onest', fontSize: 27, lineHeight: 1.36, marginTop: 24, color: '#ddd2bf' }, nice(c.note)),
       ]),
     ]),
