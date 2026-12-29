@@ -87,19 +87,19 @@ function dlg(box,kind){let D,M,F=null;const ob=kind!=='kontakty',ti=ob?'Прое
    ob&&(q('.kct b',D).textContent=it.length);q('.kno',D).hidden=!!it.length},
   hv=(id,on)=>{for(const b of M.nodes.values())b.classList.toggle('hv',!!on&&b._p.some(p=>p.id===id))};
  const make=()=>{D=el('dialog','kd');D.setAttribute('aria-label',ti);D.innerHTML=`<div class="kdl"><header><h2>${ti}</h2><button type="button" class="kx" aria-label="Закрыть карту"><i></i><i></i></button></header><form class="kf"></form>${ob?'<p class="kct">Показано: <b></b></p>':''}<ul class="kl"></ul><p class="kno" hidden>Таких проектов на сайте пока нет.</p></div><div class="km" data-karta="${kind}"></div>`;document.body.append(D);
-  const fl=q('.flt'),f=q('.kf',D);if(ob&&fl){for(const s of qa('.sl0',fl)){const c=s.cloneNode(true),i=q('select',c);i.id='k-'+i.id;i.name='k-'+i.name;f.append(c)}f.addEventListener('change',e=>{fl[e.target.name.slice(2)].value=e.target.value;fl.dispatchEvent(new Event('change',{bubbles:true}))})}else f.remove();
+  const fl=q('.flt'),f=q('.kf',D);if(ob&&fl){for(const s of qa('.ch',fl)){const c=el('fieldset','ch','<div class="chr"></div>');c.prepend(q('legend',s).cloneNode(true));q('.chr',c).append(...(s._L||qa('label',s)).map(l=>l.cloneNode(true)));qa('input',c).forEach(i=>{i.id='k-'+i.id;i.name='k-'+i.name});f.append(c)}f.addEventListener('change',e=>{fl[e.target.name.slice(2)].value=e.target.value;fl.dispatchEvent(new Event('change',{bubbles:true}))})}else f.remove();
   M=new Map2(q('.km',D),{live:true,pad:ob?[70,60,70,60]:[120,160,110,160],tags:!ob,pick:id=>qa('.kli',D).forEach(b=>b.classList.toggle('on',!!id&&b.dataset.id===id))});q('.km',D).insertAdjacentHTML('beforeend',nosvc);
   q('.kx',D).onclick=()=>D.close();D.addEventListener('close',()=>{F&&F.focus({preventScroll:true})});F=null};
- const same=()=>{const fl=q('.flt');if(fl)qa('.kf select',D).forEach(i=>i.value=fl[i.name.slice(2)].value)},sync=()=>{if(!D||!D.open)return;same();list();M.moved=false;M.set(P(box))};
+ const same=()=>{const fl=q('.flt');if(fl)qa('.kf input',D).forEach(i=>i.checked=fl[i.name.slice(2)].value===i.value);qa('.kf .ch',D).forEach(c=>c._fit?c._fit():ryad(c,matchMedia('(max-width:760px)')))},sync=()=>{if(!D||!D.open)return;same();list();M.moved=false;M.set(P(box))};
  addEventListener('otbor',()=>sync());
  return(pp,from)=>{D||make();F=from||document.activeElement;D.showModal();M.size();M.moved=false;const p=P(box);same();list();M.pick(null);M.set(p,0);if(pp&&pp.length)pp.length===1?M.show(pp[0].id):M.go(M.fit(pp,.9),720);q('.km',D).focus({preventScroll:true})}}
 // виды: obekty рядом со списком (на телефоне узкой полосой над ним), obekt на странице проекта, kontakty
 const VID={
  obekty:{pad:(w,h)=>h<320?[26,w>600?70:58,22,30]:[52,64,48,44]},
- obekt:{max:.062,pad:[70,120,70,120],tags:true},
+ obekt:{max:.05,pad:[26,60,26,60],names:false,still:true},
  kontakty:{max:.13,pad:(w,h)=>w>520?[110,130,80,130]:[80,64,70,64],tags:true}};
 const boot=()=>qa('.km[data-karta]').forEach(box=>{if(box._m||box.closest('.kd'))return;const kind=box.dataset.karta,ko=kind==='kontakty',V=VID[kind],open=kind==='obekty'?dlg(box,kind):null;
- const m=box._m=new Map2(box,{live:'in',open,...V});box.insertAdjacentHTML('beforeend',nosvc);m.set(P(box),0);
+ const m=box._m=new Map2(box,{live:V.still?false:'in',open,...V});V.still&&(m.mk.inert=true);box.insertAdjacentHTML('beforeend',nosvc);m.set(P(box),0);
  if(ko){qa('[data-metka]').forEach(b=>{b.hidden=false;b.onclick=()=>{const r=box.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)box.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});m.show(b.dataset.metka,.05)}});return}
  if(!open)return;
  addEventListener('otbor',()=>m.set(P(box)));
