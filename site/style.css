@@ -423,6 +423,7 @@ a.lic:active{scale:.96}
 .kp.n::before{inset:4px;z-index:-1}
 .kp.on,.kp.hv,.kp:hover,.kp:focus-visible{z-index:3}
 .kp:is(.on,.hv,:focus-visible)::before{background:var(--amber);scale:1.15}
+.kp.on::before{scale:1.4}
 .kp.n:is(.hv,:focus-visible){color:var(--ink)}
 .kp:focus-visible{outline:0}
 @media(hover:hover) and (pointer:fine){.kp:hover::before{background:var(--amber);scale:1.15}.kp.n:hover{color:var(--ink)}}
@@ -547,6 +548,7 @@ html:has(.kd[open]){overflow:hidden}
 @container kdl (min-width:640px){.kf .ch{grid-template-columns:104px minmax(0,1fr);align-items:baseline}.kf .ch legend{position:static;width:auto;height:auto;clip-path:none}}
 .kli b{display:block;font:400 clamp(18px,2.8cqi,20px)/1.2 var(--sf);text-transform:var(--cap);text-wrap:balance}
 .kli i{display:block;margin-top:3px;font-style:normal;font-size:14px;line-height:1.35;color:var(--mu)}
+.kli.on img{outline:2px solid var(--amber);outline-offset:2px}
 .kli.on b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 @media(hover:hover) and (pointer:fine){.kli:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}}
 .kno{padding-block:16px;color:var(--mu)}
@@ -621,9 +623,9 @@ html:has(.kd[open]){overflow:hidden}
 .sl3 p{padding-right:clamp(12px,1.4vw,26px);text-wrap:pretty}
 .cfr{background:var(--paper);border-radius:3px;padding:5px}
 .cfr ul{height:100%;border:1px solid var(--stone);padding:6px clamp(18px,1.6vw,28px);display:grid}
-.cfr li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--stone)}
+.cfr li{display:grid;grid-template-columns:clamp(104px,8.6vw,150px) minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--stone)}
 .cfr li:first-child{border:0}
-.cfr b{font:400 clamp(32px,2.9vw,52px)/1 var(--sf);white-space:nowrap}
+.cfr b{font:400 clamp(28px,2.3vw,42px)/1 var(--sf);white-space:nowrap}
 .cfr span{font-size:16px;line-height:1.35}
 /* преимущества: три равные колонки, в середине вывеска мастерской */
 .pre{background:var(--cream)}
@@ -766,7 +768,7 @@ html:has(.kd[open]){overflow:hidden}
 .vz0.vt>div{padding:clamp(40px,4.2vw,76px) 0 clamp(40px,4.2vw,76px) var(--gp)}
 .vz0.vt h2{font-size:clamp(29px,2.8vw,50px)}
 .vz0.vt dl{margin-top:clamp(20px,2vw,34px);border:0}
-.vz0.vt dl>div{grid-template-columns:minmax(0,1fr);gap:3px;padding:12px 0 14px}
+.vz0.vt dl>div{grid-template-columns:minmax(0,1fr);gap:3px;align-content:start;padding:12px 0 14px}
 .vz0.vt .vl{padding-top:16px;border-top:1px solid var(--ld)}
 .vz0 .ld+.btn{margin-top:28px}
 /* стоимость и ход работы: слева карточка или снимок, справа перечень; верх у них общий */
@@ -817,10 +819,10 @@ html:has(.kd[open]){overflow:hidden}
 .fq details+details{border-top:1px solid var(--stone)}
 .fq details::details-content{height:0;overflow:clip;transition:height .3s var(--eo),content-visibility .3s allow-discrete}
 .fq details[open]::details-content{height:auto}
-.fq summary{display:grid;grid-template-columns:minmax(0,1fr) 30px;gap:20px;align-items:center;min-height:68px;padding:14px 17px 14px clamp(16px,1.7vw,28px);cursor:pointer;list-style:none}
+.fq summary{display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:20px;align-items:center;min-height:68px;padding:14px 17px 14px clamp(16px,1.7vw,28px);cursor:pointer;list-style:none}
 .fq summary::-webkit-details-marker{display:none}
 .fq summary h3{font-size:clamp(17px,1.3vw,20px);line-height:1.35;text-wrap:balance}
-.fq summary::after{content:"";width:28px;height:15px;background:var(--walnut);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 16'%3E%3Cpath d='M1 1.5c5.8 1.7 10.6 4.7 14 9 3.4-4.3 8.2-7.3 14-9-5.9 3.2-10.5 7.7-14 13.5C11.5 9.2 6.9 4.7 1 1.5Z'/%3E%3C/svg%3E") center/contain no-repeat;transition:rotate .34s var(--eo),translate .2s var(--eo),background-color .18s}
+.fq summary::after{content:"";width:21px;height:11px;background:var(--walnut);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 16'%3E%3Cpath d='M1 1.5c5.8 1.7 10.6 4.7 14 9 3.4-4.3 8.2-7.3 14-9-5.9 3.2-10.5 7.7-14 13.5C11.5 9.2 6.9 4.7 1 1.5Z'/%3E%3C/svg%3E") center/contain no-repeat;transition:rotate .34s var(--eo),translate .2s var(--eo),background-color .18s}
 .fq [open]>summary::after{rotate:180deg;background-color:#a8671d}
 .fq details p{padding:0 70px 22px clamp(16px,1.7vw,28px);max-width:46em;text-wrap:pretty}
 .fq details p a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
@@ -988,14 +990,12 @@ html:has(.kd[open]){overflow:hidden}
 @media(max-width:999px){.stp.st3 ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.stp.st3 ol{grid-template-columns:minmax(0,1fr);gap:22px}}
 /* «Компания»: портал стоит на сетке. Ребро пилястры (10,35% ширины снимка) совпадает
-   с началом правой половины, по той же линии ниже стоят цифры */
+   с началом правой половины */
 .portal .dkc{left:calc(50% + 6px);right:0;bottom:auto;top:clamp(20px,3vw,56px);width:auto}
 .portal .dkc img{width:calc(100%*100/89.65);max-width:none;margin-left:calc(-100%*10.35/89.65)}
 .portal{height:max(430px,min(clamp(20px,3vw,56px) + 42.4vw - 16px,100svh - var(--h),900px))}
 .portal>.w{height:100%;display:flex;flex-direction:column}
 .portal .dk0{flex:1;max-width:calc(50% - 7vw);min-height:0;justify-content:flex-end;padding-block:20px clamp(32px,3.6vw,64px)}
 .portal .orn{right:-33vw}
-.slo{grid-template-columns:repeat(2,minmax(0,1fr))}
-.slo>.sl2{grid-column:auto}
 @media(max-width:999px){.portal{height:auto}.portal .orn{right:-340px}.portal .dk0{max-width:none;padding-bottom:20px}.portal .dkc{left:auto}.slo{grid-template-columns:minmax(0,1fr)}
 .portal .dkc{top:auto;width:auto;margin:0 0 0 var(--m)}.portal .dkc img{width:103.4%;margin-left:-3.4%}}

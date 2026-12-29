@@ -50,7 +50,7 @@
 .g-men.f{color:inherit;border-bottom:1px solid}
 .g-mk{display:inline-block;width:14px;height:14px;margin:3px 10px 3px 3px;border-radius:50%;background:var(--walnut);box-shadow:0 0 0 2px var(--white),0 0 0 3px var(--walnut);vertical-align:-2px}
 .g-mk.a{background:var(--amber)}
-.g-br{display:block;width:28px;height:15px;background:var(--walnut);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 16'%3E%3Cpath d='M1 1.5c5.8 1.7 10.6 4.7 14 9 3.4-4.3 8.2-7.3 14-9-5.9 3.2-10.5 7.7-14 13.5C11.5 9.2 6.9 4.7 1 1.5Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 16'%3E%3Cpath d='M1 1.5c5.8 1.7 10.6 4.7 14 9 3.4-4.3 8.2-7.3 14-9-5.9 3.2-10.5 7.7-14 13.5C11.5 9.2 6.9 4.7 1 1.5Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.g-br{display:block;width:21px;height:11px;background:var(--walnut);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 16'%3E%3Cpath d='M1 1.5c5.8 1.7 10.6 4.7 14 9 3.4-4.3 8.2-7.3 14-9-5.9 3.2-10.5 7.7-14 13.5C11.5 9.2 6.9 4.7 1 1.5Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 16'%3E%3Cpath d='M1 1.5c5.8 1.7 10.6 4.7 14 9 3.4-4.3 8.2-7.3 14-9-5.9 3.2-10.5 7.7-14 13.5C11.5 9.2 6.9 4.7 1 1.5Z'/%3E%3C/svg%3E") center/contain no-repeat}
 .g-pl .mu{flex-basis:100%}
 .g-pl.d1 .mu{color:var(--od2)}
 .g-ul{list-style:none}
