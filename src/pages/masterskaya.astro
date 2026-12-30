@@ -27,7 +27,7 @@ const jsonLd = [{ '@type': 'BreadcrumbList', itemListElement: [['Главная'
   ask={{ title: 'Приезжайте посмотреть', lead: 'Не~обязательно разбираться в~столярном деле: покажем цех и~материалы, ответим на~вопросы, дадим в~руки образцы отделок. Есть проект? Возьмите с~собой, обсудим на~месте.' }}>
 <section class="msk"><Photo name="makro" load="first" sizes="(max-width:999px) 100vw, 52vw" alt="Гнутые деревянные ламели стены-волны, крупно" />
   <Breadcrumbs path={[['kompaniya.html', 'Компания']]} here="Мастерская" />
-  <div class="w mskx"><div><h1>{nb(title)}</h1><p class="ld">{nb('Мастерская «Эльпико» проектирует, изготавливает и~монтирует мебель, двери, лестницы и~деревянные интерьеры на~заказ. Цех стоит на~улице Жукова, недалеко от~центра.')}</p><p class="ada">{nb(`Санкт-Петербург, ${site.workshop.address}. ${site.workshop.hours}. `)}<a href={route} target="_blank" rel="noopener">Построить маршрут</a></p><p class="lks"><a class="btn li" href="#zayavka" data-msg={visit}>Записаться на экскурсию</a></p></div></div>
+  <div class="w mskx"><div><h1>{nb(title)}</h1><p class="ld">{nb('Мастерская «Эльпико» в~Петербурге проектирует, изготавливает и~монтирует мебель, двери, лестницы и~деревянные интерьеры на~заказ. Цех стоит на~улице Жукова, недалеко от~центра.')}</p><p class="ada">{nb(`Санкт-Петербург, ${site.workshop.address}. ${site.workshop.hours}. `)}<a href={route} target="_blank" rel="noopener">Построить маршрут</a></p><p class="lks"><a class="btn li" href="#zayavka" data-msg={visit}>Записаться на экскурсию</a></p></div></div>
 </section>
 
 <section class="mskf" aria-label="О мастерской"><div class="w"><ul class="pl2">{facts.map((x) => <li><h2>{nb(x.name)}</h2><p>{nb(x.text)}</p></li>)}</ul></div></section>
