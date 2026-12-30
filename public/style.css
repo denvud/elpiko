@@ -1124,3 +1124,17 @@ p.izo{margin-top:4px;padding-top:0}
 @media(max-width:999px){.mskf .pl2>li{padding-bottom:18px}.mskf{padding-bottom:12px}}
 .izg .sn>.one figcaption{font-size:15px;color:var(--mu)}
 @media(max-width:999px){.izd .cr{flex-wrap:wrap}.izd .cr span{white-space:normal}}
+/* Карта сайта */
+.kst h1{margin-bottom:clamp(26px,3vw,52px)}
+.kst section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:0 var(--gp);padding:clamp(24px,2.4vw,40px) 0 clamp(28px,3vw,52px);border-top:1px solid var(--stone)}
+.kst section:last-child{padding-bottom:0}
+.kst h2{font-size:clamp(26px,2.5vw,44px)}
+.kst section>div{columns:3;column-gap:var(--gp);margin-bottom:calc(-1*clamp(22px,2vw,34px))}
+.kst section>div>div{break-inside:avoid;padding-bottom:clamp(22px,2vw,34px)}
+@media(min-width:1000px){.kst .nc{break-before:column}}
+.kst ul{margin-top:6px}
+.kst li a,.kst h3 a{display:inline-block;padding-block:4px}
+.kst li{line-height:1.4}
+.plk{margin-right:14px}
+@media(max-width:999px){.kst section{grid-template-columns:minmax(0,1fr);gap:16px}.kst section>div{columns:2}}
+@media(max-width:600px){.kst section>div{columns:1}.kst li a,.kst h3 a{padding-block:9px}.kst ul{margin-top:0}}

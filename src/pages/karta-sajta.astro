@@ -1,0 +1,35 @@
+---
+// Карта сайта для посетителей. Список собирается из данных: новая страница проекта или изделия появляется здесь сама
+import Site from '../layouts/Site.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import site from '../data/site.json';
+import { designers, directions, products, projects, studios, type Project } from '../lib/data';
+import { nb } from '../lib/text';
+
+type Link = [href: string, name: string];
+interface Group { name: string; href: string; links: Link[] }
+
+const byType = (type: Project['type'], name: string): Group => ({ name, href: `obekty.html?tip=${type}`, links: projects.filter((p) => p.type === type).map((p) => [`obekt-${p.slug}.html`, p.title]) });
+// образцы страниц дизайнеров и студий сюда не попадают
+const people: Link[] = [...designers.filter((d) => !d.sample).map((d): Link => [`dizajner-${d.slug}.html`, d.name]), ...studios.filter((s) => !s.sample).map((s): Link => [`studiya-${s.slug}.html`, s.name])];
+
+const parts: { name: string; href: string; groups: Group[] }[] = [
+  { name: 'Что мы делаем', href: 'uslugi.html', groups: [
+    ...directions.map((d) => ({ name: d.menu, href: `${d.slug}.html`, links: products.filter((p) => p.dir === d.slug).map((p): Link => [`${p.slug}.html`, p.menu]) })),
+    { name: 'Для~бизнеса', href: 'biznesu.html', links: [] },
+  ] },
+  { name: 'Проекты', href: 'obekty.html', groups: [byType('kv', 'Квартиры'), byType('dom', 'Загородные дома'), byType('zd', 'Общественные интерьеры')] },
+  { name: 'Компания', href: 'kompaniya.html', groups: [
+    { name: 'О~компании', href: 'kompaniya.html', links: [['masterskaya.html', 'Мастерская'], ['kompaniya.html#otzyvy', 'Отзывы']] },
+    { name: 'Дизайнерам и~архитекторам', href: 'dizajneram.html', links: people },
+    { name: 'Контакты', href: 'kontakty.html', links: [[site.privacy, 'Политика конфиденциальности']] },
+  ] },
+];
+---
+<Site file="karta-sajta.html" title="Карта сайта. Эльпико" description="Все страницы сайта столярной мануфактуры «Эльпико»: изделия и направления, проекты, компания, дизайнерам, контакты.">
+<Breadcrumbs path={[]} here="Карта сайта" />
+<section class="pg kst"><div class="w">
+<h1>Карта сайта</h1>
+{parts.map((p) => <section><h2><a href={p.href}>{p.name}</a></h2><div>{p.groups.map((g) => <div class={g.href === 'lestnicy.html' ? 'nc' : undefined}><h3><a href={g.href}>{nb(g.name)}</a></h3>{g.links.length > 0 && <ul>{g.links.map(([href, name]) => <li><a href={href} target={href.endsWith('.pdf') ? '_blank' : undefined} rel={href.endsWith('.pdf') ? 'noopener' : undefined}>{nb(name)}</a></li>)}</ul>}</div>)}</div></section>)}
+</div></section>
+</Site>

@@ -57,8 +57,9 @@
 | Мастерская и экскурсия | `/about/factory/` | есть, `masterskaya.html` |
 | Контакты | `/contacts/` | есть, `kontakty.html` |
 | Наши проекты | `/portfolio/` | есть, `obekty.html` |
-| Проекты, 35 страниц | `/portfolio/<проект>/`, окончания адресов в разделе 8 | есть, `obekt-….html` |
+| Проекты, 33 страницы | `/portfolio/<проект>/`, окончания адресов в разделе 8 | есть, `obekt-….html` |
 | Дизайнеры и студии, 7 страниц | `/dizajneram/…` | образцы, закрыты от поиска |
+| Карта сайта | `/karta-sajta/` | есть, `karta-sajta.html`. Список собирается из данных, ссылка в подвале |
 
 Все 20 страниц обеих очередей собраны: 19 изделий и мастерская. Содержание изделий лежит в `src/data/products.json`, шаблон один, `src/pages/[product].astro`.
 
@@ -88,7 +89,7 @@
 ### Прочие старые адреса
 
 - `/portfolio/<старое имя>/`: 301 на страницу того же проекта. Соответствие в разделе 8, вместо `/obekty/` ставится `/portfolio/`. Ещё шесть совпадений, которых там нет: `/portfolio/moled-shell-chair/` ведёт на Lanvin, `/portfolio/custom-macbook-pro/` на Рубинштейна, `/portfolio/goodlayers-car/` на «Бриз», `/portfolio/white-molded-shell-chair/` на «Три башни», `/portfolio/the-wooden-clock/` на Всеволожск, `/portfolio/the-little-plant/` на Royal Thai Spa (сверить с заказчиком).
-- Старые работы, у которых теперь есть своя страница, ведут на неё: `/portfolio/the-pencil-box/` на «Три берега», `/portfolio/black-white-photo/` на Морской проспект, `/portfolio/typography-frame/` на Композиторов, `/portfolio/minimal-notebook-design/` на Луначарского, `/portfolio/business-cards/` на «Деликатес», `/portfolio/typography-project/` на Новоселье, `/portfolio/osobnyak_v_pesochnom/` на Песочный. «Интерьер офиса» и «Мебель для элитной квартиры» остаются без пары: 301 на `/portfolio/`. «Арочная дверь» ведёт на арочные двери, «Лестница в Заозерье» на лестницы, «Обстановка кабинета» на кабинеты.
+- Старые работы, у которых теперь есть своя страница, ведут на неё: `/portfolio/the-pencil-box/` на «Три берега», `/portfolio/black-white-photo/` на Морской проспект, `/portfolio/typography-frame/` на Композиторов, `/portfolio/minimal-notebook-design/` на Луначарского, `/portfolio/business-cards/` на «Деликатес», `/portfolio/typography-project/` на Новоселье. «Интерьер офиса», «Мебель для элитной квартиры» и `/portfolio/osobnyak_v_pesochnom/` остаются без пары: 301 на `/portfolio/`. «Арочная дверь» ведёт на арочные двери, «Лестница в Заозерье» на лестницы, «Обстановка кабинета» на кабинеты.
 - `/about-us/` ведёт на `/about/`, `/contact/` на `/contacts/`: эти демо-страницы попали в поиск. Остальные демо-страницы отдают 410.
 - `/wp-content/uploads/` остаётся как есть: на 19 фотографий ссылаются 82 сайта.
 
@@ -226,7 +227,7 @@
 ```
 /                                   Главная
 /obekty/                            Объекты
-  /obekty/<объект>/                 Страница объекта — 35 (раздел 8)
+  /obekty/<объект>/                 Страница объекта — 33 (раздел 8)
 /interery/                          Интерьеры под ключ — флагман
   /interery/kabinety/               Кабинеты
   /interery/biblioteki/             Библиотеки
@@ -563,7 +564,6 @@
 | --- | --- | --- | --- |
 | Квартира в стиле ар-нуво | 2026 | не было | `/obekty/kvartira-ar-nuvo/` |
 | Квартира в Озерках | 2024 | не было | `/obekty/kvartira-v-ozerkah/` |
-| Особняк в Песочном | 2018 | `/portfolio/osobnyak_v_pesochnom/` | `/obekty/osobnyak-v-pesochnom/` |
 | Коттедж «Три берега» | 2016 | `/portfolio/the-pencil-box/` | `/obekty/kottedzh-tri-berega/` |
 | Особняк в Новоселье | 2015 | `/portfolio/typography-project/` | `/obekty/osobnyak-v-novosele/` |
 | Офис «ПриСС» | 2017 | не было | `/obekty/ofis-priss/` |
@@ -572,7 +572,6 @@
 | Квартира на проспекте Луначарского | 2012 | `/portfolio/minimal-notebook-design/` | `/obekty/kvartira-na-prospekte-lunacharskogo/` |
 | Магазин «Деликатес» | 2008 | `/portfolio/business-cards/` | `/obekty/magazin-delikates/` |
 | Квартира на Петровской косе | 2025 | не было | `/obekty/kvartira-na-petrovskoj-kose/` |
-| Квартира в Зеленогорске | 2026 | не было | `/obekty/kvartira-v-zelenogorske/` |
 | Кабинет на проспекте Просвещения | 2017 | не было | `/obekty/kabinet-na-prospekte-prosveshcheniya/` |
 | Квартира в ЖК «Зима-Лето» | 2015 | не было | `/obekty/kvartira-zhk-zima-leto/` |
 
