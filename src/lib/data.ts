@@ -9,7 +9,7 @@ export interface Project {
   slug: string; title: string; type: 'kv' | 'dom' | 'zd'; works: string[];
   card: { photo: string; alt: string; position?: string; hover?: string };
   seo: { title: string; description: string };
-  address?: string; year?: string; items: string; finish?: string; jobs: string; designer: string;
+  address?: string; year?: string; items: string; finish?: string; jobs: string; /** автор дизайна, как в файлах заказчика */ credit?: string;
   lead: string; text: string[];
   hero: { photo: string; position?: string };
   rows: { type: RowType; photos: string[] }[];

@@ -15,7 +15,7 @@
     "message": "Нужен интерьер под ключ. ",
     "hero": {
       "photo": "osobnyak-bib-1",
-      "caption": "Библиотека в~загородном особняке",
+      "caption": "Библиотека в~особняке, Васкелово",
       "project": "osobnyak"
     },
     "what": {
@@ -92,10 +92,10 @@
           "slug": "ital"
         },
         {
-          "slug": "ostrov"
+          "slug": "prosveshcheniya"
         },
         {
-          "slug": "fusion"
+          "slug": "ostrov"
         },
         {
           "slug": "repino",
@@ -253,22 +253,21 @@
       "filter": "mebel",
       "list": [
         {
+          "slug": "art-nuvo"
+        },
+        {
           "slug": "moskva",
           "photo": "moskva-2"
         },
         {
-          "slug": "petrovskij"
+          "slug": "petrovskaya-kosa"
         },
         {
-          "slug": "vsevolozhsk",
-          "photo": "vsevolozhsk-2"
+          "slug": "ozerki",
+          "photo": "ozerki-4"
         },
         {
-          "slug": "fermskoe"
-        },
-        {
-          "slug": "ris",
-          "photo": "ris-3"
+          "slug": "zelenogorsk"
         },
         {
           "slug": "bazilika"
@@ -421,23 +420,23 @@
           "slug": "trezini"
         },
         {
-          "slug": "lisij-nos",
-          "photo": "lisij-nos-5"
+          "slug": "kompozitorov",
+          "photo": "kompozitorov-3"
         },
         {
           "slug": "rubin"
         },
         {
-          "slug": "ris",
-          "photo": "ris"
+          "slug": "lisij-nos",
+          "photo": "lisij-nos-5"
+        },
+        {
+          "slug": "novosele",
+          "photo": "novosele-2"
         },
         {
           "slug": "repino",
           "photo": "repino-3"
-        },
-        {
-          "slug": "vsevolozhsk",
-          "photo": "vsevolozhsk-5"
         }
       ]
     },
@@ -536,7 +535,7 @@
     "skills": {
       "title": "Какой может быть ваша лестница",
       "photo": "makro",
-      "caption": "Гнутые ламели стены-волны. Отделка офиса",
+      "caption": "Гнутые ламели стены-волны. Офис MSC",
       "project": "ofis",
       "items": [
         {
@@ -562,6 +561,9 @@
       "filter": "lestnicy",
       "list": [
         {
+          "slug": "novosele"
+        },
+        {
           "slug": "repino",
           "photo": "repino-2",
           "position": "3% 50%"
@@ -570,9 +572,6 @@
           "slug": "lisij-nos",
           "photo": "lisij-nos-1",
           "position": "0% 50%"
-        },
-        {
-          "slug": "ostrov"
         }
       ]
     },
@@ -635,7 +634,7 @@
     "button": "Запросить образцы",
     "hero": {
       "photo": "makro",
-      "caption": "Гнутые ламели стены-волны. Отделка офиса",
+      "caption": "Гнутые ламели стены-волны. Офис MSC",
       "project": "ofis"
     },
     "species": [
@@ -743,7 +742,8 @@
           "slug": "fusion"
         },
         {
-          "slug": "lanvin"
+          "slug": "priss",
+          "photo": "priss-3"
         },
         {
           "slug": "ofis"

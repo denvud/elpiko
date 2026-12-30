@@ -21,7 +21,7 @@ import Reviews from '../components/Reviews.astro';
       <figure><Photo name="schaste-ostrov" load="first" sizes="(max-width:999px) 100vw, 56vw" alt="Остров кондитерской «Счастье»: прилавок, витрины, шкафы" /><figcaption>Остров кондитерской «Счастье», ТРЦ «Галерея», Лиговский пр., 30а</figcaption></figure>
       <ul>
         <li><h3>Отели</h3><p>«Дворец Трезини» на Университетской набережной</p></li>
-        <li><h3>Банки и офисы</h3><p>Банк «РИС», отделка офиса со стеной-волной</p></li>
+        <li><h3>Банки и офисы</h3><p>Банк «РИС», офис MSC, офис «ПриСС»</p></li>
       </ul>
     </div>
     <p class="acts"><a class="btn li" href="#zayavka" data-kto="komp" data-msg="Проект для бизнеса. ">Обсудить проект</a><a class="btn ol" href="#proekty">Смотреть проекты</a></p>
@@ -65,7 +65,7 @@ import Reviews from '../components/Reviews.astro';
 <section class="sec" id="proekty">
   <div class="w">
     <div class="sh"><h2>Проекты для бизнеса</h2><a class="al" href="obekty.html?tip=zd">Все общественные интерьеры</a></div>
-    <ul class="o3">{['schaste', 'briz', 'tri-bashni', 'lanvin', 'trezini', 'ris'].map((slug) => <ProjectCard slug={slug} />)}</ul>
+    <ul class="o3">{['schaste', 'priss', 'briz', 'delikates', 'trezini', 'ris'].map((slug) => <ProjectCard slug={slug} />)}</ul>
   </div>
 </section>
 

@@ -922,7 +922,7 @@ html:has(.kd[open]){overflow:hidden}
 @media(max-width:700px){
 .o3,.ob0 .o3,:is(.mps,.nk .mps) .o3{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .pt1,.mps .pt1{padding:11px 11px 12px 12px}
-.pt1 :is(h2,h3),.mps .pt1 h2,.o3 .mr b{font-size:clamp(15px,4.35vw,19px);line-height:1.15;overflow-wrap:anywhere;hyphens:auto}
+.pt1 :is(h2,h3),.mps .pt1 h2,.o3 .mr b{font-size:clamp(15px,4.35vw,19px);line-height:1.15;overflow-wrap:anywhere;hyphens:auto;hyphenate-limit-chars:12 5 4}
 .o3 .mr:nth-child(odd){display:none}
 .o3 .mr span{font-size:14px}
 /* три карточки на телефоне: лента, которая листается пальцем, вид карточек тот же */

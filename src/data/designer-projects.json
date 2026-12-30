@@ -1,27 +1,34 @@
 [
   {
-    "project": "ostrov",
-    "photo": "ostrov",
-    "alt": "Кухня-гостиная: реечный потолок и стена",
-    "text": "Реечные потолки, стеновые панели, отделка проёмов"
+    "project": "pushkin",
+    "designer": "anna-vershinina",
+    "photo": "pushkin-1",
+    "alt": "Гостиная: стеновые панели",
+    "text": "Стеновые панели, декоративные балки, дверной портал, мебель",
+    "position": "30%"
   },
   {
-    "project": "ital",
-    "photo": "ital-4",
-    "alt": "Полки из ясеня",
-    "text": "Стеллаж, шкафы, кровать, комод, трюмо, рабочие места"
+    "project": "trezini",
+    "designer": "mihail-ladogin",
+    "photo": "trezini",
+    "alt": "Двустворчатые двери",
+    "text": "Двери для отеля",
+    "position": "40%"
   },
   {
-    "project": "osobnyak",
-    "photo": "osobnyak-bib-1",
-    "alt": "Библиотека",
-    "text": "Интерьер библиотеки, бильярдная, встроенные шкафы",
-    "position": "42%"
+    "project": "novosele",
+    "designer": "elena-zarechnaya",
+    "photo": "novosele-1",
+    "alt": "Парадная лестница",
+    "text": "Двери, арка, лестницы, балюстрада, полки",
+    "position": "40%"
   },
   {
     "project": "repino",
-    "photo": "repino-2",
-    "alt": "Лестница и стеновые панели",
-    "text": "Двери, стеновые панели, лестница, кровать"
+    "designer": "artem-belozerov",
+    "photo": "stena",
+    "alt": "Стена из панелей со скрытыми дверями",
+    "text": "Двери, стеновые панели, потолок, лестница, кровать",
+    "position": "92%"
   }
 ]
