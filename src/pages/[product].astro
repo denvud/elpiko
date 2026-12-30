@@ -13,7 +13,7 @@ import { nb, plain } from '../lib/text';
 export const getStaticPaths = () => products.map((p) => ({ params: { product: p.slug }, props: { p } }));
 const { p } = Astro.props;
 const file = `${p.slug}.html`, d = directions.find((x) => x.slug === p.dir)!, k = p.kinds.items;
-const more: Record<string, string> = { mebel: 'Другая мебель', dveri: 'Другие двери и~проёмы', interery: 'Ещё для~интерьера', lestnicy: 'Смотрите также' };
+const more: Record<string, string> = { mebel: 'Другая мебель', dveri: 'Другие двери и~проёмы', interery: 'Ещё для~интерьера', lestnicy: 'Смотрите также', otdelka: 'Что~красим' };
 const project = (x?: string) => x && `obekt-${x}.html`;
 const captions = Object.fromEntries(Object.entries(p.captions).map(([n, c]) => [n, c.text]));
 const links = Object.fromEntries(Object.entries(p.captions).filter(([, c]) => c.project).map(([n, c]) => [n, project(c.project)!]));
