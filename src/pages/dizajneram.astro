@@ -1,4 +1,5 @@
 ---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Site from '../layouts/Site.astro';
 import DesignerProjects from '../components/DesignerProjects.astro';
 import Photo from '../components/Photo.astro';
@@ -10,7 +11,7 @@ import Photo from '../components/Photo.astro';
 
 <section class="nf">
   <Photo name="stena" position="70% 60%" load="first" alt="Стена из деревянных панелей со скрытыми дверями" />
-  <nav class="cr w" aria-label="Путь"><a href="index.html">Главная</a><span aria-current="page">Дизайнерам</span></nav>
+  <Breadcrumbs here="Дизайнерам" />
   <div class="w nfb">
     <h1>Дизайнерам и архитекторам</h1>
     <div class="nfr">

@@ -26,7 +26,7 @@ if(fl){const L=qa('.pg .oc'),ap=()=>{const t=fl.tip.value,r=fl.rab.value;let n=0
  const p=new URLSearchParams(location.search),ob=p.get('obekt');if(ob){q('.kmw .km').dataset.o=ob;document.documentElement.classList.remove('nk')}for(const n of['tip','rab']){fl[n].value=p.get(n)||'';if(!fl[n].value)fl[n].value=''}qa('.ch',fl).forEach(f=>{ryad(f);addEventListener('otbor',()=>f._fit())});let vn=0;const VT=document.startViewTransition&&!RM,an=f=>{if(!VT||q('dialog[open]'))return f();L.forEach((e,i)=>e.style.viewTransitionName='oc'+i);const n=++vn,end=()=>{if(n===vn)L.forEach(e=>e.style.viewTransitionName='')};document.startViewTransition(f).finished.then(end,end)},go=()=>an(ap);
  fl.addEventListener('change',go);q('.rs').onclick=()=>{fl.reset();go();q('input',fl).focus()};ap();VT||requestAnimationFrame(()=>q('.pg .og').classList.add('rdy'));
  // «Скрыть карту»: список занимает всю ширину, выбор запоминается
- const kt=q('.kt0'),R=document.documentElement,tx=()=>{const n=R.classList.contains('nk');kt.textContent=n?'Показать карту':'Скрыть карту';kt.setAttribute('aria-expanded',!n)};tx();
+ const kt=q('.kt0'),R=document.documentElement,tx=()=>{const n=R.classList.contains('nk');kt.lastChild.textContent=n?'Показать карту':'Скрыть карту';kt.setAttribute('aria-expanded',!n)};tx();
  kt.onclick=()=>an(()=>{const n=R.classList.toggle('nk');try{localStorage.setItem('elpikoKarta',n?'0':'1')}catch{}tx()})}
 // Карта: файл с подложкой загружается, когда до карты осталось немного. Во время перехода из карточки в проект она ждёт,
 // чтобы не мешать движению, а если браузер готовит страницу заранее, загружается сразу

@@ -1,5 +1,6 @@
 ---
 import Site from '../layouts/Site.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { projects } from '../lib/data';
 ---
@@ -11,8 +12,8 @@ import { projects } from '../lib/data';
   <div class="w mps">
     <script is:inline>try{localStorage.getItem("elpikoKarta")==="0"&&document.documentElement.classList.add("nk")}catch(e){}</script>
     <div class="mh0">
-      <nav class="cr" aria-label="Путь"><a href="index.html">Главная</a><span aria-current="page">Проекты</span></nav>
-      <div class="mh1"><h1>Наши проекты</h1><button type="button" class="al kt0" aria-controls="karta" aria-expanded="true">Скрыть карту</button></div>
+      <Breadcrumbs here="Проекты" wide={false} />
+      <div class="mh1"><h1>Наши проекты</h1><button type="button" class="kt0" aria-controls="karta" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.6 9 4l6 2.6L21 4v13.4L15 20l-6-2.6L3 20zM9 4v13.4M15 6.6V20" /></svg><span>Скрыть карту</span></button></div>
     </div>
     <form class="flt">
       <fieldset class="ch" data-f="tip">

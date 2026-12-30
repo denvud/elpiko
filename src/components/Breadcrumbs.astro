@@ -1,5 +1,6 @@
 ---
-interface Props { path: [string, string][]; here: string; wide?: boolean }
-const { path, here, wide = true } = Astro.props;
+// Путь к странице. Вместо слова «Главная» стоит домик с арочной дверью, для программ чтения с экрана название остаётся
+interface Props { path?: [string, string][]; here: string; wide?: boolean }
+const { path = [], here, wide = true } = Astro.props;
 ---
-<nav class={wide ? 'cr w' : 'cr'} aria-label="Путь"><a href="index.html">Главная</a>{path.map(([href, name]) => <a href={href}>{name}</a>)}<span aria-current="page">{here}</span></nav>
+<nav class={wide ? 'cr w' : 'cr'} aria-label="Путь"><a class="crh" href="index.html" aria-label="Главная" title="Главная"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.8 10.2C5 8.6 7.9 5.9 10 2.4c2.1 3.5 5 6.2 8.2 7.8M4.3 8.8v8.4h11.4V8.8M8 17.2v-4.1a2 2 0 0 1 4 0v4.1" /></svg></a>{path.map(([href, name]) => <a href={href}>{name}</a>)}<span aria-current="page">{here}</span></nav>

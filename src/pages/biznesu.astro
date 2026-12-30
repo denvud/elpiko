@@ -1,5 +1,6 @@
 ---
 import Site from '../layouts/Site.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Photo from '../components/Photo.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Reviews from '../components/Reviews.astro';
@@ -10,7 +11,7 @@ import Reviews from '../components/Reviews.astro';
 
 <section class="bz bzh">
   <div class="w">
-    <nav class="cr" aria-label="Путь"><a href="index.html">Главная</a><span aria-current="page">Для бизнеса</span></nav>
+    <Breadcrumbs here="Для бизнеса" wide={false} />
     <h1>Изделия<br />для бизнеса</h1>
     <p class="ld">Делаем мебель, двери и отделку для ресторанов, магазинов, отелей и офисов. По вашему проекту или с нуля.</p>
     <div class="bg0">

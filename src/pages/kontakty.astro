@@ -1,5 +1,6 @@
 ---
 import Site from '../layouts/Site.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import site from '../data/site.json';
 import { nb, rich } from '../lib/text';
 ---
@@ -9,7 +10,7 @@ import { nb, rich } from '../lib/text';
 
 <section class="kont">
   <div>
-    <nav class="cr" aria-label="Путь"><a href="index.html">Главная</a><span aria-current="page">Контакты</span></nav>
+    <Breadcrumbs here="Контакты" wide={false} />
     <h1>Контакты</h1>
     <p class="ld" set:html={rich(site.about)} />
     <dl>

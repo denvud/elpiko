@@ -14,9 +14,10 @@
     },
     "message": "Нужен интерьер под ключ. ",
     "hero": {
-      "photo": "osobnyak-bib-1",
-      "caption": "Библиотека в~особняке, Васкелово",
-      "project": "osobnyak"
+      "photo": "stena",
+      "caption": "Стена из~панелей со~скрытыми дверями. Репинская усадьба",
+      "project": "repino",
+      "position": "88% 62%"
     },
     "what": {
       "title": "Один подрядчик на~всё дерево в~доме",
@@ -25,7 +26,7 @@
         {
           "name": "Стеновые панели",
           "text": "Массив и~шпон. Гладкие, филёнчатые, реечные, со~скрытыми дверями.",
-          "photo": "stena",
+          "photo": "prosveshcheniya-2",
           "page": "paneli"
         },
         {
@@ -99,7 +100,8 @@
         },
         {
           "slug": "repino",
-          "photo": "stena"
+          "photo": "repino-2",
+          "position": "60% 50%"
         },
         {
           "slug": "ofis"

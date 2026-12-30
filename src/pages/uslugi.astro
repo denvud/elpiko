@@ -1,4 +1,5 @@
 ---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Site from '../layouts/Site.astro';
 import DirectionIcon from '../components/DirectionIcon.astro';
 
@@ -14,7 +15,7 @@ const directions = [
   title="Изделия из дерева на заказ в СПб: направления и цены. Эльпико"
   description="Изделия из дерева на заказ в Санкт-Петербурге: мебель, двери, лестницы, деревянные интерьеры и отделка. Цены и сроки по каждому направлению, свой цех.">
 
-<nav class="cr w" aria-label="Путь"><a href="index.html">Главная</a><span aria-current="page">Что мы делаем</span></nav>
+<Breadcrumbs here="Что мы делаем" />
 
 <section class="pg usg">
   <div class="w">

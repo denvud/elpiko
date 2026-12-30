@@ -6,6 +6,15 @@ const K=Object.assign(__BASE__,__POINTS__),q=(s,r=document)=>r.querySelector(s),
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e},cl=(v,a,b)=>Math.min(b,Math.max(a,v));
 const S={};for(const k of'wgabcde')S[k]=new Path2D(K[k]);
 const C={land:'#f4eee2',park:'#ebe4d2',water:'#d8cdb9',shore:'#a99a80',wave:'#c9bca5',a:'#a5927a',b:'#b5a48b',c:'#c6b79f',d:'#d2c5ae',e:'#ddd2be',t:'#3a2a1f',t2:'#7d6c57',tw:'#8a7759'};
+// листание снимков в карточке: пальцем вбок, стрелками на снимке и с клавиатуры. Следующий снимок загружается заранее
+const AR='<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg>';
+const list=c=>{const f=q('.kpf',c),n=q('.kpn',c),L=[...f.children],N=L.length;let i=0,t=-1;
+ const get=i=>[i-1,i,i+1].forEach(j=>{const m=L[(j+N)%N].firstChild;if(m.dataset.src){m.src=m.dataset.src;delete m.dataset.src}}),
+ put=j=>{if(j===i||!L[j])return;L[i].classList.remove('on');L[i=j].classList.add('on');q('span',n).textContent=`${j+1} / ${N}`;get(j)},
+ go=d=>{const j=(i+d+N)%N,far=Math.abs(j-i)>1;put(j);t=j;f.scrollTo({left:j*f.clientWidth,behavior:RM||far?'instant':'smooth'})};
+ f.addEventListener('scroll',()=>{const x=f.scrollLeft/f.clientWidth;if(t>=0){if(Math.abs(x-t)<.02)t=-1;return}put(Math.round(x))},{passive:true});
+ f.addEventListener('pointerdown',()=>t=-1);n.firstChild.onclick=()=>go(-1);n.lastChild.onclick=()=>go(1);
+ n.addEventListener('keydown',e=>{const d=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;if(d){e.preventDefault();go(d)}});requestAnimationFrame(()=>get(0))};
 class Map2{
  constructor(box,o={}){
   this.box=box;this.o=o;this.pts=[];this.nodes=new Map;this.sel=null;
@@ -63,7 +72,9 @@ class Map2{
  top(){const t=this.o.live==='in'&&q('.top');return t?Math.max(0,t.getBoundingClientRect().bottom-this.box.getBoundingClientRect().top)+8:8}
  // f: проект без метки, его карточка стоит в углу карты
  pick(id,k,f){clearTimeout(this.st);this.fp=f||null;this.sel=f?null:id;const p=f||id&&this.pts.find(p=>k?p.k===k:p.id===id);this.sk=p&&p.k;if(!this.pc){this.pc=el('div','kpc');this.box.append(this.pc)}
-  if(p){this.pc.hidden=false;this.pc.innerHTML=(p.i?`<a class="kpi" href="${p.h}" tabindex="-1" aria-hidden="true"><img src="${p.i}" alt=""></a>`:'')+`<div><b>${p.h&&p.i?`<a href="${p.h}">${p.t}</a>`:p.t}</b>${p.i?`<p><span>${[p.a,p.v].filter(Boolean).join('. ')}</span><a class="kpl" href="${p.h}">Смотреть проект</a></p>`:`${p.a?`<span>${p.a}</span>`:''}${p.v?`<span>${p.v}</span>`:''}${p.h?`<a class="kpl" href="${p.h}" target="_blank" rel="noopener">Построить маршрут</a>`:''}`}</div><button type="button" class="kpx" aria-label="Закрыть карточку"></button>`;q('.kpx',this.pc).onclick=()=>this.pick(null)}else this.pc.hidden=true;
+  if(p){this.pc.hidden=false;const f=p.f;this.pc.className=f?'kpc kpr'+(this.w<620?' tl':''):'kpc';
+   this.pc.innerHTML=(f?`<div class="kpv"><div class="kpf">${f.map((n,j)=>`<a class="kpi${j?'':' on'}" href="${p.h}" tabindex="-1" aria-hidden="true"><img ${j?'data-src':'src'}="img/${n}.webp" alt="" draggable="false"></a>`).join('')}</div>${f.length>1?`<div class="kpn" role="group" aria-label="Фотографии проекта"><button type="button" aria-label="Предыдущая фотография">${AR}</button><span role="status">1 / ${f.length}</span><button type="button" aria-label="Следующая фотография">${AR}</button></div>`:''}</div><div class="kpt"><b><a href="${p.h}">${p.t}</a></b><span>${[p.a,p.v].filter(Boolean).join('. ')}</span><span class="kpw">${p.w}</span><a class="kpl" href="${p.h}">Смотреть проект</a></div>`
+    :`<div><b>${p.t}</b>${p.a?`<span>${p.a}</span>`:''}${p.v?`<span>${p.v}</span>`:''}${p.h?`<a class="kpl" href="${p.h}" target="_blank" rel="noopener">Построить маршрут</a>`:''}</div>`)+'<button type="button" class="kpx" aria-label="Закрыть карточку"></button>';q('.kpx',this.pc).onclick=()=>this.pick(null);f&&f.length>1&&list(this.pc)}else this.pc.hidden=true;
   this.o.pick&&this.o.pick(id);this.draw();if(p&&!f){const[X,Y]=this.at(p.x,p.y),m=Math.min(70,this.w*.12),ph=this.pc.offsetHeight,T=this.top(),ok=X>=m&&X<=this.w-m;if(this.side()){const w=this.pc.offsetWidth,fx=ok&&this.sx(X,w)!==null,y=cl(Y,T+16,this.h-34),nz=x=>Math.max(this.z,x/p.x,(this.w-x)/(K.W-p.x),y/p.y,(this.h-y)/(K.H-p.y));
    // сбоку от метки нет места: двигаем карту, а если она уже у края, немного приближаем
    const x=fx?X:[cl(X,m,Math.max(m,this.rt()-w-26)),cl(X,Math.min(w+36,this.w-m),this.w-m)].sort((a,b)=>nz(a)-nz(b)||Math.abs(a-X)-Math.abs(b-X))[0],z=fx?this.z:nz(x);
@@ -84,17 +95,17 @@ class Map2{
   b.addEventListener('click',e=>{if(d<6&&(e.target===this.cv||e.target===b))this.strip()?this.o.open(null,q('.kex',b)):this.pick(null)});
   b.addEventListener('dblclick',e=>{if(e.target.closest('.kp,.kz,.kpc'))return;const r=b.getBoundingClientRect();this.zoom(2,e.clientX-r.left,e.clientY-r.top)});
   if(inl){const two=e=>{e.touches.length>1&&e.cancelable&&e.preventDefault()};b.addEventListener('touchstart',two,{passive:false});b.addEventListener('touchmove',two,{passive:false})}
-  b.addEventListener('wheel',e=>{if(inl&&!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const r=b.getBoundingClientRect();this.zoom(Math.exp(-cl(e.deltaY*(e.deltaMode?18:1),-160,160)*.0032),e.clientX-r.left,e.clientY-r.top,0)},{passive:false});
+  b.addEventListener('wheel',e=>{if(inl&&!e.ctrlKey&&!e.metaKey||e.target.closest('.kpf')&&Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();const r=b.getBoundingClientRect();this.zoom(Math.exp(-cl(e.deltaY*(e.deltaMode?18:1),-160,160)*.0032),e.clientX-r.left,e.clientY-r.top,0)},{passive:false});
   b.addEventListener('keydown',e=>{if(e.target!==b)return;const s=70/this.z,m={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key];if(m){e.preventDefault();this.moved=true;this.go({z:this.z,x:this.x+m[0],y:this.y+m[1]},180)}else if(e.key==='+'||e.key==='=')this.zoom(1.8);else if(e.key==='-')this.zoom(1/1.8)})}
 }
 // что показывать
 const P=box=>{const kind=box.dataset.karta;
  if(kind==='kontakty')return Object.entries(K.c).map(([id,[x,y,t,a,h,v]])=>({id,k:id,x,y,t,a,h,v}));
  if(kind==='obekt'){const{id,t}=box.dataset,o=K.o[id]||[];return o.map(([x,y,a],j)=>({id:id+j,k:id+j,x,y,t:o[1]?a:t,a:o[1]?'':a}))}
- const r=[];for(const e of qa('.pg .oc:not([hidden])')){const a=q('a',e),id=a.getAttribute('href').replace(/^obekt-|\.html$/g,''),t=q('h2,h3',e).textContent,m=q('img',e),i=(m.getAttribute('srcset')||m.src).split(' ')[0];(K.o[id]||[]).forEach(([x,y,ad],j)=>r.push({id,k:id+j,x,y,a:ad,t,h:a.getAttribute('href'),i}))}return r};
+ const r=[];for(const e of qa('.pg .oc:not([hidden])')){const a=q('a',e),id=a.getAttribute('href').replace(/^obekt-|\.html$/g,''),t=q('h2,h3',e).textContent;(K.o[id]||[]).forEach(([x,y,ad],j)=>r.push({id,k:id+j,x,y,a:ad,t,h:a.getAttribute('href'),f:K.f[id],w:K.w[id]}))}return r};
 const nosvc='<p class="kos">© участники OpenStreetMap</p>';
 function dlg(box,kind){let D,M,F=null;const ob=kind!=='kontakty',ti=ob?'Проекты на карте':'Офис и производство';
- const list=()=>{const u=q('.kl',D);u.innerHTML='';const it=ob?qa('.pg .oc:not([hidden])').map(e=>{const a=q('a',e),id=a.getAttribute('href').replace(/^obekt-|\.html$/g,''),m=q('img',e);return{id,t:q('h2,h3',e).textContent,h:a.getAttribute('href'),i:(m.getAttribute('srcset')||m.src).split(' ')[0],a:K.o[id]?[...new Set(K.o[id].map(o=>o[2]))].join('; '):K.n[id]||'',v:K.o[id]?'':K.n[id]?'За\u00a0пределами этой карты':'Нет метки на\u00a0карте',p:!!K.o[id]}}):P(box).map(p=>({...p,p:true}));
+ const list=()=>{const u=q('.kl',D);u.innerHTML='';const it=ob?qa('.pg .oc:not([hidden])').map(e=>{const a=q('a',e),id=a.getAttribute('href').replace(/^obekt-|\.html$/g,''),m=q('img',e);return{id,t:q('h2,h3',e).textContent,h:a.getAttribute('href'),i:(m.getAttribute('srcset')||m.src).split(' ')[0],a:K.o[id]?[...new Set(K.o[id].map(o=>o[2]))].join('; '):K.n[id]||'',f:K.f[id],w:K.w[id],v:K.o[id]?'':K.n[id]?'За\u00a0пределами этой карты':'Нет метки на\u00a0карте',p:!!K.o[id]}}):P(box).map(p=>({...p,p:true}));
    for(const o of it){const l=el('li'),b=el('button','kli',(o.i?`<img src="${o.i}" alt="" loading="lazy">`:'')+`<span><b>${o.t}</b>${o.a?`<i>${o.a.replace(/,\s/g,', ').replace(/\s(наб|пр|ул)\./g,' $1.')}</i>`:''}</span>`);b.type='button';b.dataset.id=o.id;b.onclick=()=>o.p?M.show(o.id):(M.pick(o.id,null,o),M.moved=false,M.pts.length&&M.go(M.home()));b.onmouseenter=()=>hv(o.id,1);b.onmouseleave=()=>hv(o.id,0);l.append(b);u.append(l)}
    ob&&(q('.kct',D).textContent=it.length+' '+(n=>n%100>10&&n%100<20||n%10>4||!(n%10)?'проектов':n%10>1?'проекта':'проект')(it.length));q('.kno',D).hidden=!!it.length},
   mark=id=>qa('.kli',D).forEach(b=>{const on=!!id&&b.dataset.id===id;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}),

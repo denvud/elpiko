@@ -4,6 +4,7 @@ import code from '../map/karta.js?raw';
 import base from '../map/base.json';
 import site from '../data/site.json';
 import { projects } from '../lib/data';
+import { photo } from '../lib/photo';
 import { nb } from '../lib/text';
 
 // проекция Меркатора, метры от северо-западного угла карты
@@ -15,9 +16,13 @@ const { office, workshop } = site;
 
 export const GET: APIRoute = () => {
   const o = Object.fromEntries(projects.filter((p) => p.map).map((p) => [p.slug, p.map!.map((m) => [...point(m.lat, m.lon), nb(m.label)])]));
+  // снимки проекта для карточки на карте: первым тот же, что в списке, дальше по порядку страницы, малые копии
+  const small = (n: string) => (photo(n).srcset ? `${n}-s` : n);
+  const f = Object.fromEntries(projects.map((p) => [p.slug, [...new Set([p.card.photo, p.hero.photo, ...p.rows.flatMap((r) => r.photos)])].map(small)]));
+  const w = Object.fromEntries(projects.map((p) => [p.slug, nb(p.items)]));
   const c = {
     ofis: [...point(office.lat, office.lon), 'Офис', nb(`${office.address}, <em>${office.place}</em>, ${office.room}`), route(office), nb(office.hours)],
     zavod: [...point(workshop.lat, workshop.lon), 'Производство', nb(workshop.address), route(workshop), nb(workshop.hours)],
   };
-  return new Response(code.replace('__BASE__', () => JSON.stringify(base)).replace('__POINTS__', () => JSON.stringify({ o, c })), { headers: { 'Content-Type': 'text/javascript; charset=utf-8' } });
+  return new Response(code.replace('__BASE__', () => JSON.stringify(base)).replace('__POINTS__', () => JSON.stringify({ o, c, f, w })), { headers: { 'Content-Type': 'text/javascript; charset=utf-8' } });
 };

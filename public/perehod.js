@@ -31,7 +31,7 @@
   function card(url, min) {
     url = bare(url);
     var A = qa('a[href]').filter(function (a) { return bare(a.href) === url; }), near = last && A.indexOf(last) >= 0 && last.closest('li,.kpc');
-    var L = A.filter(function (a) { return q('img', a); });
+    var L = A.filter(function (a) { return q('img', a) && !a.matches('.kpi:not(.on)'); }); // в карточке на карте берём открытый снимок
     L.sort(function (a, b) { return (near && near.contains(b) ? 1 : 0) - (near && near.contains(a) ? 1 : 0); });
     for (var i = 0; i < L.length; i++) { var im = q('img', L[i]); if (seen(box(im)) >= min) return im; }
     return null;
