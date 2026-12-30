@@ -1,0 +1,57 @@
+---
+// Страницы изделий: stoly, stulya, arki и другие. Содержание лежит в src/data/products.json
+import Site from '../layouts/Site.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Photo from '../components/Photo.astro';
+import PhotoRow from '../components/PhotoRow.astro';
+import common from '../data/common.json';
+import site from '../data/site.json';
+import { directions, product, products } from '../lib/data';
+import { ratio } from '../lib/photo';
+import { nb, plain } from '../lib/text';
+
+export const getStaticPaths = () => products.map((p) => ({ params: { product: p.slug }, props: { p } }));
+const { p } = Astro.props;
+const file = `${p.slug}.html`, d = directions.find((x) => x.slug === p.dir)!, k = p.kinds.items;
+const more: Record<string, string> = { mebel: 'Другая мебель', dveri: 'Другие двери и~проёмы', interery: 'Ещё для~интерьера', lestnicy: 'Смотрите также' };
+const project = (x?: string) => x && `obekt-${x}.html`;
+const captions = Object.fromEntries(Object.entries(p.captions).map(([n, c]) => [n, c.text]));
+const links = Object.fromEntries(Object.entries(p.captions).filter(([, c]) => c.project).map(([n, c]) => [n, project(c.project)!]));
+const heroCap = nb(p.hero.caption);
+const home = `${site.url}/`;
+const jsonLd = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'BreadcrumbList', itemListElement: [['Главная', ''], ['Что мы делаем', 'uslugi.html'], [plain(d.crumb), `${d.slug}.html`], [plain(p.menu), file]].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: home + u })) },
+  { '@type': 'Service', name: plain(p.title), description: p.seo.description, url: home + file, image: `${home}img/${p.hero.photo}.webp`, areaServed: 'Санкт-Петербург',
+    provider: { '@type': 'LocalBusiness', name: site.name, telephone: '+7 812 295-00-02', email: site.email, url: home, address: { '@type': 'PostalAddress', addressLocality: 'Санкт-Петербург', streetAddress: plain(`${site.office.address}, ${site.office.place}, ${site.office.room}`), addressCountry: 'RU' } },
+    ...(p.priceFrom && { offers: { '@type': 'Offer', priceCurrency: 'RUB', priceSpecification: { '@type': 'PriceSpecification', minPrice: p.priceFrom, priceCurrency: 'RUB' } } }) },
+  { '@type': 'FAQPage', mainEntity: p.faq.map((x) => ({ '@type': 'Question', name: plain(x.q), acceptedAnswer: { '@type': 'Answer', text: plain(x.a) } })) },
+] };
+---
+<Site file={file} section="uslugi.html" mainClass="izd" title={p.seo.title} description={p.seo.description} share={p.title} image={p.slug} jsonLd={jsonLd} ask={{ title: 'Расскажите, что~нужно сделать' }}>
+<Breadcrumbs path={[['uslugi.html', nb('Что мы~делаем')], [`${d.slug}.html`, nb(d.crumb)]]} here={nb(p.menu)} />
+
+<section class:list={['iz', { t: ratio(p.hero.photo) < 1.1 }]}><div class="w">
+  <div class="izt">
+    <h1>{nb(p.title)}</h1>
+    <p class="ld">{nb(p.lead)}</p>
+    <dl><div><dt>Стоимость</dt><dd>{nb(p.price)}</dd></div><div><dt>Срок</dt><dd>{nb(p.term)}</dd></div></dl>
+    <p class="mu">{nb('Замер бесплатный, гарантия 1~год. Точную смету считаем после замера и~проекта: цена зависит от~породы, отделки, сложности формы и~фурнитуры.')}</p>
+    <p class="lks"><a class="btn" href="#zayavka" data-msg={p.message}>Рассчитать стоимость</a><a class="izp" href={site.phone.link} data-goal="phone_click">{nb(site.phone.text.replaceAll(' ', '~'))}</a></p>
+  </div>
+  <figure><button class="gb" data-cap={heroCap}><Photo name={p.hero.photo} alt={heroCap} position={p.hero.position} load="first" sizes="(max-width:999px) 100vw, 58vw" /></button><figcaption>{p.hero.project ? <a href={project(p.hero.project)}>{heroCap}</a> : heroCap}</figcaption></figure>
+</div></section>
+
+<section class="pjg izg" id="raboty"><h2 class="w">Наши работы</h2>{p.rows.map((r) => <PhotoRow type={r.type} photos={r.photos} captions={captions} links={links} />)}</section>
+
+<section class="sec lin izk"><div class="w"><h2>{nb(p.kinds.title)}</h2>
+  <ul class={`pl2 n${k.length}`}>{k.map((x) => <li><h3>{nb(x.name)}</h3><p set:html={nb(x.text)} /></li>)}{k.length === 5 && <li class="izo"><a class="al" href="otdelka.html">{nb('Породы и~отделка')}</a></li>}</ul>
+  {k.length !== 5 && <p class="izo"><a class="al" href="otdelka.html">{nb('Породы и~отделка')}</a></p>}
+</div></section>
+
+<section class="sec izf"><div class="w trt">
+  <div class="izs"><h2>Как идёт работа</h2><ol>{common.steps.map((x) => <li>{nb(x.name)}</li>)}</ol><a class="al" href={`${d.steps ? d.slug : 'interery'}.html#etapy`}>{nb('Подробнее об~этапах')}</a></div>
+  <div class="fq"><h2>{nb('Вопросы и~ответы')}</h2><div class="r2">{[...p.faq, ...common.faq].map((x) => <details name="fq"><summary><h3>{nb(x.q)}</h3></summary><p set:html={nb(x.a)} /></details>)}</div></div>
+</div></section>
+
+<nav class="dr0 izn" aria-label="Другие изделия"><div class="w"><h2>{nb(more[p.dir])}</h2><ul>{p.related.map((s) => product(s)).map((x) => <li><a href={`${x.slug}.html`}><b>{nb(x.menu)}</b><span>{nb(x.price)}</span></a></li>)}</ul></div></nav>
+</Site>

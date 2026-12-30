@@ -1,0 +1,43 @@
+---
+// Мастерская. Снимков самого цеха пока нет: стоят детали готовых работ, подписанные как работы
+import Site from '../layouts/Site.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Photo from '../components/Photo.astro';
+import site from '../data/site.json';
+import { nb, plain } from '../lib/text';
+
+const title = 'Столярная мастерская в~Санкт-Петербурге', home = `${site.url}/`, visit = 'Хочу записаться на экскурсию в мастерскую. ';
+const description = 'Столярная мастерская «Эльпико» на ул. Жукова, 18: цех 600 м², станки, образцы отделок, готовые работы. Можно приехать на экскурсию.';
+const route = `https://yandex.ru/maps/?rtext=~${site.workshop.lat},${site.workshop.lon}&rtt=auto`;
+const facts = [
+  { name: '600~м²', text: 'Площадь цехов. Места хватает на~весь цикл производства.' },
+  { name: '2008~год', text: 'Перестроили производство и~заново выстроили технологическую линию.' },
+  { name: '2012~год', text: 'Обновили станки: итальянские, австрийские и~российские.' },
+  { name: 'Люди', text: 'Конструкторы, столяры-краснодеревщики, маляр, шлифовщик, монтажники. Заказ ведут начальник производства, технолог и~конструктор.' },
+];
+const works = [
+  { photo: 'izd-shkaf-3', name: 'Резьба', text: 'Вставки на~<a href="shkafy.html">шкафу-витрине</a> из~загородного дома.', position: '20% 50%' },
+  { photo: 'izd-arka-1', name: 'Гнутые формы', text: '<a href="arki.html">Арка</a> по~радиусу проёма, особняк в~Новоселье.', position: '50% 20%' },
+  { photo: 'komod-f', name: 'Фрезеровка', text: 'Ромбы на~фасадах комода, <a href="obekt-ital.html">квартира на~Итальянской</a>.' },
+  { photo: 'izd-portal-4', name: 'Патина', text: 'Капитель <a href="portaly.html">портала</a> в~банке «РИС».', position: '35% 50%' },
+];
+const jsonLd = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'BreadcrumbList', itemListElement: [['Главная', ''], ['Компания', 'kompaniya.html'], ['Мастерская', 'masterskaya.html']].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: home + u })) },
+  { '@type': 'LocalBusiness', name: `${site.name}, столярная мастерская`, description, url: `${home}masterskaya.html`, telephone: '+7 812 295-00-02', email: site.email,
+    address: { '@type': 'PostalAddress', addressLocality: 'Санкт-Петербург', streetAddress: plain(site.workshop.address), addressCountry: 'RU' },
+    geo: { '@type': 'GeoCoordinates', latitude: site.workshop.lat, longitude: site.workshop.lon },
+    openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' } },
+] };
+---
+<Site file="masterskaya.html" section="kompaniya.html" title="Столярная мастерская в Санкт-Петербурге, экскурсия в цех. Эльпико" description={description} share={title} image="masterskaya" jsonLd={jsonLd}
+  ask={{ title: 'Приезжайте посмотреть', lead: 'Не~обязательно разбираться в~столярном деле: покажем цех и~материалы, ответим на~вопросы, дадим в~руки образцы отделок. Есть проект? Возьмите с~собой, обсудим на~месте.' }}>
+<section class="msk"><Photo name="makro" load="first" sizes="(max-width:999px) 100vw, 52vw" alt="Гнутые деревянные ламели стены-волны, крупно" />
+  <Breadcrumbs path={[['kompaniya.html', 'Компания']]} here="Мастерская" />
+  <div class="w mskx"><div><h1>{nb(title)}</h1><p class="ld">{nb('Проектируем, изготавливаем и~монтируем мебель, двери, лестницы и~деревянные интерьеры на~заказ. Цех стоит на~улице Жукова, недалеко от~центра.')}</p><p class="ada">{nb(`Санкт-Петербург, ${site.workshop.address}. ${site.workshop.hours}. `)}<a href={route} target="_blank" rel="noopener">Построить маршрут</a></p><p class="lks"><a class="btn li" href="#zayavka" data-msg={visit}>Записаться на экскурсию</a></p></div></div>
+</section>
+
+<section class="mskf" aria-label="О мастерской"><div class="w"><ul class="pl2">{facts.map((x) => <li><h2>{nb(x.name)}</h2><p>{nb(x.text)}</p></li>)}</ul></div></section>
+
+<section class="sec lin mskr"><div class="w"><h2>{nb('Сделано в~этом цеху')}</h2><ul class="wht">{works.map((x) => <li><div class="ph"><Photo name={x.photo} sizes="(max-width:999px) 50vw, 25vw" alt={plain(`${x.name}. ${x.text}`)} position={x.position} /></div><h3>{x.name}</h3><p set:html={nb(x.text)} /></li>)}</ul></div></section>
+
+</Site>

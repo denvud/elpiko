@@ -29,38 +29,38 @@
 | Что мы делаем | `/production/` | есть, `uslugi.html` |
 | Мебель | `/production/mebel/` | есть, `mebel.html` |
 | Мебель из дуба | `/production/mebel/iz-duba/` | вторая очередь |
-| Столы | `/production/mebel/tables/` | первая очередь |
-| Стулья | `/production/mebel/stul/` | первая очередь |
-| Кровати | `/production/mebel/krovati/` | первая очередь |
-| Шкафы и гардеробные | `/production/mebel/shkafy/` | первая очередь |
-| Библиотеки | `/production/mebel/biblioteki/` | первая очередь |
+| Столы | `/production/mebel/tables/` | есть, `stoly.html` |
+| Стулья | `/production/mebel/stul/` | есть, `stulya.html` |
+| Кровати | `/production/mebel/krovati/` | есть, `krovati.html` |
+| Шкафы и гардеробные | `/production/mebel/shkafy/` | есть, `shkafy.html` |
+| Библиотеки | `/production/mebel/biblioteki/` | есть, `biblioteki.html` |
 | Кабинеты | `/production/mebel/kabinet/` | вторая очередь |
 | Тумбы и комоды | `/production/mebel/tumby/` | вторая очередь |
 | Двери | `/production/dveri/` | есть, `dveri.html` |
-| Межкомнатные двери | `/production/dveri/interroom/` | первая очередь |
-| Двери из дуба | `/production/dveri/massiv_duba/` | первая очередь |
-| Арочные двери | `/production/dveri/arochnie_dveri/` | первая очередь |
-| Арки | `/production/dveri/arki/` | первая очередь |
-| Порталы | `/production/dveri/portals/` | первая очередь |
+| Межкомнатные двери | `/production/dveri/interroom/` | есть, `mezhkomnatnye-dveri.html` |
+| Двери из дуба | `/production/dveri/massiv_duba/` | есть, `dveri-iz-duba.html` |
+| Арочные двери | `/production/dveri/arochnie_dveri/` | есть, `arochnye-dveri.html` |
+| Арки | `/production/dveri/arki/` | есть, `arki.html` |
+| Порталы | `/production/dveri/portals/` | есть, `portaly.html` |
 | Входные двери | `/production/dveri/vhodnie_dveri/` | вторая очередь |
 | Интерьеры под ключ | `/production/interior/` | есть, `interery.html` |
-| Подиумы | `/production/interior/podiums/` | первая очередь |
-| Стеновые панели | `/production/interior/panel/` | первая очередь |
-| Подоконники | `/production/interior/podokonniki/` | первая очередь |
+| Подиумы | `/production/interior/podiums/` | есть, `podiumy.html` |
+| Стеновые панели | `/production/interior/panel/` | есть, `paneli.html` |
+| Подоконники | `/production/interior/podokonniki/` | есть, `podokonniki.html` |
 | Лестницы | `/production/stairs/` | есть, `lestnicy.html` |
-| Ступени | `/production/stairs/ladders/` | первая очередь |
+| Ступени | `/production/stairs/ladders/` | есть, `stupeni.html` |
 | Материалы и отделка | `/production/otdelka/` | есть, `otdelka.html` |
 | Покраска дерева | `/production/otdelka/coloration/` | вторая очередь |
 | Для бизнеса | `/dlya-biznesa/` | есть, `biznesu.html` |
 | Дизайнерам | `/dizajneram/` | есть, `dizajneram.html` |
 | О компании | `/about/` | есть, `kompaniya.html` |
-| Мастерская и экскурсия | `/about/factory/` | первая очередь |
+| Мастерская и экскурсия | `/about/factory/` | есть, `masterskaya.html` |
 | Контакты | `/contacts/` | есть, `kontakty.html` |
 | Наши проекты | `/portfolio/` | есть, `obekty.html` |
 | Проекты, 21 страница | `/portfolio/<проект>/`, окончания адресов в разделе 8 | есть, `obekt-….html` |
 | Дизайнеры и студии, 7 страниц | `/dizajneram/…` | образцы, закрыты от поиска |
 
-Первая очередь: 15 страниц, их надо собрать до запуска. Вторая очередь: 5 страниц. Если вторая очередь не успеет к запуску, со старых адресов ставится временная переадресация 302 на раздел.
+Первая очередь, 15 страниц, собрана: 14 изделий и мастерская. Содержание изделий лежит в `src/data/products.json`, шаблон один, `src/pages/[product].astro`. Вторая очередь: 5 страниц. Если вторая очередь не успеет к запуску, со старых адресов ставится временная переадресация 302 на раздел.
 
 Пока сайт лежит на GitHub, страницы остаются файлами `mebel.html`, `dveri.html`. На адреса из таблицы они переходят перед запуском.
 

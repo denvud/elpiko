@@ -20,7 +20,7 @@ export const menu: Group[] = [
   ] },
   { href: 'kompaniya.html', name: 'Компания', items: [
     { href: 'kompaniya.html', name: nb('О~компании') },
-    { href: 'index.html#masterskaya', name: 'Мастерская' },
+    { href: 'masterskaya.html', name: 'Мастерская' },
     { href: 'kompaniya.html#otzyvy', name: 'Отзывы' },
   ] },
   { href: 'dizajneram.html', name: 'Дизайнерам' },

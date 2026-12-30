@@ -5,7 +5,7 @@ import satori from 'satori';
 import sharp from 'sharp';
 import sign from '../components/Sign.astro?raw';
 import wordmark from '../components/Wordmark.astro?raw';
-import { directions, projects } from './data';
+import { directions, products, projects } from './data';
 import { size } from './photo';
 
 const W = 1200, H = 630, PANEL = 540, PHOTO = W - PANEL, TEXT = 446;
@@ -39,6 +39,8 @@ export const cards: Record<string, Card> = {
   biznesu: { title: 'Изделия для~бизнеса', note: 'Рестораны, отели, банки, магазины', photo: 'schaste-lavka' },
   kontakty: { title: 'Контакты', note: 'Санкт-Петербург, ул.~Кантемировская,~37', photo: 'lest', position: '78% 50%' },
   ...Object.fromEntries(directions.map((d) => [d.slug, { title: d.title, note: d.priceFrom ? d.price : `Цена ${d.price}`, photo: d.hero.photo, position: d.hero.position }])),
+  masterskaya: { title: 'Столярная мастерская', note: '600~м² на~улице Жукова. Приезжайте посмотреть', photo: 'makro' },
+  ...Object.fromEntries(products.map((p) => [p.slug, { title: p.title, note: p.priceFrom ? p.price : `Цена ${p.price}`, photo: p.hero.photo, position: p.hero.position }])),
   ...Object.fromEntries(projects.map((p) => [`obekt-${p.slug}`, { title: p.title, note: works(p.works), photo: p.hero.photo, position: p.hero.position }])),
 };
 
