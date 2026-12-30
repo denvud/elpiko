@@ -3,10 +3,11 @@
 import Photo from './Photo.astro';
 import Portrait from './Portrait.astro';
 import { designer, project, studio } from '../lib/data';
+import { photo } from '../lib/photo';
 import { nb } from '../lib/text';
 import list from '../data/designer-projects.json';
 ---
 <ul class="dp">{list.map((x) => {
-  const p = project(x.project), d = designer(p.designer), s = studio(d.studio), href = `obekt-${p.slug}.html`;
-  return <li><a class="ph" href={href} tabindex="-1" aria-hidden="true"><Photo name={x.photo} sizes="(max-width:999px) 50vw, 25vw" alt={x.alt} position={x.position} /></a><div class="dz"><Portrait slug={d.slug} /><div><p class="dn0"><a href={`dizajner-${d.slug}.html`}>{d.name}</a></p><p class="mu"><a href={`studiya-${s.slug}.html`}>{s.name}</a></p></div></div><h3><a href={href}>{nb(p.title)}</a></h3><p class="mu">{nb(x.text)}</p></li>;
+  const p = project(x.project), d = designer(p.designer), s = studio(d.studio), href = `obekt-${p.slug}.html`, big = photo(p.hero.photo);
+  return <li><a class="ph" href={href} data-foto={big.src} data-set={big.srcset} tabindex="-1" aria-hidden="true"><Photo name={x.photo} sizes="(max-width:999px) 50vw, 25vw" alt={x.alt} position={x.position} /></a><div class="dz"><Portrait slug={d.slug} /><div><p class="dn0"><a href={`dizajner-${d.slug}.html`}>{d.name}</a></p><p class="mu"><a href={`studiya-${s.slug}.html`}>{s.name}</a></p></div></div><h3><a href={href}>{nb(p.title)}</a></h3><p class="mu">{nb(x.text)}</p></li>;
 })}</ul>

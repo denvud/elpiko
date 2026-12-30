@@ -4,9 +4,11 @@ const nav=q('#nav'),bg=q('.burger'),menu=on=>{nav.classList.toggle('on',on);nav.
 nav.inert=true;bg.onclick=()=>menu(!nav.classList.contains('on'));nav.addEventListener('click',e=>e.target.closest('a')&&menu(false));addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('on')){menu(false);bg.focus()}});matchMedia('(min-width:1080px)').addEventListener('change',e=>e.matches&&menu(false));
 // Разделы в меню раскрываются по нажатию, открыт всегда один
 const mx=qa('.mx',nav);mx.forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-expanded')!=='true';mx.forEach(x=>{const o=on&&x===b;x.setAttribute('aria-expanded',o);x.parentNode.classList.toggle('ex',o)})});
-// Шапка: на первом экране логотип крупнее, дальше компактнее, но всегда на месте
+// Шапка: над фотографией первого экрана без фона, дальше с фоном. Класс стоит уже в разметке, высота всегда одна
 const tp=q('.top');
 if(q('.home')){const T=q('.pj')?8:60,f=()=>tp.classList.toggle('tp',scrollY<T);f();addEventListener('scroll',f,{passive:true})}
+// Плавная прокрутка только по ссылке внутри страницы: при возврате назад страница должна сразу стоять на прежнем месте
+if(!RM)addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="#"]'),s=document.documentElement.style;if(a&&a.hash&&a.pathname===location.pathname&&a.search===location.search){s.scrollBehavior='smooth';setTimeout(()=>{s.scrollBehavior=''},1500)}});
 // Базилика: рамка стоит на месте, снимок внутри неё плавно отъезжает при прокрутке
 const dv=q('.dv');if(dv&&!RM){let w=0,cp=-1,lt=0,k=1;const im=q('.im',dv),cl=x=>Math.min(1,Math.max(0,x)),f=n=>{w=0;k=1-Math.exp(-Math.min(64,n-lt||16)/100);lt=n;const r=dv.getBoundingClientRect(),H=self.VH||innerHeight,pin=Math.max(0,r.height-H),far=r.top>H*1.3||r.bottom<-H*.3,p=cl((H-r.top)/(H+pin*.8));cp=cp<0||far||Math.abs(p-cp)<.0006?p:cp+(p-cp)*k;im.style.setProperty('--p',cp.toFixed(4));if(cp!==p)on()},on=()=>{w||(w=requestAnimationFrame(f))};addEventListener('scroll',on,{passive:true});addEventListener('resize',on);f(0)}
 // Отзывы: лента
@@ -33,12 +35,9 @@ if(fl){const L=qa('.pg .oc'),ap=()=>{const t=fl.tip.value,r=fl.rab.value;let n=0
  // «Скрыть карту»: список занимает всю ширину, выбор запоминается
  const kt=q('.kt0'),R=document.documentElement,tx=()=>{const n=R.classList.contains('nk');kt.textContent=n?'Показать карту':'Скрыть карту';kt.setAttribute('aria-expanded',!n)};tx();
  kt.onclick=()=>an(()=>{const n=R.classList.toggle('nk');try{localStorage.setItem('elpikoKarta',n?'0':'1')}catch{}tx()})}
-// Карта: файл с подложкой загружается, когда до карты осталось немного.
-const km=qa('.km');if(km.length){const o=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();document.head.append(Object.assign(document.createElement('script'),{src:'karta.js'}))},{rootMargin:'700px'});km.forEach(m=>o.observe(m))}
-// Переход в проект и обратно: снимок карточки становится первым экраном проекта
-const pjc=u=>{const a=qa('.o3 a').find(a=>a.href.split(/[?#]/)[0]===u.split(/[?#]/)[0]);return a&&q('img',a)},pjn=(m,v)=>{qa('.o3 img,.p2h>img').forEach(i=>i.style.viewTransitionName='');m&&(m.style.viewTransitionName=v)};
-addEventListener('pageswap',e=>{if(!e.viewTransition||!e.activation)return;const m=pjc(e.activation.entry.url),h=q('.p2h>img');pjn(m,'pjh');m&&h&&(h.style.viewTransitionName='none')});
-addEventListener('pagereveal',e=>{const f=self.navigation&&navigation.activation&&navigation.activation.from;if(!e.viewTransition||!f||q('.p2h'))return pjn();pjn(pjc(f.url),'pjh');const z=()=>pjn();e.viewTransition.finished.then(z,z)});
+// Карта: файл с подложкой загружается, когда до карты осталось немного. Во время перехода из карточки в проект она ждёт,
+// чтобы не мешать движению, а если браузер готовит страницу заранее, загружается сразу
+const km=qa('.km');if(km.length){const ld=()=>document.head.append(Object.assign(document.createElement('script'),{src:'karta.js'})),o=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();ld()},{rootMargin:'700px'});document.prerendering?ld():(self.PEREHOD||Promise.resolve()).then(()=>km.forEach(m=>o.observe(m)))}
 // Браузер отменил переход (вкладка скрыта, быстрый повторный клик): это не ошибка, в консоль не пишем
 addEventListener('unhandledrejection',e=>{e.reason instanceof DOMException&&/transition/i.test(e.reason.message)&&e.preventDefault()});
 // Примерка вариантов (служебная страница varianty.html): подключается, только если в этом браузере что-то примеряют. Убрать вместе со страницей

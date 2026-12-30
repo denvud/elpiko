@@ -4,8 +4,9 @@ import Photo from './Photo.astro';
 import site from '../data/site.json';
 import { menu, type Group, type Item } from '../lib/menu';
 import { nb } from '../lib/text';
-interface Props { file: string; section?: string }
-const { file, section } = Astro.props;
+// clear: страница начинается с фотографии, шапка лежит на ней без фона
+interface Props { file: string; section?: string; clear?: boolean }
+const { file, section, clear } = Astro.props;
 const last = menu.length - 1;
 // текущая страница: page; раздел, в котором она лежит: true
 const cur = (href: string, top = false) => (href === file && (top || file !== section) ? 'page' : top && href === section ? 'true' : undefined);
@@ -15,7 +16,7 @@ const inside = (g: Group): Item[] => (g.items!.some((i) => i.href === g.href) ? 
 const sub = (i: Item, first: string) => (i.href === first ? undefined : cur(i.href));
 ---
 <a class="skip" href="#main">К{'\u00a0'}содержанию</a>
-<header class="top"><div class="w"><Logo /><div class="mt"><button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Меню"><i></i><i></i></button></div><nav aria-label="Основное меню"><ul class="lt">{menu.slice(0, last).map((g) => (
+<header class={clear ? 'top tp' : 'top'}><div class="w"><Logo /><div class="mt"><button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Меню"><i></i><i></i></button></div><nav aria-label="Основное меню"><ul class="lt">{menu.slice(0, last).map((g) => (
   <li class={g.items && 'has'}><a href={g.href} aria-current={cur(g.href, true)}>{g.name}</a>{g.items && <div class={g.items[0].photo ? 'sub sb' : 'sub'}><ul>{g.items.map((i) => <li><a href={link(i.href)} aria-current={sub(i, g.href)}>{i.name}{i.note && <span>{i.note}</span>}</a></li>)}</ul>{g.items[0].photo && <div class="si" aria-hidden="true">{g.items.map((i) => <Photo name={i.photo!} sizes="260px" />)}</div>}</div>}</li>
 ))}</ul><div class="rt"><a href={menu[last].href} aria-current={cur(menu[last].href, true)}>{menu[last].name}</a><a class="tel" href={site.phone.link} data-goal="phone_click">{site.phone.text}</a><a class="cta" href="#zayavka">Обсудить проект</a></div></nav><nav id="nav" aria-label="Меню"><ul class="mn">{menu.map((g, n) => (
   <li>{g.items ? <><button class="mx" type="button" aria-expanded="false" aria-controls={`mn${n + 1}`} aria-current={cur(g.href, true)}>{g.name}</button><div class="ms" id={`mn${n + 1}`}><ul>{inside(g).map((i) => <li><a href={link(i.href)} aria-current={i.href === file ? 'page' : undefined}>{i.name}{i.note && <span class={typeof i.note === 'number' ? 'n' : undefined}>{i.note}</span>}</a></li>)}</ul></div></> : <a href={g.href} aria-current={cur(g.href, true)}>{g.name}</a>}</li>
