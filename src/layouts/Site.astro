@@ -25,8 +25,10 @@ interface Props {
   /** картинка для соцсетей: имя файла в og/, без расширения */
   image?: string;
   jsonLd?: object;
+  /** страница-образец: в поиск не отдаём, даже когда сайт открыт */
+  sample?: boolean;
 }
-const { file, title, description, section, clear, mainClass, mainAttrs, ask, share, image = 'index', jsonLd } = Astro.props;
+const { file, title, description, section, clear, mainClass, mainAttrs, ask, share, image = 'index', jsonLd, sample } = Astro.props;
 const base = new URL(String(Astro.site).replace(/\/?$/, '/'));
 const url = new URL(file === 'index.html' ? '' : file, base).href;
 const t = plain(title), d = plain(description);
@@ -48,10 +50,10 @@ const ahead = {
 function f(){var i=document.createElement('i');i.style.cssText='position:fixed;top:0;height:100vh;height:100svh;visibility:hidden';d.appendChild(i);var h=i.offsetHeight||innerHeight;d.removeChild(i);if(h<200)return;w=d.clientWidth;window.VH=h;d.style.setProperty('--vh',h/100+'px');[740,700,600].forEach(function(n){d.classList.toggle('h'+n,h<=n)})}
 f();addEventListener('touchmove',function(){go=true},{passive:true});addEventListener('focusin',function(){go=true});addEventListener('resize',function(){if(pc.matches||d.clientWidth!==w||!go)f()})})()
 </script>
-{!site.openToSearch && <meta name="robots" content="noindex,nofollow" />}
+{!site.openToSearch ? <meta name="robots" content="noindex,nofollow" /> : sample && <meta name="robots" content="noindex,follow" />}
 <title>{t}</title>
 <meta name="description" content={d} />
-{site.openToSearch && <link rel="canonical" href={url} />}
+{site.openToSearch && !sample && <link rel="canonical" href={url} />}
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={site.name} />
 <meta property="og:locale" content="ru_RU" />
