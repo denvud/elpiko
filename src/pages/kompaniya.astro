@@ -6,6 +6,7 @@ import Leaf from '../components/Leaf.astro';
 import Sign from '../components/Sign.astro';
 import Wordmark from '../components/Wordmark.astro';
 import site from '../data/site.json';
+import { rich } from '../lib/text';
 ---
 <Site file="kompaniya.html" share="О компании" image="kompaniya"
   title="О компании «Эльпико»: столярная мануфактура в СПб, отзывы"
@@ -15,7 +16,7 @@ import site from '../data/site.json';
   <Sign class="orn" />
   <div class="w">
     <nav class="cr" aria-label="Путь"><a href="index.html">Главная</a><span aria-current="page">Компания</span></nav>
-    <div class="dk0"><h1>О компании</h1><p class="ld">Мебель и интерьеры из массива на заказ. Проектируем, изготавливаем и монтируем сами: от одной библиотеки до деревянного интерьера под ключ.</p></div>
+    <div class="dk0"><h1>О компании</h1><p class="ld"><Fragment set:html={rich(site.about)} /> Проектируем, изготавливаем и монтируем сами: от одной библиотеки до деревянного интерьера под ключ.</p></div>
   </div>
   <figure class="dkc"><Photo name="cut-portal" load="first" alt="Угол дубового портала: карниз и резная капитель" /></figure>
 </section>
@@ -44,7 +45,7 @@ import site from '../data/site.json';
       <div class="vyv">
         <p class="vyg"><Leaf />{site.founded}<Leaf class="z" /></p>
         <div class="vyl"><Sign class="e" /><Wordmark class="n" /></div>
-        <p>Столярная мануфактура<br />Санкт-⁠Петербург</p>
+        <p>Столярная мануфактура<br /><span class="nw">Санкт-Петербург</span></p>
       </div>
       <ul class="r2 pvl">
         <li><h3>Сначала замер, потом смета</h3><p>Приезжаем на объект бесплатно и считаем по точным размерам.</p></li>

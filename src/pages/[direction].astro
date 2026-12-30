@@ -7,7 +7,8 @@ import ProjectCard from '../components/ProjectCard.astro';
 import common from '../data/common.json';
 import site from '../data/site.json';
 import { directions } from '../lib/data';
-import { nb, plain } from '../lib/text';
+import { org } from '../lib/org';
+import { nb, plain, rich } from '../lib/text';
 
 export const getStaticPaths = () => directions.map((d) => ({ params: { direction: d.slug }, props: { d } }));
 const { d } = Astro.props;
@@ -18,18 +19,16 @@ const name = (x: any) => nb(x.html ?? (x.page ? `<a href="${x.page}.html">${x.na
 // крупные плитки: при четырёх первая и последняя, при пяти первая
 const big = (i: number) => (tiles.length === 5 ? i === 0 : tiles.length === 4 && (i === 0 || i === 3));
 const home = `${site.url}/`;
-const jsonLd = { '@context': 'https://schema.org', '@graph': [
+const jsonLd = [
   { '@type': 'BreadcrumbList', itemListElement: [['Главная', ''], ['Что мы делаем', 'uslugi.html'], [plain(d.crumb), file]].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: home + u })) },
   { '@type': 'Service', name: plain(d.title), description: d.seo.description, url: home + file, areaServed: 'Санкт-Петербург',
-    provider: { '@type': 'LocalBusiness', name: site.name, telephone: '+7 812 295-00-02', email: site.email, url: home, address: { '@type': 'PostalAddress', addressLocality: 'Санкт-Петербург', streetAddress: plain(`${site.office.address}, ${site.office.place}, ${site.office.room}`), addressCountry: 'RU' } },
+    provider: org,
     ...(d.priceFrom && { offers: { '@type': 'Offer', priceCurrency: 'RUB', priceSpecification: { '@type': 'PriceSpecification', minPrice: d.priceFrom, priceCurrency: 'RUB' } } }) },
   { '@type': 'FAQPage', mainEntity: d.faq.map((x: any) => ({ '@type': 'Question', name: plain(x.q), acceptedAnswer: { '@type': 'Answer', text: plain(x.a) } })) },
-] };
+];
 ---
 <Site file={file} section="uslugi.html" clear title={d.seo.title} description={d.seo.description} share={d.title} image={d.slug} jsonLd={jsonLd}>
-<section class="nf"><Photo name={d.hero.photo} alt={plain(d.hero.caption)} position={d.hero.position} load="first" /><Breadcrumbs path={[['uslugi.html', nb('Что мы~делаем')]]} here={nb(d.crumb)} /><div class="w nfb"><h1>{nb(d.title)}</h1><div class="nfr"><div><p class="ld">{nb(d.lead)}</p><p class="lks"><a class="btn li" href="#zayavka" data-msg={d.message}>{d.button ?? 'Обсудить проект'}</a><a class="btn ol" href="#proekty">Смотреть проекты</a></p></div>{d.term
-  ? <div class="nfp"><b>{nb(d.price)}</b><span>Срок {nb(d.term)}</span><p class="nfc"><a href={link(d.hero)}>{nb(d.hero.caption)}</a></p></div>
-  : <p class="nfc"><a href={link(d.hero)}>{nb(d.hero.caption)}</a></p>}</div></div></section>
+<section class="nf"><Photo name={d.hero.photo} alt={plain(d.hero.caption)} position={d.hero.position} load="first" /><Breadcrumbs path={[['uslugi.html', nb('Что мы~делаем')]]} here={nb(d.crumb)} /><div class="w nfb"><h1>{nb(d.title)}</h1><div class="nfr"><p class="fp"><span class="ld" set:html={rich(d.lead)} />{d.term && <Fragment> <span class="nfp"><span class="vh">Цена </span><b>{nb(d.price)}</b><span class="vh">. </span><i>Срок {nb(d.term)}</i><span class="vh">.</span></span></Fragment>}</p><p class="lks"><a class="btn li" href="#zayavka" data-msg={d.message}>{d.button ?? 'Обсудить проект'}</a><a class="btn ol" href="#proekty">Смотреть проекты</a></p><p class="nfc"><a href={link(d.hero)}>{nb(d.hero.caption)}</a></p></div></div></section>
 
 {d.species && <section class="sec"><div class="w"><div class="hd0"><h2>Породы</h2><p class="ld">{nb('Работаем с~массивом и~шпоном, под~окраску используем МДФ. Другие породы по~запросу.')}</p></div><ul class="pl2">{d.species.map((x: any) => <li><h3>{nb(x.name)}</h3><p>{nb(x.note)}.</p><p class="mu">{nb(x.use)}</p></li>)}</ul></div></section>}
 

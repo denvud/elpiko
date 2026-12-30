@@ -27,7 +27,7 @@ const works = (list: string[]) => {
   return s[0].toUpperCase() + s.slice(1);
 };
 // короткое название в кавычках не рвём между строками
-const nice = (s: string) => s.replace(/«[^»]{1,12}»/g, (q) => q.replaceAll(' ', '~')).replaceAll('~', '\u00a0').replaceAll('\u2060', '');
+const nice = (s: string) => s.replace(/«[^»]{1,12}»/g, (q) => q.replaceAll(' ', '~')).replaceAll('~', '\u00a0');
 
 /** Страницы, у которых своя картинка. У остальных общая, og/index.jpg. */
 export const cards: Record<string, Card> = {

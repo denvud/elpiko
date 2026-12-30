@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import PhotoViewer from '../components/PhotoViewer.astro';
 import RequestForm, { type Props as Ask } from '../components/RequestForm.astro';
 import site from '../data/site.json';
+import { company } from '../lib/org';
 import { plain } from '../lib/text';
 import { versioned } from '../lib/version';
 
@@ -24,14 +25,16 @@ interface Props {
   share?: string;
   /** картинка для соцсетей: имя файла в og/, без расширения */
   image?: string;
-  jsonLd?: object;
+  /** разметка для поиска, своя у страницы: крошки, услуга, вопросы. Компания, офис и производство добавляются сами */
+  jsonLd?: object[];
   /** страница-образец: в поиск не отдаём, даже когда сайт открыт */
   sample?: boolean;
 }
-const { file, title, description, section, clear, mainClass, mainAttrs, ask, share, image = 'index', jsonLd, sample } = Astro.props;
+const { file, title, description, section, clear, mainClass, mainAttrs, ask, share, image = 'index', jsonLd = [], sample } = Astro.props;
 const base = new URL(String(Astro.site).replace(/\/?$/, '/'));
 const url = new URL(file === 'index.html' ? '' : file, base).href;
 const t = plain(title), d = plain(description);
+const graph = { '@context': 'https://schema.org', '@graph': [...company, ...jsonLd] };
 const cards = '.o3 li>a[href^="obekt-"],.dp a[href^="obekt-"],.kpc a[href^="obekt-"]';
 const ahead = {
   prerender: [{ where: { selector_matches: cards }, eagerness: 'moderate' }],
@@ -81,7 +84,7 @@ f();addEventListener('touchmove',function(){go=true},{passive:true});addEventLis
 <script is:inline src={versioned('perehod.js')}></script>
 {/* Навёл курсор или коснулся: страница проекта готовится целиком, остальные загружаются заранее. Когда появится счётчик, проверить, что он не считает подготовленные, но не открытые страницы */}
 <script is:inline type="speculationrules" set:html={JSON.stringify(ahead)} />
-{jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />}
+<script is:inline type="application/ld+json" set:html={JSON.stringify(graph).replaceAll('<', '\\u003c')} />
 <slot name="head" />
 </head>
 <body id="top" class={clear ? 'home' : undefined}>

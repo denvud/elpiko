@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import dates from './scripts/dates.mjs';
 import site from './src/data/site.json' with { type: 'json' };
 
 // Открытый для поиска сайт не соберётся, пока заявкам некуда приходить
@@ -12,4 +13,5 @@ export default defineConfig({
   build: { format: 'file', assets: 'assets' },
   trailingSlash: 'never',
   devToolbar: { enabled: false },
+  integrations: [dates()],
 });

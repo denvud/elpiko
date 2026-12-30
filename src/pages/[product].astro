@@ -8,7 +8,8 @@ import common from '../data/common.json';
 import site from '../data/site.json';
 import { directions, product, products } from '../lib/data';
 import { ratio } from '../lib/photo';
-import { nb, plain } from '../lib/text';
+import { org } from '../lib/org';
+import { nb, plain, rich } from '../lib/text';
 
 export const getStaticPaths = () => products.map((p) => ({ params: { product: p.slug }, props: { p } }));
 const { p } = Astro.props;
@@ -19,13 +20,13 @@ const captions = Object.fromEntries(Object.entries(p.captions).map(([n, c]) => [
 const links = Object.fromEntries(Object.entries(p.captions).filter(([, c]) => c.project).map(([n, c]) => [n, project(c.project)!]));
 const heroCap = nb(p.hero.caption);
 const home = `${site.url}/`;
-const jsonLd = { '@context': 'https://schema.org', '@graph': [
+const jsonLd = [
   { '@type': 'BreadcrumbList', itemListElement: [['Главная', ''], ['Что мы делаем', 'uslugi.html'], [plain(d.crumb), `${d.slug}.html`], [plain(p.menu), file]].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: home + u })) },
   { '@type': 'Service', name: plain(p.title), description: p.seo.description, url: home + file, image: `${home}img/${p.hero.photo}.webp`, areaServed: 'Санкт-Петербург',
-    provider: { '@type': 'LocalBusiness', name: site.name, telephone: '+7 812 295-00-02', email: site.email, url: home, address: { '@type': 'PostalAddress', addressLocality: 'Санкт-Петербург', streetAddress: plain(`${site.office.address}, ${site.office.place}, ${site.office.room}`), addressCountry: 'RU' } },
+    provider: org,
     ...(p.priceFrom && { offers: { '@type': 'Offer', priceCurrency: 'RUB', priceSpecification: { '@type': 'PriceSpecification', minPrice: p.priceFrom, priceCurrency: 'RUB' } } }) },
   { '@type': 'FAQPage', mainEntity: p.faq.map((x) => ({ '@type': 'Question', name: plain(x.q), acceptedAnswer: { '@type': 'Answer', text: plain(x.a) } })) },
-] };
+];
 ---
 <Site file={file} section="uslugi.html" mainClass="izd" title={p.seo.title} description={p.seo.description} share={p.title} image={p.slug} jsonLd={jsonLd} ask={{ title: 'Расскажите, что~нужно сделать' }}>
 <Breadcrumbs path={[['uslugi.html', nb('Что мы~делаем')], [`${d.slug}.html`, nb(d.crumb)]]} here={nb(p.menu)} />
@@ -33,8 +34,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [
 <section class:list={['iz', { t: ratio(p.hero.photo) < 1.1 }]}><div class="w">
   <div class="izt">
     <h1>{nb(p.title)}</h1>
-    <p class="ld">{nb(p.lead)}</p>
-    <dl><div><dt>Стоимость</dt><dd>{nb(p.price)}</dd></div><div><dt>Срок</dt><dd>{nb(p.term)}</dd></div></dl>
+    <p class="fp"><span class="ld" set:html={rich(p.lead)} /> <span class="izc"><span>Стоимость <b>{nb(p.price)}</b></span><span class="vh">. </span><span>Срок <b>{nb(p.term)}</b></span><span class="vh">.</span></span></p>
     <p class="mu">{nb('Замер бесплатный, гарантия 1~год. Точную смету считаем после замера и~проекта: цена зависит от~породы, отделки, сложности формы и~фурнитуры.')}</p>
     <p class="lks"><a class="btn" href="#zayavka" data-msg={p.message}>Рассчитать стоимость</a><a class="izp" href={site.phone.link} data-goal="phone_click">{nb(site.phone.text.replaceAll(' ', '~'))}</a></p>
   </div>

@@ -21,19 +21,13 @@ const works = [
   { photo: 'komod-f', name: 'Фрезеровка', text: 'Ромбы на~фасадах комода, <a href="obekt-ital.html">квартира на~Итальянской</a>.' },
   { photo: 'izd-portal-4', name: 'Патина', text: 'Капитель <a href="portaly.html">портала</a> в~банке «РИС».', position: '35% 50%' },
 ];
-const jsonLd = { '@context': 'https://schema.org', '@graph': [
-  { '@type': 'BreadcrumbList', itemListElement: [['Главная', ''], ['Компания', 'kompaniya.html'], ['Мастерская', 'masterskaya.html']].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: home + u })) },
-  { '@type': 'LocalBusiness', name: `${site.name}, столярная мастерская`, description, url: `${home}masterskaya.html`, telephone: '+7 812 295-00-02', email: site.email,
-    address: { '@type': 'PostalAddress', addressLocality: 'Санкт-Петербург', streetAddress: plain(site.workshop.address), addressCountry: 'RU' },
-    geo: { '@type': 'GeoCoordinates', latitude: site.workshop.lat, longitude: site.workshop.lon },
-    openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' } },
-] };
+const jsonLd = [{ '@type': 'BreadcrumbList', itemListElement: [['Главная', ''], ['Компания', 'kompaniya.html'], ['Мастерская', 'masterskaya.html']].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: home + u })) }];
 ---
 <Site file="masterskaya.html" section="kompaniya.html" title="Столярная мастерская в Санкт-Петербурге, экскурсия в цех. Эльпико" description={description} share={title} image="masterskaya" jsonLd={jsonLd}
   ask={{ title: 'Приезжайте посмотреть', lead: 'Не~обязательно разбираться в~столярном деле: покажем цех и~материалы, ответим на~вопросы, дадим в~руки образцы отделок. Есть проект? Возьмите с~собой, обсудим на~месте.' }}>
 <section class="msk"><Photo name="makro" load="first" sizes="(max-width:999px) 100vw, 52vw" alt="Гнутые деревянные ламели стены-волны, крупно" />
   <Breadcrumbs path={[['kompaniya.html', 'Компания']]} here="Мастерская" />
-  <div class="w mskx"><div><h1>{nb(title)}</h1><p class="ld">{nb('Проектируем, изготавливаем и~монтируем мебель, двери, лестницы и~деревянные интерьеры на~заказ. Цех стоит на~улице Жукова, недалеко от~центра.')}</p><p class="ada">{nb(`Санкт-Петербург, ${site.workshop.address}. ${site.workshop.hours}. `)}<a href={route} target="_blank" rel="noopener">Построить маршрут</a></p><p class="lks"><a class="btn li" href="#zayavka" data-msg={visit}>Записаться на экскурсию</a></p></div></div>
+  <div class="w mskx"><div><h1>{nb(title)}</h1><p class="ld">{nb('Мастерская «Эльпико» проектирует, изготавливает и~монтирует мебель, двери, лестницы и~деревянные интерьеры на~заказ. Цех стоит на~улице Жукова, недалеко от~центра.')}</p><p class="ada">{nb(`Санкт-Петербург, ${site.workshop.address}. ${site.workshop.hours}. `)}<a href={route} target="_blank" rel="noopener">Построить маршрут</a></p><p class="lks"><a class="btn li" href="#zayavka" data-msg={visit}>Записаться на экскурсию</a></p></div></div>
 </section>
 
 <section class="mskf" aria-label="О мастерской"><div class="w"><ul class="pl2">{facts.map((x) => <li><h2>{nb(x.name)}</h2><p>{nb(x.text)}</p></li>)}</ul></div></section>
