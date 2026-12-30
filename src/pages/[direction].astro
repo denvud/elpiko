@@ -19,7 +19,7 @@ const home = `${site.url}/`;
 const jsonLd = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'BreadcrumbList', itemListElement: [['Главная', ''], ['Что мы делаем', 'uslugi.html'], [plain(d.crumb), file]].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: home + u })) },
   { '@type': 'Service', name: plain(d.title), description: d.seo.description, url: home + file, areaServed: 'Санкт-Петербург',
-    provider: { '@type': 'LocalBusiness', name: site.name, telephone: '+7 812 325-49-66', email: site.email, url: home, address: { '@type': 'PostalAddress', addressLocality: 'Санкт-Петербург', streetAddress: plain(`${site.office.address}, ${site.office.place}, ${site.office.room}`), addressCountry: 'RU' } },
+    provider: { '@type': 'LocalBusiness', name: site.name, telephone: '+7 812 295-00-02', email: site.email, url: home, address: { '@type': 'PostalAddress', addressLocality: 'Санкт-Петербург', streetAddress: plain(`${site.office.address}, ${site.office.place}, ${site.office.room}`), addressCountry: 'RU' } },
     ...(d.priceFrom && { offers: { '@type': 'Offer', priceCurrency: 'RUB', priceSpecification: { '@type': 'PriceSpecification', minPrice: d.priceFrom, priceCurrency: 'RUB' } } }) },
   { '@type': 'FAQPage', mainEntity: d.faq.map((x: any) => ({ '@type': 'Question', name: plain(x.q), acceptedAnswer: { '@type': 'Answer', text: plain(x.a) } })) },
 ] };
