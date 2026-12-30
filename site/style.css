@@ -1057,8 +1057,8 @@ p.izo{margin-top:4px;padding-top:0}
 .izs li::before{content:counter(s);font:400 20px/1 var(--sf);color:var(--mu)}
 .izs .al{display:inline-block;margin-top:14px}
 .izn{padding-top:0}
-.wht .pg{position:relative}
-.wht .pg h3 a::after{content:"";position:absolute;inset:0}
+.wht .wlk{position:relative}
+.wht .wlk h3 a::after{content:"";position:absolute;inset:0}
 @media(hover:hover) and (pointer:fine){.wht h3 a:hover,.lsw h3 a:hover,.izd figcaption a:hover,.pcs a:hover,.izd .fq p a:hover,.pl2 p a:hover{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:4px}}
 @media(max-width:999px){
 .iz>.w,.iz.t>.w{display:flex;flex-direction:column;align-items:stretch}
