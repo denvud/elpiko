@@ -1138,3 +1138,9 @@ p.izo{margin-top:4px;padding-top:0}
 .plk{margin-right:14px}
 @media(max-width:999px){.kst section{grid-template-columns:minmax(0,1fr);gap:16px}.kst section>div{columns:2}}
 @media(max-width:600px){.kst section>div{columns:1}.kst li a,.kst h3 a{padding-block:9px}.kst ul{margin-top:0}}
+/* Телеграм-канал: подвал и «Контакты» */
+.ftg{margin-top:14px}
+.foot .ftg a{display:inline-flex;align-items:center;gap:8px}
+.ftg svg{flex:none;width:1.06em;height:1.06em;fill:currentColor}
+.ftg span{display:block;font-size:13px;color:var(--od3)}
+.kont dd a+p{margin-top:2px;font-size:16px;color:var(--mu)}
