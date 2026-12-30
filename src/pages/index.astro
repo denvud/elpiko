@@ -6,6 +6,14 @@ import ProjectCard from '../components/ProjectCard.astro';
 import Reviews from '../components/Reviews.astro';
 import Sign from '../components/Sign.astro';
 
+// «Что мы делаем»: у каждого направления свой предмет без фона. kind: k снимок уходит за край внизу, t за край вверху
+const stage = [
+  { file: 'interery', name: 'Интерьеры под ключ', price: 'от 100 000 ₽ · от 3 месяцев', photo: 'cut-kiosk', alt: 'Остров кондитерской «Счастье»: прилавок, витрины, шкафы', note: 'Остров «Счастье» в ТРЦ «Галерея»', sizes: '(max-width:999px) 76vw, 48vw' },
+  { file: 'mebel', name: 'Мебель', price: 'от 40 000 ₽ · от 2 недель', photo: 'cut-komod', kind: 'k kb', alt: 'Синий комод с ромбовидной фрезеровкой', note: 'Комод. Квартира на Итальянской', sizes: '(max-width:999px) 60vw, 36vw' },
+  { file: 'dveri', name: 'Двери и порталы', price: 'от 50 000 ₽ · от 2 недель', photo: 'cut-portal', kind: 'k', alt: 'Резная капитель и карниз дубового портала', note: 'Резная капитель и карниз', sizes: '(max-width:999px) 76vw, 48vw' },
+  { file: 'lestnicy', name: 'Лестницы', price: 'от 250 000 ₽ · от 2 недель', photo: 'cut-lestnica', kind: 't', alt: 'Винтовая лестница с деревянными ступенями на стальной стойке', note: 'Винтовая лестница', sizes: '(max-width:999px) 44vw, 24vw' },
+  { file: 'otdelka', name: 'Материалы и отделка', price: 'по образцу', photo: 'cut-volna', kind: 'k vl', alt: 'Стена-волна из гнутых деревянных ламелей', note: 'Стена-волна из ламелей в офисе', sizes: '(max-width:999px) 76vw, 48vw' },
+];
 ---
 <Site file="index.html" clear share="Столярная мануфактура «Эльпико»"
   title="Элитная мебель из массива дуба на заказ в Санкт-Петербурге. Эльпико"
@@ -37,21 +45,20 @@ import Sign from '../components/Sign.astro';
   <div class="dt"><h2>Нам доверяют дворцы, храмы и частные дома</h2><p class="ld">Скамьи для базилики святой Екатерины на Невском проспекте, памятника архитектуры классицизма.</p><a class="btn" href="obekt-bazilika.html">Смотреть проект</a></div>
 </section>
 
-<section class="us0" id="chto">
-  <div class="uc">
-    <header><h2>Что мы<br />делаем</h2><Sign class="e" /></header>
-    <ul class="ur">
-      <li><a href="interery.html"><b>Интерьеры под ключ</b><b>от 100 000 ₽</b><i>от 3 месяцев</i></a></li>
-      <li><a href="mebel.html"><b>Мебель</b><b>от 40 000 ₽</b><i>от 2 недель</i></a></li>
-      <li><a href="dveri.html"><b>Двери и порталы</b><b>от 50 000 ₽</b><i>от 2 недель</i></a></li>
-      <li><a href="lestnicy.html"><b>Лестницы</b><b>от 250 000 ₽</b><i>от 2 недель</i></a></li>
-      <li><a href="otdelka.html"><b>Материалы и отделка</b><b>по образцу</b><i></i></a></li>
-    </ul>
-    <div class="uf"><a class="btn" href="uslugi.html">Все направления и цены</a><p class="nt"><span>Замер бесплатный</span><span>Гарантия 1 год</span></p></div>
-  </div>
-  <div class="uw">
-    <div><h2>Всё, что в интерьере делается из дерева</h2><p class="ld">По проекту дизайнера, по вашему эскизу или с нуля. Тогда проект подготовит наш конструктор.</p></div>
-    <figure><Photo name="fusion" sizes="(max-width:999px) 100vw, 58vw" alt="Комплекс из дуба: панели, полки, стеллаж, тумба. Квартира в ЖК «Фьюжн»" class="on" /><Photo name="moskva" sizes="(max-width:999px) 100vw, 58vw" alt="Стол и комод в столовой. Квартира в Москве" /><Photo name="ris-2" sizes="(max-width:999px) 100vw, 58vw" alt="Двери в офис. Банк «РИС»" /><Photo name="repino-2" sizes="(max-width:999px) 100vw, 58vw" alt="Лестница и стеновые панели. Репинская усадьба" /><Photo name="hero" sizes="(max-width:999px) 100vw, 58vw" alt="Отделка стены в офисе, фрагмент" /><figcaption aria-hidden="true"><span class="on">Комплекс из дуба: панели, полки, стеллаж, тумба. Квартира в ЖК «Фьюжн»</span><span>Стол и комод в столовой. Квартира в Москве</span><span>Двери в офис. Банк «РИС»</span><span>Лестница и стеновые панели. Репинская усадьба</span><span>Отделка стены в офисе, фрагмент</span></figcaption></figure>
+<section class="vq" id="chto">
+  <Sign class="vq-o" />
+  <div class="w vq-g">
+    <div class="vq-l">
+      <h2>Что мы<br />делаем</h2>
+      <ul class="vq-r">
+        {stage.map((d, i) => <li><a href={`${d.file}.html`} class:list={{ on: !i }}><b>{d.name}</b><span>{d.price}</span></a></li>)}
+      </ul>
+      <p class="nt">Замер бесплатный. Гарантия 1 год</p>
+      <a class="btn li" href="uslugi.html">Все направления и цены</a>
+    </div>
+    <div class="vq-s">
+      {stage.map((d, i) => <figure class:list={[d.kind, { on: !i }]}><Photo name={d.photo} alt={d.alt} sizes={d.sizes} /><figcaption>{d.note}</figcaption></figure>)}
+    </div>
   </div>
 </section>
 

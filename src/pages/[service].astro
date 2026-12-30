@@ -11,7 +11,7 @@ export const getStaticPaths = () => (site.openToSearch ? [] : ['gajdlajn', 'vari
 const { service } = Astro.params;
 const page = service === 'gajdlajn'
   ? { html: guide, css: guideCss, title: 'Гайдлайн сайта «Эльпико»', description: 'Цвета, шрифты, сетка, кнопки, форма, фотографии и движение сайта «Эльпико».' }
-  : { html: variants, css: variantsCss, title: 'Варианты. Сайт «Эльпико»', description: 'Варианты страницы «Что мы делаем», места карты и заголовочного шрифта сайта «Эльпико».' };
+  : { html: variants, css: variantsCss, title: 'Варианты. Сайт «Эльпико»', description: 'Варианты заголовочного шрифта сайта «Эльпико» и идеи для дизайнеров.' };
 ---
 <Site file={`${service}.html`} mainAttrs={service === 'varianty' ? { 'data-vpage': true } : undefined} title={page.title} description={page.description}>
 <Fragment slot="head">{service === 'varianty' && <><link rel="stylesheet" href="fonts/var/var.css" /><link rel="stylesheet" href="varianty.css" /></>}<style is:inline set:html={page.css}></style></Fragment>

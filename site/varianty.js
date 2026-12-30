@@ -1,12 +1,10 @@
 /* Примерка вариантов сайта «Эльпико»: заголовочный шрифт.
-   Выбор хранится в localStorage этого браузера (ключ elpikoVar) и никому больше не виден.
-   На странице varianty.html скрипт ещё и оживляет варианты блока «Что мы делаем». */
+   Выбор хранится в localStorage этого браузера (ключ elpikoVar) и никому больше не виден. */
 (function () {
   if (window.__elv) return;
   window.__elv = 1;
   var KEY = 'elpikoVar', d = document, R = d.documentElement;
   var HF = { oranienbaum: 'Oranienbaum', forum: 'Forum', oldstandard: 'Old Standard TT', prata: 'Prata', notodisplay: 'Noto Serif Display', playfair: 'Playfair Display', cormorant: 'Cormorant Garamond' };
-  var calm = window.matchMedia('(prefers-reduced-motion:reduce)');
   function qa(s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); }
 
   function get() {
@@ -96,63 +94,6 @@
         apply();
         return;
       }
-    });
-
-    /* «Сцена» и «Список»: строка списка выбирает картинку */
-    qa('[data-vs]').forEach(function (box) {
-      var items = qa('[data-vi]', box), groups = [], strip = box.querySelector('[data-vst]'), lock = 0, touch = 0, was = true;
-      qa('[data-vp]', box).forEach(function (p) {
-        var g = groups.filter(function (x) { return x.el === p.parentNode; })[0];
-        if (!g) groups.push(g = { el: p.parentNode, list: [] });
-        g.list.push(p);
-      });
-      function isStrip() { return strip && strip.scrollWidth > strip.clientWidth + 4; }
-      function set(i, scroll) {
-        items.forEach(function (x, j) { x.classList.toggle('on', i === j); });
-        groups.forEach(function (g) { g.list.forEach(function (x, j) { x.classList.toggle('on', i === j); }); });
-        if (scroll && isStrip()) {
-          var f = groups[0].list[i];
-          lock = Date.now() + 700;
-          strip.scrollTo({ left: f.offsetLeft - (strip.clientWidth - f.offsetWidth) / 2, behavior: calm.matches ? 'auto' : 'smooth' });
-        }
-      }
-      items.forEach(function (a, i) {
-        a.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') set(i); });
-        a.addEventListener('focus', function () { set(i, true); });
-        a.addEventListener('pointerdown', function (e) { touch = e.pointerType === 'touch' ? Date.now() : 0; was = a.classList.contains('on'); });
-        /* на широком сенсорном экране первое касание показывает картинку, второе открывает раздел */
-        a.addEventListener('click', function (e) {
-          var wide = strip ? !isStrip() : window.matchMedia('(min-width:1000px)').matches;
-          if (wide && Date.now() - touch < 900 && !was) { e.preventDefault(); set(i); }
-        });
-      });
-      if (strip && 'IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function (es) {
-          if (!isStrip() || Date.now() < lock) return;
-          es.forEach(function (en) { if (en.isIntersecting) set(groups[0].list.indexOf(en.target)); });
-        }, { root: strip, threshold: 0.6 });
-        groups[0].list.forEach(function (f) { io.observe(f); });
-      }
-    });
-
-    /* «Створки»: раскрывается выбранная */
-    qa('[data-va]').forEach(function (ul) {
-      var li = qa('li', ul), t = 0;
-      function open(i) {
-        li.forEach(function (x, j) {
-          x.classList.toggle('on', i === j);
-          x.querySelector('button').setAttribute('aria-expanded', i === j ? 'true' : 'false');
-        });
-      }
-      li.forEach(function (x, i) {
-        x.querySelector('button').addEventListener('click', function () { open(i); });
-        x.addEventListener('pointerenter', function (e) {
-          if (e.pointerType !== 'mouse') return;
-          clearTimeout(t);
-          t = setTimeout(function () { open(i); }, 90);
-        });
-        x.addEventListener('pointerleave', function () { clearTimeout(t); });
-      });
     });
   }
 
