@@ -6,7 +6,6 @@ import Photo from '../components/Photo.astro';
 import PhotoRow from '../components/PhotoRow.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { projects } from '../lib/data';
-import { size } from '../lib/photo';
 import { nb, plain, rich } from '../lib/text';
 
 export const getStaticPaths = () => projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
@@ -16,7 +15,7 @@ const count = new Set([p.hero.photo, ...p.rows.flatMap((r) => r.photos)]).size;
 const facts = [['Адрес', p.address], ['Год', p.year], ['Предметы', p.items], ['Отделка', p.finish], ['Работы', p.jobs], ['Дизайн', p.credit]].filter((x) => x[1]) as string[][];
 ---
 <Site file={`obekt-${p.slug}.html`} section="obekty.html" clear mainClass="pj" title={p.seo.title} description={p.seo.description} share={p.title} image={`obekt-${p.slug}`}>
-<div class="p2w"><section class:list={['p2h', { lo: size(p.hero.photo).width < 1500 }]}><Photo name={p.hero.photo} alt={caption} position={p.hero.position} load="first" /><i class="p2s" aria-hidden="true"></i><Breadcrumbs path={[['obekty.html', 'Проекты']]} here={title} /><div class="w p2b"><div class="p2x">{p.address && <p class="fl">{plain(p.address) && nb(p.address)}</p>}<h1>{title}</h1><p class="p2a"><a class="al" href="#o-proekte">Смотреть дальше<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6" /></svg></a>{count > 2 && <button class="gb" data-cap={caption}><img src={`img/${p.hero.photo}.webp`} alt="" hidden />{count}{'\u00a0'}фото</button>}</p></div></div></section>
+<div class="p2w"><section class="p2h"><Photo name={p.hero.photo} alt={caption} position={p.hero.position} load="first" /><i class="p2s" aria-hidden="true"></i><Breadcrumbs path={[['obekty.html', 'Проекты']]} here={title} /><div class="w p2b"><div class="p2x">{p.address && <p class="fl">{plain(p.address) && nb(p.address)}</p>}<h1>{title}</h1><p class="p2a"><a class="al" href="#o-proekte">Смотреть дальше<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6" /></svg></a>{count > 2 && <button class="gb" data-cap={caption}><img src={`img/${p.hero.photo}.webp`} alt="" hidden />{count}{'\u00a0'}фото</button>}</p></div></div></section>
 <div class="pc p2c"><div>{p.map && <a class="kmp" href={`obekty.html?obekt=${p.slug}`} aria-label={nb('Показать на~карте проектов')}><div class="km" data-karta="obekt" data-id={p.slug} data-t={title}></div><span class="kmt" aria-hidden="true"><span>{nb('Показать на~карте проектов')}</span><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg></span></a>}<dl class="pl">{facts.map(([k, v]) => <div><dt>{k}</dt><dd set:html={rich(v)} /></div>)}</dl></div></div>
 <section class="w p2t" id="o-proekte"><div class="p2d"><p class="pjt" set:html={nb(p.lead)} />{p.text.map((x) => (x.startsWith('##') ? <h2 class="pjh">{nb(x.slice(2))}</h2> : <p set:html={nb(x)} />))}</div></section></div>
 <section class="pjg">{p.rows.map((r) => <PhotoRow type={r.type} photos={r.photos} captions={p.captions} />)}</section>
